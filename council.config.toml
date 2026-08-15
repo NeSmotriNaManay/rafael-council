@@ -1,0 +1,64 @@
+version = 1
+agent_catalog = "agents/catalog.toml"
+council_catalog = "councils/catalog.toml"
+prompt_directory = "prompts/stages"
+schema_directory = "templates"
+audit_directory = "audits"
+report_directory = "reports"
+
+[selection]
+min_agents = 5
+max_agents = 16
+default_agents = 7
+always_include = ["devils-advocate", "simplicity-advocate"]
+
+[decision]
+quorum = 0.60
+veto_severities = ["P0", "P1"]
+
+[provider.codex]
+command = "codex"
+sandbox = "read-only"
+timeout_seconds = 300
+max_parallel = 4
+
+[gates]
+security = ["application-security", "iam-specialist"]
+authentication = ["application-security", "iam-specialist"]
+authorization = ["application-security", "iam-specialist"]
+privacy = ["privacy-specialist", "legal-compliance"]
+personal-data = ["privacy-specialist", "legal-compliance"]
+legal = ["legal-compliance"]
+compliance = ["legal-compliance"]
+architecture = ["software-architect"]
+database = ["software-architect", "database-data-engineer"]
+integration = ["software-architect", "backend-integration-engineer"]
+telegram = ["telegram-bot-architect", "telegram-miniapps-specialist"]
+ai = ["ai-llm-architect", "ai-safety-specialist"]
+llm = ["ai-llm-architect", "ai-safety-specialist"]
+
+[coverage]
+product = ["product-strategist", "product-manager", "product-researcher"]
+strategy = ["product-strategist", "business-economics"]
+research = ["product-researcher", "ux-accessibility"]
+business = ["business-economics", "product-manager"]
+roi = ["business-economics", "cost-controller"]
+cost = ["cost-controller", "business-economics"]
+pricing = ["pricing-expert", "business-economics"]
+sales = ["enterprise-sales", "pricing-expert"]
+ux = ["ux-architect", "ux-accessibility", "nontechnical-user"]
+ui = ["ui-design-system", "brand-visual"]
+accessibility = ["ux-accessibility", "frontend-engineer"]
+frontend = ["frontend-engineer", "ui-design-system"]
+backend = ["backend-integration-engineer", "software-architect"]
+api = ["backend-integration-engineer", "application-security"]
+data = ["data-bi-analyst", "data-quality", "database-data-engineer"]
+analytics = ["data-bi-analyst", "data-quality"]
+bi = ["data-bi-analyst", "data-quality"]
+qa = ["qa-lead", "qa-experience-performance"]
+testing = ["qa-lead", "qa-experience-performance"]
+performance = ["qa-experience-performance", "devops-sre"]
+operations = ["operations-release", "devops-sre"]
+support = ["support-documentation", "operations-release"]
+innovation = ["innovation-scout", "product-strategist"]
+competitors = ["competitor-analyst", "product-strategist"]

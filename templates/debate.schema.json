@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "responses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "finding_id": {"type": "string"},
+          "position": {"type": "string", "enum": ["AGREE", "CHALLENGE", "EXTEND", "ALTERNATIVE"]},
+          "argument": {"type": "string"},
+          "evidence": {"type": "array", "items": {"type": "string"}},
+          "proposed_change": {"type": "string"}
+        },
+        "required": ["finding_id", "position", "argument", "evidence", "proposed_change"]
+      }
+    }
+  },
+  "required": ["responses"]
+}

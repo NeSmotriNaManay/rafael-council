@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rafael Council"
+  short_description: "Structured multi-expert product reviews"
+  default_prompt: "Use $rafael-council to review this product or engineering decision."

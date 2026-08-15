@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rafael-council"
+version = "0.1.0"
+description = "Audit-first multi-specialist review council for Rafael products"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "Proprietary"}
+authors = [{name = "Rafael"}]
+dependencies = []
+
+[project.scripts]
+rafael-council = "rafael_council.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

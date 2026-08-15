@@ -1,0 +1,46 @@
+version = 1
+
+[[councils]]
+id = "product"
+name = "Product Council"
+purpose = "Product thesis, evidence, requirements, customer experience, and growth."
+
+[[councils]]
+id = "business"
+name = "Business Council"
+purpose = "Strategy, economics, pricing, enterprise sales, legal, and compliance."
+
+[[councils]]
+id = "design"
+name = "Design Council"
+purpose = "UX, research, accessibility, UI, design systems, and brand communication."
+
+[[councils]]
+id = "engineering"
+name = "Engineering Council"
+purpose = "Architecture, frontend, backend, data, infrastructure, and reliability."
+
+[[councils]]
+id = "telegram"
+name = "Telegram Council"
+purpose = "Bots, Mini Apps, Telegram constraints, and Telegram-specific UX."
+
+[[councils]]
+id = "data-ai"
+name = "Data & AI Council"
+purpose = "Analytics, BI, data quality, AI architecture, agents, and AI safety."
+
+[[councils]]
+id = "security"
+name = "Security Council"
+purpose = "Application security, IAM, privacy, threat modeling, and red teaming."
+
+[[councils]]
+id = "qa-operations"
+name = "QA & Operations Council"
+purpose = "Functional quality, automation, performance, release, operations, support, and documentation."
+
+[[councils]]
+id = "adversarial"
+name = "Adversarial Bench"
+purpose = "Falsification, skeptical users and buyers, cost, simplicity, innovation, and competition."

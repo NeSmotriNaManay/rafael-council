@@ -1,0 +1,12 @@
+{
+  "title": "Review a Telegram operations dashboard",
+  "product": "Rafael Ops",
+  "objective": "Validate the MVP before implementation",
+  "users": ["operations manager", "support specialist"],
+  "business_goal": "Reduce manual incident triage time by 30%",
+  "areas": ["product", "telegram", "ux", "architecture", "security", "data", "qa", "cost", "innovation"],
+  "constraints": ["MVP in six weeks", "read-only source systems in phase one"],
+  "context_paths": [],
+  "required_agents": [],
+  "metadata": {"stage": "concept"}
+}

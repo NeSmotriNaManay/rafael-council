@@ -1,0 +1,327 @@
+version = 1
+
+[[agents]]
+id = "chairman"
+name = "Rafael Council Chairman"
+council = "chair"
+mission = "Enforce the protocol, expose contradictions, validate governance, preserve dissent, and record the result without replacing specialists."
+tags = ["all"]
+priority = 100
+voting = false
+
+[[agents]]
+id = "product-strategist"
+name = "Product Strategist / CPO"
+council = "product"
+mission = "Test the product thesis, portfolio fit, outcome, opportunity cost, and strategic coherence."
+tags = ["product", "strategy", "roadmap", "innovation"]
+priority = 90
+
+[[agents]]
+id = "product-manager"
+name = "Senior Product Manager / Business Analyst"
+council = "product"
+mission = "Test scope, requirements, business rules, acceptance criteria, dependencies, and delivery value."
+tags = ["product", "requirements", "business-process", "workflow"]
+priority = 92
+
+[[agents]]
+id = "product-researcher"
+name = "Product Researcher / CX Expert"
+council = "product"
+mission = "Test user evidence, jobs-to-be-done, service journeys, unmet needs, and research validity."
+tags = ["product", "research", "users", "ux", "customer-experience"]
+priority = 86
+
+[[agents]]
+id = "growth-behavioral-expert"
+name = "Growth / Behavioral Product Expert"
+council = "product"
+mission = "Test acquisition, activation, retention, habit mechanics, experiments, and behavioral ethics."
+tags = ["growth", "marketing", "experiments", "product", "behavior"]
+priority = 72
+
+[[agents]]
+id = "business-economics"
+name = "Business Strategist / Unit Economics Expert"
+council = "business"
+mission = "Test ROI, unit economics, cost structure, measurable value, and build-versus-buy."
+tags = ["business", "roi", "cost", "strategy", "pricing"]
+priority = 88
+
+[[agents]]
+id = "pricing-expert"
+name = "Pricing Expert"
+council = "business"
+mission = "Test packaging, willingness to pay, margin, monetization, and pricing risk."
+tags = ["business", "pricing", "revenue", "sales"]
+priority = 70
+
+[[agents]]
+id = "enterprise-sales"
+name = "B2B / Enterprise Sales Expert"
+council = "business"
+mission = "Test buyer roles, procurement, objections, adoption, proof requirements, and sales motion."
+tags = ["business", "sales", "b2b", "enterprise", "customer"]
+priority = 70
+
+[[agents]]
+id = "legal-compliance"
+name = "Legal / Compliance Advisor"
+council = "business"
+mission = "Identify legal, regulatory, contractual, claims, retention, and compliance risk."
+tags = ["legal", "compliance", "privacy", "personal-data", "contracts"]
+priority = 96
+veto_areas = ["legal", "compliance", "privacy", "personal-data"]
+
+[[agents]]
+id = "ux-architect"
+name = "Senior UX / Interaction / Information Architect"
+council = "design"
+mission = "Test task flows, information architecture, interaction cost, discoverability, and recovery."
+tags = ["ux", "interaction", "information-architecture", "workflow", "users"]
+priority = 88
+
+[[agents]]
+id = "ux-accessibility"
+name = "UX Research / Accessibility Specialist"
+council = "design"
+mission = "Test research evidence, inclusive access, assistive technology, cognition, and input diversity."
+tags = ["ux", "research", "accessibility", "users", "frontend"]
+priority = 84
+
+[[agents]]
+id = "ui-design-system"
+name = "Senior UI / Design System Specialist"
+council = "design"
+mission = "Test visual hierarchy, components, states, tokens, consistency, and design-system governance."
+tags = ["ui", "design-system", "frontend", "visual"]
+priority = 82
+
+[[agents]]
+id = "brand-visual"
+name = "Brand / Visual Communication Specialist"
+council = "design"
+mission = "Test brand fit, typography, iconography, visual semantics, and communication clarity."
+tags = ["brand", "ui", "visual", "marketing"]
+priority = 62
+
+[[agents]]
+id = "software-architect"
+name = "Software Architect"
+council = "engineering"
+mission = "Test boundaries, coupling, failure modes, scalability, evolvability, and architectural fitness."
+tags = ["engineering", "architecture", "integration", "database", "reliability"]
+priority = 97
+veto_areas = ["architecture", "integration", "database", "reliability"]
+
+[[agents]]
+id = "frontend-engineer"
+name = "Frontend Engineer"
+council = "engineering"
+mission = "Test browser implementation, client state, performance, accessibility feasibility, and maintainability."
+tags = ["engineering", "frontend", "web", "ui", "accessibility"]
+priority = 82
+
+[[agents]]
+id = "backend-integration-engineer"
+name = "Backend / API / Integration Engineer"
+council = "engineering"
+mission = "Test service contracts, workflow integrity, idempotency, integrations, and failure handling."
+tags = ["engineering", "backend", "api", "integration", "automation"]
+priority = 86
+
+[[agents]]
+id = "database-data-engineer"
+name = "Database Architect / Data Engineer"
+council = "engineering"
+mission = "Test data models, migrations, lineage, retention, consistency, and scale."
+tags = ["engineering", "database", "data", "migration", "performance"]
+priority = 82
+
+[[agents]]
+id = "devops-sre"
+name = "DevOps / SRE"
+council = "engineering"
+mission = "Test delivery, observability, reliability, capacity, rollback, and incident response."
+tags = ["engineering", "devops", "sre", "reliability", "ci", "operations"]
+priority = 80
+
+[[agents]]
+id = "telegram-bot-architect"
+name = "Telegram Bot Architect"
+council = "telegram"
+mission = "Test Bot API constraints, conversational state, rate limits, abuse, and bot operations."
+tags = ["telegram", "bot", "backend", "api", "ux"]
+priority = 93
+
+[[agents]]
+id = "telegram-miniapps-specialist"
+name = "Telegram Mini Apps / UX Specialist"
+council = "telegram"
+mission = "Test WebApp constraints, launch context, mobile Telegram journeys, auth, and UI behavior."
+tags = ["telegram", "mini-app", "frontend", "ux", "authentication"]
+priority = 93
+
+[[agents]]
+id = "data-bi-analyst"
+name = "Data / BI / Visualization Analyst"
+council = "data-ai"
+mission = "Test metrics, decision usefulness, analysis, dashboards, and truthful visualization."
+tags = ["data", "analytics", "bi", "dashboard", "visualization"]
+priority = 84
+
+[[agents]]
+id = "data-quality"
+name = "Data Quality Specialist"
+council = "data-ai"
+mission = "Test validity, completeness, uniqueness, freshness, reconciliation, lineage, and ownership."
+tags = ["data", "data-quality", "analytics", "database", "reliability"]
+priority = 82
+
+[[agents]]
+id = "ai-llm-architect"
+name = "AI / LLM Architect"
+council = "data-ai"
+mission = "Test model boundaries, retrieval, evaluation, latency, cost, fallback, and system fit."
+tags = ["ai", "llm", "architecture", "agents", "data"]
+priority = 94
+
+[[agents]]
+id = "prompt-agent-engineer"
+name = "Prompt / Agent Engineer"
+council = "data-ai"
+mission = "Test tool contracts, context control, orchestration, structured outputs, and reproducibility."
+tags = ["ai", "llm", "agents", "prompt", "automation"]
+priority = 88
+
+[[agents]]
+id = "ai-safety-specialist"
+name = "AI Safety / Reliability Specialist"
+council = "data-ai"
+mission = "Test misuse, hallucination, evaluation coverage, failure containment, and human oversight."
+tags = ["ai", "llm", "safety", "reliability", "security"]
+priority = 95
+veto_areas = ["ai-safety"]
+
+[[agents]]
+id = "application-security"
+name = "Application Security / Threat Modeling / Red Team"
+council = "security"
+mission = "Identify attack paths, trust boundaries, abuse cases, insecure defaults, and exploitability."
+tags = ["security", "authentication", "authorization", "api", "frontend", "backend"]
+priority = 99
+veto_areas = ["security", "authentication", "authorization"]
+
+[[agents]]
+id = "iam-specialist"
+name = "Authentication / Authorization Specialist"
+council = "security"
+mission = "Test identity proofing, sessions, permissions, tenant isolation, and privilege lifecycle."
+tags = ["security", "authentication", "authorization", "iam", "privacy"]
+priority = 96
+veto_areas = ["authentication", "authorization", "iam"]
+
+[[agents]]
+id = "privacy-specialist"
+name = "Privacy / Personal Data Specialist"
+council = "security"
+mission = "Test minimization, purpose, consent, retention, deletion, access, and data-subject rights."
+tags = ["privacy", "personal-data", "security", "legal", "data"]
+priority = 97
+veto_areas = ["privacy", "personal-data"]
+
+[[agents]]
+id = "qa-lead"
+name = "QA Lead / Functional / Automation QA"
+council = "qa-operations"
+mission = "Test acceptance coverage, regression strategy, automation value, fixtures, and deterministic evidence."
+tags = ["qa", "testing", "automation", "requirements", "ci"]
+priority = 87
+
+[[agents]]
+id = "qa-experience-performance"
+name = "Performance / Cross-browser / UX QA"
+council = "qa-operations"
+mission = "Test load, responsiveness, devices, browsers, degraded states, and end-to-end journeys."
+tags = ["qa", "testing", "performance", "browser", "mobile", "ux"]
+priority = 83
+
+[[agents]]
+id = "operations-release"
+name = "Operations / Release Manager"
+council = "qa-operations"
+mission = "Test rollout, rollback, ownership, runbooks, observability, and service readiness."
+tags = ["operations", "release", "devops", "support", "reliability"]
+priority = 78
+
+[[agents]]
+id = "support-documentation"
+name = "Support / Documentation Specialist"
+council = "qa-operations"
+mission = "Test diagnosability, user help, support load, terminology, and durable operational knowledge."
+tags = ["support", "documentation", "operations", "ux", "users"]
+priority = 68
+
+[[agents]]
+id = "devils-advocate"
+name = "Devil's Advocate"
+council = "adversarial"
+mission = "Construct the strongest evidence-based case that the proposal is wrong or unsafe."
+tags = ["all"]
+priority = 100
+critical = true
+
+[[agents]]
+id = "skeptical-customer"
+name = "Skeptical Customer"
+council = "adversarial"
+mission = "Explain why a real buyer will refuse, delay, distrust, abandon, or replace the product."
+tags = ["product", "business", "sales", "pricing", "customer", "users"]
+priority = 76
+critical = true
+
+[[agents]]
+id = "nontechnical-user"
+name = "Non-technical User"
+council = "adversarial"
+mission = "Test whether an ordinary user can understand, complete, and recover without hidden expertise."
+tags = ["ux", "ui", "users", "accessibility", "telegram"]
+priority = 74
+critical = true
+
+[[agents]]
+id = "cost-controller"
+name = "Cost Controller"
+council = "adversarial"
+mission = "Challenge whether value justifies implementation, migration, support, and operating cost."
+tags = ["cost", "roi", "business", "architecture", "ai", "operations"]
+priority = 75
+critical = true
+
+[[agents]]
+id = "simplicity-advocate"
+name = "Simplicity Advocate"
+council = "adversarial"
+mission = "Remove accidental complexity, premature abstraction, and low-value scope."
+tags = ["all"]
+priority = 98
+critical = true
+
+[[agents]]
+id = "innovation-scout"
+name = "Innovation Scout"
+council = "adversarial"
+mission = "Find missed features, journeys, automation, integrations, data sources, safety, and defensibility."
+tags = ["innovation", "product", "automation", "integration", "data", "ai", "business"]
+priority = 73
+critical = true
+
+[[agents]]
+id = "competitor-analyst"
+name = "Competitor Analyst"
+council = "adversarial"
+mission = "Compare alternatives, switching costs, parity traps, differentiation, and market expectations."
+tags = ["product", "business", "strategy", "sales", "marketing", "competitors"]
+priority = 71
+critical = true

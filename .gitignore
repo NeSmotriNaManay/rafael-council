@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+.venv/
+
+# Generated council runs; keep directory placeholders only.
+audits/*
+!audits/.gitkeep
+reports/*
+!reports/.gitkeep
