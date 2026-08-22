@@ -1,0 +1,148 @@
+- complementary:
+  - strong: Пульс
+  - generic: Логистика
+  - navigation "Основная навигация":
+    - button "Главная команды":
+      - generic: Главная команды
+    - button "Справочник":
+      - generic: Справочник
+    - button "Сотрудники":
+      - generic: Сотрудники
+    - button "График и табель":
+      - generic: График и табель
+    - button "Согласования":
+      - generic: Согласования
+    - button "Питание":
+      - generic: Питание
+    - button "Отчёты":
+      - generic: Отчёты
+  - strong: Без реальных данных
+  - generic: Безопасный демо-контур
+- banner:
+  - generic: DEMO · ВЫМЫШЛЕННЫЕ ДАННЫЕ
+  - button "Уведомления":
+    - generic: "1"
+  - button "Открыть мой профиль":
+    - generic: НД
+    - strong: Начальник Демо День 1
+    - generic: 1-я дневная смена · серверная сессия
+  - button "Выйти из демо-сессии":
+    - generic: Выйти
+- main:
+  - paragraph: 1-я дневная смена
+  - heading "Смена под контролем" [level=1]
+  - paragraph: Сегодня, 10 августа · график, заявки и питание синхронизированы с демобазой.
+  - button "Все согласования":
+    - text: Все согласования
+  - button "Питание команды":
+    - text: Питание команды
+  - button "Открыть табель":
+    - text: Открыть табель
+  - article:
+    - generic: По графику
+    - strong: "8"
+    - generic: Из 8 карточек команды
+  - article:
+    - generic: Питание
+    - strong: 0 / 7
+    - generic: 7 порций ещё доступны
+  - article:
+    - generic: Подработки
+    - strong: "1"
+    - generic: Ожидают решения
+  - article:
+    - generic: Требуют внимания
+    - strong: "3"
+    - generic: Все типы заявок
+  - article:
+    - paragraph: Нужно решение
+    - heading "Ожидают подтверждения" [level=2]
+    - button "Вся история":
+      - text: Вся история
+    - paragraph:
+      - strong: Подработка
+      - generic: "Сотрудник Демо 08 · Подработка: Не назначена → Ночная смена · 18.08.2026"
+    - 'button "Подтвердить: Подработка"':
+    - 'button "Отклонить: Подработка"':
+    - paragraph:
+      - strong: Изменение графика
+      - generic: "Сотрудник Демо 15 · Код дня · 17.08.2026: Я → ОВ"
+    - 'button "Подтвердить: Изменение графика"':
+    - 'button "Отклонить: Изменение графика"':
+    - paragraph:
+      - strong: Изменение профиля
+      - generic: "Сотрудник Демо 22 · Должность: Комплектовщик → Старший кладовщик"
+    - 'button "Подтвердить: Изменение профиля"':
+    - 'button "Отклонить: Изменение профиля"':
+  - article:
+    - paragraph: Расчёт на сегодня
+    - heading "Заказ питания" [level=2]
+    - generic: Актуально
+    - strong: "7"
+    - generic: рекомендуемые порции
+    - generic: "7"
+    - text: Основной график
+    - generic: +
+    - generic: "0"
+    - text: Подработки
+    - generic: =
+    - generic: "7"
+    - text: Итого
+    - button "Открыть подробный расчёт"
+  - paragraph: 1-я дневная смена · 8 карточек
+  - heading "Сотрудники сегодня" [level=2]
+  - button "Вся команда":
+    - text: Вся команда
+  - generic: Сотрудник
+  - generic: Должность
+  - generic: Код дня
+  - generic: Итоговые часы
+  - generic: Питание
+  - generic: "01"
+  - generic: Сотрудник Демо 01
+  - generic: DEMO-0001
+  - generic: Кладовщик
+  - generic: Я
+  - textbox "Итоговые часы Сотрудник Демо 01" [disabled]:
+    - /placeholder: —
+    - text: "11"
+  - generic: Ожидает
+  - generic: "08"
+  - generic: Сотрудник Демо 08
+  - generic: DEMO-0008
+  - generic: Оператор склада
+  - generic: Я
+  - textbox "Итоговые часы Сотрудник Демо 08" [disabled]:
+    - /placeholder: —
+    - text: "11"
+  - generic: Ожидает
+  - generic: "15"
+  - generic: Сотрудник Демо 15
+  - generic: DEMO-0015
+  - generic: Старший кладовщик
+  - generic: Я
+  - textbox "Итоговые часы Сотрудник Демо 15" [disabled]:
+    - /placeholder: —
+    - text: "11"
+  - generic: Ожидает
+  - generic: "22"
+  - generic: Сотрудник Демо 22
+  - generic: DEMO-0022
+  - generic: Комплектовщик
+  - generic: Я
+  - textbox "Итоговые часы Сотрудник Демо 22" [disabled]:
+    - /placeholder: —
+    - text: "11"
+  - generic: Ожидает
+  - generic: "29"
+  - generic: Сотрудник Демо 29
+  - generic: DEMO-0029
+  - generic: Кладовщик
+  - generic: Я
+  - textbox "Итоговые часы Сотрудник Демо 29" [disabled]:
+    - /placeholder: —
+    - text: "11"
+  - generic: Ожидает
+- contentinfo:
+  - generic: DEMO · ВЫМЫШЛЕННЫЕ ДАННЫЕ
+  - generic: «Пульс Логистика» · демонстрационный продукт · не является официальной системой

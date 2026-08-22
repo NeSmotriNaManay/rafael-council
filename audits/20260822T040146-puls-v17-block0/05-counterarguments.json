@@ -1,0 +1,204 @@
+{
+  "data-bi-analyst": {
+    "responses": [
+      {
+        "finding_id": "RAF-BI-002",
+        "response": "ACCEPT",
+        "argument": "Обе альтернативы справедливо отвергают бессрочные полные snapshots и отдельный warehouse как обязательное решение. Цель finding — доказуемая идентичность и история изменения отчёта, а не максимальное хранение персональных данных. Следует разделить published evidence для формальных решений и изменяемый live view с явной revision, соблюдая retention/minimization.",
+        "revised_recommendation": "Для каждой выгрузки формировать компактный manifest: reportId, generatedAt/dataCutoff, timezone/service-day rule, filters/scope, source и formula versions, row counts и SHA-256. Live view при изменении источников получает новую revision и ссылку на superseded report. Полный immutable snapshot хранить только для formally published decision/order по утверждённым retention, access и legal-hold правилам; warehouse вводить лишь при отдельном доказанном требовании."
+      }
+    ]
+  },
+  "database-data-engineer": {
+    "responses": [
+      {
+        "finding_id": "RAF-DATA-003",
+        "response": "ACCEPT",
+        "argument": "Критика усиливает, а не отменяет finding. db/schema.ts:194-207 связывает uniqueness с issued event, тогда как tests/v07-operations.test.mjs:32-37 доказывает cancel лишь source-pattern проверкой. Разделение immutable фактов и текущего active claim делает семантику reversal и повторной выдачи явной и лучше проверяемой, чем изменение исторической event-row.",
+        "revised_recommendation": "В block-2 утвердить state machine issue→active→reversed и реализовать отдельный meal_claims (или эквивалентный current-state record) с entitlement_id, active/reversed, version и storage-level uniqueness только для active claim; meal_events оставить append-only, связав reversal_event_id с исходной выдачей. Cancel атомарно закрывает active claim, создаёт reversal event и освобождает entitlement по утверждённому правилу. Acceptance: issue→cancel→reissue succeeds exactly once; two cancels, two reissues и scan/cancel race дают один детерминированный итог; historical totals сохраняют исходную выдачу и её reversal."
+      }
+    ]
+  },
+  "frontend-engineer": {
+    "responses": [
+      {
+        "finding_id": "RAF-FE-001",
+        "response": "ACCEPT",
+        "argument": "Все три возражения обоснованно отделяют change-radius от производительности. RAF-PERF-001 уже владеет бюджетами скорости, поэтому lazy-loading и bundle pass/fail не должны быть acceptance этого finding; широкий поздний refactor также опаснее последовательного извлечения затрагиваемых seams.",
+        "revised_recommendation": "Переименовать area в frontend-client-feature-boundaries и сохранить P2. Перед изменением каждого высокорискового потока извлекать только затрагиваемый screen/data adapter в feature-module, сохраняя props, DOM и API; App оставить shell/router. Каждый малый PR проходит characterization и role E2E, не совмещает смену framework/state/API. Bundle delta публиковать как наблюдение, а lazy-load применять только при измеренном выигрыше по RAF-PERF-001."
+      }
+    ]
+  },
+  "iam-specialist": {
+    "responses": [
+      {
+        "finding_id": "RAF-IAM-005",
+        "response": "ACCEPT",
+        "argument": "Обе критики обоснованно отделяют доказанный technical gap от ещё не принятой policy. db/schema.ts:85-100 не хранит auth_time/acr/amr, а lib/demo-auth.ts:168-193 не фиксирует authorization snapshot/version; поэтому fresh step-up и stale-session prevention остаются P1. Но универсальные пять минут и dual approval для всех high-risk действий не следуют из evidence и могут повредить доступности складской операции.",
+        "revised_recommendation": "Сохранить P1 pilot gate. Ввести auth_time, acr/amr, credential_version и authorization_version; reset, grant, revoke, restore и security/identifiable export обязаны server-side требовать recent step-up с approved strength и отклонять pre-grant/stale bearer sessions. До реализации owner утверждает action-policy matrix: допустимый auth age по действию, required acr/amr, где нужен dual approval, break-glass и post-event review. Не передавать новую credential через сессию инициатора. Acceptance отдельно доказывает stale-session denial, successful approved step-up, replay rejection и выбранные dual-approval/break-glass paths."
+      }
+    ]
+  },
+  "operations-release": {
+    "responses": [
+      {
+        "finding_id": "RAF-OPS-002",
+        "response": "ACCEPT",
+        "argument": "Критика справедлива: политика, настроенный export или наличие backup-файла не закрывают finding. Исходная acceptance уже требует восстановления в изоляции, но рекомендацию следует сделать однозначной: завершением считается только независимый drill, который доказывает согласованность данных, доступность recovery-копии вне повреждённого контура и фактическое соблюдение RPO/RTO.",
+        "revised_recommendation": "Владелец операции утверждает классы данных, retention, RPO/RTO и роли доступа. Реализовать encrypted independent backup с мониторингом и recovery point перед migration/deploy; затем восстановить его в изолированный контур и проверить integrity, golden reads, permissions и измеренное время. Только успешный drill закрывает RAF-OPS-002; DEMO reset не считается backup."
+      },
+      {
+        "finding_id": "RAF-OPS-003",
+        "response": "PARTIAL",
+        "argument": "Принимаю возражение против полной observability platform до thin pilot: evidence не требует нового vendor или широкого tracing. Однако одной доступности сервиса недостаточно — critical journeys должны быть наблюдаемы до пилота, иначе scan/login/schedule failures обнаружит пользователь. Правильная корректировка — поэтапный минимальный telemetry contract, а не снижение требования.",
+        "revised_recommendation": "Первый pilot gate: redacted structured logs с request/correlation/operation ID, SLIs/SLO и простые alerts/synthetic probes для login/session, employee home, meal scan и schedule mutation; зафиксировать baseline и error budgets. Reports, security events, distributed tracing и расширенные dashboards добавлять по подтверждённому pilot scope и инцидентам, без преждевременной observability-платформизации."
+      },
+      {
+        "finding_id": "RAF-REL-001",
+        "response": "ACCEPT",
+        "argument": "Критика точно усиливает исходный finding: manifest сам по себе не доказывает, что были опубликованы описанные им bytes. Различия между quality workflow (pinned Node/npm ci) и publish workflow (floating Node/npm install) подтверждают возможность неповторимой пересборки. Поэтому enforcement exact-byte promotion и rollback rehearsal должны быть явными acceptance conditions.",
+        "revised_recommendation": "В защищённом workflow один раз собирать immutable artifact через pinned runtime и npm ci; manifest связывает commit, lock digest, artifact hash, migration version, checks и approvals. Продвигать те же bytes между раздельными DEMO/staging/pilot projects и DB bindings, запретить rebuild/bypass, выполнить post-deploy smoke и rollback rehearsal по тому же manifest."
+      }
+    ]
+  },
+  "product-manager": {
+    "responses": [
+      {
+        "finding_id": "RAF-PROD-001",
+        "response": "PARTIAL",
+        "argument": "Возражения усиливают предпочтительную реализацию, но не опровергают finding: UI всё ещё называет рекомендацию заказом. При отсутствии supplier contract/manual channel evidence цифровой lifecycle был бы спекулятивным; однако P1 остаётся корректным именно как pilot gate физической услуги, а не как требование расширить DEMO.",
+        "revised_recommendation": "В Block 1 переименовать карточку и exports в «Рекомендация к заказу», убрать ложный статус «Актуально», показать cutoff, formula/source version, ответственного и следующий ручной шаг. До первого пилота письменно утвердить channel, acknowledgement, delivery/acceptance и ежедневную reconciliation ручного handoff. Digital draft→sent→confirmed→delivered создавать только после owner decision и наблюдаемого supplier acknowledgement."
+      },
+      {
+        "finding_id": "RAF-PROD-004",
+        "response": "PARTIAL",
+        "argument": "Критика справедлива: подписанная authority matrix без исполняемого conflict/reconciliation поведения может стать формальностью. Матрица всё же остаётся необходимым product contract до интеграции, поэтому finding и P1 pilot gate сохраняются, но одного документа для acceptance недостаточно.",
+        "revised_recommendation": "Сначала подписать field-authority matrix для критичных HR/warehouse/meal/role полей; затем реализовать только утверждённые adapters с effective-date semantics, quarantine конфликтов, owner resolution workflow, audit и регулярным drift report. До прохождения reconciliation маркировать график/отчёты как оперативные и запрещённые для payroll или дисциплинарных решений. Acceptance включает fixture-конфликты и доказательство, что authority rules реально применяются."
+      },
+      {
+        "finding_id": "RAF-PROD-005",
+        "response": "ACCEPT",
+        "argument": "Возражение о двойном учёте убедительно: отсутствие dependency map создаёт значимую задержку и распыление с рабочим обходным путём, что соответствует P2, тогда как прямой P1-вред уже закреплён за конкретными identity/privacy/data/operations/release gates.",
+        "revised_recommendation": "Понизить RAF-PROD-005 до P2 program-governance и использовать его как индекс, не дополнительный blocker: thin pilot scope, non-goals, assumptions, owner/due date и ссылки на каждый конкретный RAF gate. Порядок остаётся DEMO truth→Pilot Charter/decisions→service flows→technical P1 gates→shadow/limited pilot; go/no-go запрещён, пока любой индексированный P1 не закрыт доказательством или явным owner decision там, где это допустимо."
+      }
+    ]
+  },
+  "qa-experience-performance": {
+    "responses": [
+      {
+        "finding_id": "RAF-PERF-001",
+        "response": "ACCEPT",
+        "argument": "Возражения верны: произвольные Lighthouse/p95 числа до определения устройств, сети, объёма и пикового потока создадут формальный gate без операционного смысла. Finding сохраняется, но порядок должен быть baseline-first и различать честный DEMO evidence от owner-approved pilot budgets.",
+        "revised_recommendation": "Сначала зафиксировать support device/network и peak workload, затем снять cold/warm baseline для login/home, QR open, scan round-trip, schedule matrix и export, публикуя bundle, p50/p95/p99 и error rate. Для DEMO gate достаточно baseline и owned gaps; до pilot Operations утверждает thresholds и concurrency/data profile, после чего staged scan/report load обязан их пройти."
+      },
+      {
+        "finding_id": "RAF-QA-006",
+        "response": "ACCEPT",
+        "argument": "Полная browser/device matrix непропорциональна ближайшему синтетическому DEMO. Допустим честно объявленный Chrome-only DEMO, но это не переносится на corporate pilot: поддерживаемые браузеры и реальная scanner/printer/mobile hardware должны быть утверждены владельцем и проверены до эксплуатации.",
+        "revised_recommendation": "Для DEMO явно указать поддерживаемые browser/device и проверить на них critical states. До pilot утвердить корпоративную support matrix и добавить только входящие в неё desktop/mobile targets; выполнить reviewable visual diffs на ключевых widths/zoom и реальные проверки phone/kiosk, HID scanner, focus/retry и print/export. Не расширять матрицу за пределы утверждённой поддержки."
+      }
+    ]
+  },
+  "qa-lead": {
+    "responses": [
+      {
+        "finding_id": "RAF-QA-001",
+        "response": "ACCEPT",
+        "argument": "Критика справедлива: frozen Clock устраняет недетерминизм, но не определяет правильный контракт. Route возвращает currently visible records, а тест ожидает total seed count; менять число только ради зелёного CI нельзя. Сначала владелец продукта должен определить semantics, затем QA кодирует её в boundary tests.",
+        "revised_recommendation": "Зафиксировать owner-approved directory contract: total или currently visible, inclusivity validFrom/validUntil и timezone. После этого внедрить Clock/frozen now и отдельные fixtures/assertions для before, inside, exact expiry и after; full suite должен проходить независимо от host date. Не корректировать expected count без зафиксированного контракта."
+      },
+      {
+        "finding_id": "RAF-QA-004",
+        "response": "PARTIAL",
+        "argument": "Принимаю ограничение scope: автоматизация всех controls и комбинаций ролей до ближайшего DEMO была бы дорогой и хрупкой. Одновременно сохраняю P1 как pilot gate, потому что критичные mutations, denials и recovery сейчас обходятся прямыми API checks. Для синтетического DEMO допустим P2 residual risk только при явном disclosure и зелёном smoke.",
+        "revised_recommendation": "Установить dual gate. DEMO: зелёный critical smoke и опубликованный список непокрытых рисков. Pilot: настоящие UI happy+negative+retry/recovery journeys с server effect, начиная с operator scan/lost response, supervisor request/approval или transfer, manager schedule/timesheet mutation и employee QR/session recovery; затем расширять по pilot scope и дефектам."
+      },
+      {
+        "finding_id": "RAF-QA-005",
+        "response": "ACCEPT",
+        "argument": "Критика справедливо предупреждает о traceability theatre: строка в таблице не является evidence. Исходный подход следует сделать machine-checkable и привязать к exact release, environment и сроку действия; иначе зелёные headline counts снова подменят доказательство конкретного требования.",
+        "revised_recommendation": "Хранить versioned trace manifest со stable BR/DEC/API/UX ID, risk, positive и negative test ID, expected result, immutable evidence URL, commit и artifact digest, environment/device, owner, expiry и явным GAP. CI проверяет ссылки и freshness; DEMO exit/pilot entry подписываются только против exact release SHA, а просроченный evidence автоматически возвращается в owned GAP."
+      }
+    ]
+  },
+  "simplicity-advocate": {
+    "responses": [
+      {
+        "finding_id": "RAF-SIM-002",
+        "response": "ACCEPT",
+        "argument": "Альтернатива справедливо фиксирует границу решения: runtime contracts нужны для критичных trust boundaries, но массовая схема всех endpoint создаст новый слой случайной сложности. Это уточняет, а не отменяет исходный finding: локальные TypeScript assertions по-прежнему не проверяют фактический JSON, особенно в auth, schedule mutations и meal/QR commands.",
+        "revised_recommendation": "Создать один небольшой shared contract module только для критичных auth, schedule mutation и meal/QR request/response. Для каждой переносимой endpoint-группы схема или узкий hand-written guard выполняет runtime parse, из него выводится TypeScript type, а positive/negative contract tests должны падать при incompatible nullable/enum/error-shape drift. Мигрировать endpoint-by-endpoint; не вводить тотальную codegen, новый API framework или schemas для низкорисковых read routes без отдельного evidence."
+      }
+    ]
+  },
+  "software-architect": {
+    "responses": [
+      {
+        "finding_id": "RAF-ARCH-002",
+        "response": "PARTIAL",
+        "argument": "Принимаю sequencing и anti-overengineering часть критики. worker/index.ts:29-45, db/runtime.ts:529-537, app/api/demo/system/restore/route.ts:6-23 и один project/binding в .openai/hosting.json доказывают, что первая граница должна быть физической и build-time, а не набором интерфейсов. Однако provider-independent seams остаются нужны по мере подключения уже названных pilot dependencies; отказываюсь только от их одновременной speculative реализации.",
+        "revised_recommendation": "Фаза 1, обязательный block-3 gate: отдельные pilot artifact/project/database/credentials; pilot build не содержит DEMO login/seed/restore/scenario routes и отвечает 404 на DEMO paths; startup fail closed при signed mode/data-class/binding marker mismatch; negative deployment test проверяет route and binding inventory. Фаза 2: после owner selection каждого реального IdP, HR source, AuditSink, BlobStorage или notification channel извлекать только соответствующий узкий adapter за characterization/contract tests. Не создавать общий integration framework или неиспользуемые ports заранее."
+      },
+      {
+        "finding_id": "RAF-ARCH-003",
+        "response": "ACCEPT",
+        "argument": "Критика правильно уточняет scope/severity. app/components/DirectoryView.tsx:452-485 доказывает неэффективное base64/D1 хранение, а docs/SECURITY.md:95 формулирует object storage/scanning как P1 именно для pilot. При synthetic-only DEMO без недоверенных uploads непосредственный malware path не доказан; P1 должен быть условным pilot/upload gate, не приоритетнее текущей доменной целостности.",
+        "revised_recommendation": "Для текущего DEMO немедленно запретить arbitrary/user-provided uploads server-side и разрешить только versioned synthetic built-in assets с size/type allowlist; UI и API test должны отклонять иной файл. До первого pilot или недоверенного upload внедрить BlobStorage adapter: D1 хранит object id/hash/metadata/status, list endpoints не возвращают body; upload проверяет size, magic bytes, decode, malware scan и quarantine/approved/rejected lifecycle. Acceptance выполняется на spoofed MIME, malicious fixture, oversized file, quarantined delivery denial и metadata-only listing."
+      },
+      {
+        "finding_id": "RAF-AUDIT-001",
+        "response": "PARTIAL",
+        "argument": "Принимаю, что hash-chain/WORM не должны превращаться в собственную платформу и что неизменяемость без payload minimization/retention может закрепить избыточные ПДн. db/runtime.ts:540-558 и app/page.tsx:3372-3377 всё же доказывают P1 разрыв между resettable D1 и claim «неизменяемый»; локальная таблица не может быть единственным pilot evidence store. Поэтому внешний managed append-only boundary сохраняется, но становится последним шагом после atomic outbox и privacy/legal design.",
+        "revised_recommendation": "Немедленно заменить DEMO copy на «resettable scenario audit». Для pilot: (1) вместе с доменной мутацией атомарно записывать minimal transactional outbox event; (2) утвердить event schema с pseudonymous references, purpose, access separation, retention, deletion/anonymization и legal-hold rules; (3) доставлять в один approved managed append-only sink с acknowledgement, monotonic sequence/gap alarm, observable lag и reconciliation; (4) вычислять critical classification из event type/severity, не из константы. Не строить bespoke blockchain/hash-chain; добавлять cryptographic chaining только если выбранный sink или утверждённый compliance contract не даёт требуемого tamper/gap evidence."
+      }
+    ]
+  },
+  "ui-design-system": {
+    "responses": [
+      {
+        "finding_id": "RAF-UI-001",
+        "response": "PARTIAL",
+        "argument": "Критика верно отделяет conformance, warehouse ergonomics и severity: глобальный минимум font-size не является достаточным критерием, а единый P1 для каждого microtext завышает риск. При этом подтверждённые critical controls, невидимый focus или недоступный status могут создать P1 user harm в пилоте.",
+        "revised_recommendation": "Убрать жёсткий глобальный минимум шрифта и разделить remediation inventory: (A) P1 — подтверждённые нарушения в login, approval/revoke, QR/scanner и иных критичных journeys; (B) P2 — системная типографика/плотность без blocker. Для каждой записи измерять text contrast ≥4.5:1, non-text/focus ≥3:1, 200% zoom/reflow и forced colors; внутренний warehouse target 44×44 сохранять для ключевых controls, с документированными исключениями и альтернативным detail view для плотных матриц."
+      },
+      {
+        "finding_id": "RAF-UI-003",
+        "response": "ACCEPT",
+        "argument": "Альтернатива правильно ограничивает решение: существующая visual identity и root tokens дают достаточную основу, а evidence доказывает cascade/governance defect, но не необходимость отдельной component-library платформы или редизайна.",
+        "revised_recommendation": "После требуемого Council Decision сначала механически устранить undefined tokens и точные дубли, затем консолидировать реально повторяемые Button/IconButton, Field, Status, Modal/Popover, AsyncState, Panel и DataTable styles в текущей системе. Разносить CSS по feature layers только при затронутом изменении, не менять visual identity; acceptance — zero undefined variables, style lint и reviewed key-state screenshots без незапланированного visual delta."
+      }
+    ]
+  },
+  "ux-accessibility": {
+    "responses": [
+      {
+        "finding_id": "RAF-A11Y-001",
+        "response": "ACCEPT",
+        "argument": "Возражения верно показывают, что один focus-trap contract для всех overlays способен создать новый барьер. Finding сохраняется, но modal dialog и non-modal popover должны иметь разные семантику и keyboard behavior при общей визуальной основе.",
+        "revised_recommendation": "Инвентаризировать overlays по типу. ModalDialog: aria-labelledby/aria-describedby, deterministic initial focus, containment/inert background, Escape с busy guard и возврат trigger. Popover/MenuSurface: связь с trigger, предсказуемый reading/tab order, Escape/outside close и return focus без обязательного trap. Keyboard E2E для каждого экземпляра проверяет open, task-appropriate focus, traversal, submit/cancel/error и return."
+      },
+      {
+        "finding_id": "RAF-A11Y-003",
+        "response": "ACCEPT",
+        "argument": "Альтернатива лучше учитывает HID/scanner throughput: принудительный перевод focus на result heading после каждого scan может нарушить непрерывную работу. Доступность требует однократного объявления и сохранения результата, но не обязательной потери input focus.",
+        "revised_recommendation": "Сохранить scanner/input focus contract; success/duplicate объявлять один раз через polite status, denial/error — через assertive alert. Последний результат оставлять доступным в журнале и по явной команде открывать детали; автоочистку приостанавливать при focus/hover/AT interaction и дать pause/continue control. Acceptance совместно проверяет HID scanning, keyboard и screen reader: нет повторного announcement, focus loss или недоступного результата."
+      }
+    ]
+  },
+  "ux-architect": {
+    "responses": [
+      {
+        "finding_id": "RAF-UX-002",
+        "response": "ACCEPT",
+        "argument": "Критика справедливо отвергает механический одинаковый лимит навигации для всех ролей. Подтверждены horizontal discovery и touch-only gap, но состав persistent destinations должен выводиться из срочности/частоты задач, а не быть заранее задан числом.",
+        "revised_recommendation": "Сначала составить per-role task inventory и проверить его с НС/руководителем в складском контексте; затем оставить persistent только подтверждённые high-frequency/urgent destinations, остальные поместить в доступный role hub/«Ещё» с context links из dashboard/notifications. Shift+click заменить явным touch range flow. Acceptance: journeys на 360/390/768px завершаются без скрытого horizontal discovery, keyboard-only action, потери back/resume или пропуска срочной задачи."
+      },
+      {
+        "finding_id": "RAF-UX-003",
+        "response": "PARTIAL",
+        "argument": "Все возражения подтверждают P1 server-state defect, но справедливо отделяют work session от authentication session. Полный logout/401 — один вариант для kiosk/owner policy, а не универсальное acceptance; обязательный инвариант — после Finish сканирование невозможно до явной re-entry ceremony.",
+        "revised_recommendation": "Owner сначала выбирает individual или shared-kiosk contract. Реализовать server work_session_id с operator_id, point_id и состояниями Active→Finishing→Finished/Handover; finish атомарно закрывает work session и пишет audit. Scan требует Active и после finish возвращает machine-readable session_inactive (либо 401/403, если выбран auth logout). UI предлагает явный start/handover/re-login; E2E проверяет отсутствие post-finish issue, корректную attribution и audit chronology для выбранного режима."
+      }
+    ]
+  }
+}

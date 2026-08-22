@@ -1,0 +1,22 @@
+{
+  "responses": [
+    {
+      "finding_id": "RAF-ARCH-002",
+      "response": "PARTIAL",
+      "argument": "Принимаю sequencing и anti-overengineering часть критики. worker/index.ts:29-45, db/runtime.ts:529-537, app/api/demo/system/restore/route.ts:6-23 и один project/binding в .openai/hosting.json доказывают, что первая граница должна быть физической и build-time, а не набором интерфейсов. Однако provider-independent seams остаются нужны по мере подключения уже названных pilot dependencies; отказываюсь только от их одновременной speculative реализации.",
+      "revised_recommendation": "Фаза 1, обязательный block-3 gate: отдельные pilot artifact/project/database/credentials; pilot build не содержит DEMO login/seed/restore/scenario routes и отвечает 404 на DEMO paths; startup fail closed при signed mode/data-class/binding marker mismatch; negative deployment test проверяет route and binding inventory. Фаза 2: после owner selection каждого реального IdP, HR source, AuditSink, BlobStorage или notification channel извлекать только соответствующий узкий adapter за characterization/contract tests. Не создавать общий integration framework или неиспользуемые ports заранее."
+    },
+    {
+      "finding_id": "RAF-ARCH-003",
+      "response": "ACCEPT",
+      "argument": "Критика правильно уточняет scope/severity. app/components/DirectoryView.tsx:452-485 доказывает неэффективное base64/D1 хранение, а docs/SECURITY.md:95 формулирует object storage/scanning как P1 именно для pilot. При synthetic-only DEMO без недоверенных uploads непосредственный malware path не доказан; P1 должен быть условным pilot/upload gate, не приоритетнее текущей доменной целостности.",
+      "revised_recommendation": "Для текущего DEMO немедленно запретить arbitrary/user-provided uploads server-side и разрешить только versioned synthetic built-in assets с size/type allowlist; UI и API test должны отклонять иной файл. До первого pilot или недоверенного upload внедрить BlobStorage adapter: D1 хранит object id/hash/metadata/status, list endpoints не возвращают body; upload проверяет size, magic bytes, decode, malware scan и quarantine/approved/rejected lifecycle. Acceptance выполняется на spoofed MIME, malicious fixture, oversized file, quarantined delivery denial и metadata-only listing."
+    },
+    {
+      "finding_id": "RAF-AUDIT-001",
+      "response": "PARTIAL",
+      "argument": "Принимаю, что hash-chain/WORM не должны превращаться в собственную платформу и что неизменяемость без payload minimization/retention может закрепить избыточные ПДн. db/runtime.ts:540-558 и app/page.tsx:3372-3377 всё же доказывают P1 разрыв между resettable D1 и claim «неизменяемый»; локальная таблица не может быть единственным pilot evidence store. Поэтому внешний managed append-only boundary сохраняется, но становится последним шагом после atomic outbox и privacy/legal design.",
+      "revised_recommendation": "Немедленно заменить DEMO copy на «resettable scenario audit». Для pilot: (1) вместе с доменной мутацией атомарно записывать minimal transactional outbox event; (2) утвердить event schema с pseudonymous references, purpose, access separation, retention, deletion/anonymization и legal-hold rules; (3) доставлять в один approved managed append-only sink с acknowledgement, monotonic sequence/gap alarm, observable lag и reconciliation; (4) вычислять critical classification из event type/severity, не из константы. Не строить bespoke blockchain/hash-chain; добавлять cryptographic chaining только если выбранный sink или утверждённый compliance contract не даёт требуемого tamper/gap evidence."
+    }
+  ]
+}

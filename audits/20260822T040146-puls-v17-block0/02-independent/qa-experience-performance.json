@@ -1,0 +1,148 @@
+{
+  "summary": "Базовая инженерная проверяемость у v1.7 уже есть: lint/build/artifact проходят, 7/7 Chromium Playwright checks работают против изолированной DEMO-базы, браузерные снимки четырёх ролей и мобильного сотрудника не зафиксировали console errors, а клиент явно запрещает офлайн-сканирование. Однако итоговый quality gate не зелёный из-за воспроизводимого 33/34 npm test, а имеющийся E2E-набор остаётся smoke-покрытием. Производительность и нагрузка не измерены, поддержка доказана только в Chromium, visual regression и фактически выполненный accessibility-аудит отсутствуют. Для текущего управляемого DEMO это означает ограниченную, а не нулевую готовность; для корпоративного пилота critical journeys, degraded-network behavior, performance/load и accessibility являются незакрытыми воротами.",
+  "findings": [
+    {
+      "area": "qa baseline / release evidence",
+      "problem": "Контрольная копия не проходит собственный полный quality gate: npm test воспроизводимо даёт 33/34, тогда как TESTING.md продолжает утверждать, что все 34 проверки пройдены. Причина расхождения 12 против 13 элементов справочника не установлена, поэтому нельзя честно объявлять baseline зелёным или выбирать сторону между дефектом seed, контракта и теста.",
+      "evidence": [
+        "baseline-evidence.md:15-21 — lint/build/artifact и 7/7 E2E прошли, но npm test воспроизводимо завершился 33/34: tests/v08-worker.integration.test.mjs:159 ожидал 13 элементов справочника и получил 12.",
+        "docs/TESTING.md:16-27 — документ описывает Worker integration как отдельный уровень и одновременно заявляет, что все 34 теста контрольной точки пройдены.",
+        "docs/TESTING.md:94-101 — Definition of Done требует зелёных npm test и test:e2e."
+      ],
+      "impact": "Релизный статус и документация расходятся с воспроизводимым фактом, а возможная потеря элемента справочника или дрейф ожидаемого контракта остаются без владельца и решения.",
+      "risk": "Если просто изменить ожидаемое число, можно скрыть продуктовую потерю; если просто добавить запись, можно закрепить устаревший тест. В обоих случаях ложнозелёный gate снижает доверие ко всем следующим блокам.",
+      "severity": "P2",
+      "recommendation": "Открыть отдельное исследование с тремя проверками: утверждённый состав справочника/seed, фактический API-ответ и смысл каждого ожидаемого элемента. Зафиксировать решение владельца контракта, затем исправить ровно источник ошибки — seed/route либо assertion — и добавить проверку идентификаторов или обязательных категорий вместо одного хрупкого количества. Обновить TESTING.md только после повторного PASS полного npm test и сохранить лог как baseline evidence.",
+      "estimated_effort": "0.5–2 рабочих дня после подтверждения владельцем ожидаемого состава справочника",
+      "confidence": 1.0,
+      "impact_score": 3,
+      "risk_score": 3,
+      "cost_score": 2,
+      "complexity_score": 2
+    },
+    {
+      "area": "end-to-end journeys / regression coverage",
+      "problem": "Название critical-flows шире фактического покрытия: четыре desktop-теста проверяют вход и открытие экранов, один напрямую проверяет 403 отчёта, один напрямую вызывает scan API, а единственный mobile-тест только входит и открывает раздел QR. Сквозные изменяющие операции через пользовательский интерфейс и их серверные последствия не проверяются.",
+      "evidence": [
+        "baseline-evidence.md:18-21 — успешный E2E baseline состоит лишь из шести desktop checks и одного mobile check.",
+        "e2e/critical-flows.spec.ts:26-61 — UI-сценарии заканчиваются проверкой видимости профиля, сканера, списка сотрудников и двух managerial screens без выполнения рабочих изменений.",
+        "e2e/critical-flows.spec.ts:63-84 — запрет отчёта и duplicate scan проверяются прямыми API-вызовами, поэтому форма, pending state, сообщения, восстановление фокуса и отражение результата в UI не участвуют.",
+        "e2e/mobile.spec.ts:3-10 — мобильный путь проверяет только вход, наличие нижней навигации и открытие питания.",
+        "docs/TESTING.md:29-72 — заявленный перечень критических сценариев включает lock/session expiry, transfer, concurrent scan, отмену выдачи, batch, approvals и выгрузки, существенно превосходя браузерное покрытие.",
+        "docs/ROADMAP.md:27-36 — текущий набор прямо назван smoke/permission paths; расширенные negative paths и полный manual QA checklist не завершены."
+      ],
+      "impact": "Регрессия может пройти CI даже если сотрудник не сможет отправить заявку, начальник — подтвердить и увидеть изменение, оператор — выполнить реальный UI-скан, а руководитель — получить корректную выгрузку и аудит.",
+      "risk": "Критические backend-инварианты могут оставаться зелёными при сломанной интеграции формы, состояния загрузки, сообщения, фокуса, повторного действия или обновления следующего экрана; это создаёт прямой операционный простой в пилоте.",
+      "severity": "P1",
+      "recommendation": "Создать risk-based journey matrix пяти ролей и провести через UI как минимум: activation/forced password/session revoke; schedule request → approve/reject → отражение в графике и аудите; scan success/duplicate/denied/cancel с проверкой журнала и отчёта; meal block/reissue/additional entitlement; transfer и substitute; импорт preview и CSV/XLSX download. Каждый тест должен использовать ephemeral Worker/D1, утверждать пользовательское состояние и серверный side effect, а также иметь хотя бы один recovery/negative вариант. Оставить прямые API-тесты как нижний слой, но не считать их заменой E2E.",
+      "estimated_effort": "1–2 спринта на приоритетный набор, затем обязательное пополнение с каждым изменяемым workflow",
+      "confidence": 1.0,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 4,
+      "complexity_score": 4
+    },
+    {
+      "area": "degraded network / offline / operator recovery",
+      "problem": "Глобальный статус связи основан только на navigator.onLine, а не на достижимости API. Экран сканера всегда показывает «Операторская сессия активна»; POST scan не имеет ограниченного timeout или устойчивого состояния неопределённого результата. Поэтому при доступной локальной сети, но недоступном/медленном сервере интерфейс способен одновременно заявлять активную сессию и выдавать лишь краткое предупреждение об ошибке.",
+      "evidence": [
+        "app/pwa-client.tsx:16-34 — online/offline определяется browser events и navigator.onLine; service worker регистрируется только в production, серверный health check отсутствует.",
+        "app/pwa-client.tsx:52-58 — постоянный banner «Нет связи с сервером» появляется только при online=false.",
+        "app/page.tsx:1689-1707 — scan POST выполняется обычным fetch без AbortController/timeout; ошибка сводится к notifyDemo, после чего busy снимается.",
+        "app/page.tsx:1723-1725 — статус «Операторская сессия активна» рендерится без связи с результатом API или connectivity state.",
+        "public/sw.js:23-45 — service worker сознательно не обслуживает /api и даёт offline fallback только для navigation/static assets.",
+        "tests/v10-security-pwa.test.mjs:5-19 — PWA-тест проверяет наличие строк в исходниках, но не запускает service worker, offline navigation, timeout, 5xx или reconnect в браузере."
+      ],
+      "impact": "На точке питания оператор не получает надёжного ответа, можно ли продолжать работу, повторить скан или ждать подтверждения предыдущей операции; очередь растёт именно в наиболее чувствительный момент сетевой деградации.",
+      "risk": "Серверная проверка корректно fail-closed, поэтому несанкционированная выдача не доказана, но потеря ответа после фактически принятого POST создаёт неопределённость и повторные сканы; misleading active status и бесконечно медленный запрос увеличивают простой и число конфликтов.",
+      "severity": "P1",
+      "recommendation": "Ввести явную state machine healthy/degraded/offline/recovering на основе короткого API heartbeat и результатов рабочих запросов. Для сканирования задать согласованный timeout, сохранять введённый код до определённого результата, блокировать новые действия при неопределённом исходе и давать безопасную сверку по request/operation id перед повтором. Добавить persistent recovery panel вместо одного toast. В Playwright проверить browser offline, API 5xx, timeout, медленный ответ, потерю ответа после commit, reconnect и повтор без двойной выдачи; отдельно проверить production service worker и обновление cache version.",
+      "estimated_effort": "1–2 спринта, включая серверный idempotency/reconciliation контракт и browser chaos tests",
+      "confidence": 0.98,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 4,
+      "complexity_score": 4
+    },
+    {
+      "area": "performance / load / bundle budget",
+      "problem": "Ни baseline, ни CI не содержат пользовательских latency, Core Web Vitals, bundle-size или load/concurrency измерений. При этом вся страница является одним client module, который импортирует QR и иконки и содержит маршрутизацию всех role-specific views, поэтому риск одинаковой загрузочной стоимости для разных ролей реален, но не измерен.",
+      "evidence": [
+        "baseline-evidence.md:13-21 — зафиксированы только lint, build, artifact, E2E и test; данных о времени загрузки, размере JS, API latency или пропускной способности нет.",
+        "package.json:8-20 — scripts не содержат performance, bundle analysis, Lighthouse или load-test команды.",
+        "app/page.tsx:1-53 — корневая страница целиком объявлена use client и синхронно импортирует большой набор UI-иконок, QRCodeSVG и feature components.",
+        "app/page.tsx:3495-3516 — один модуль выбирает все экраны сотрудника, оператора, начальника и руководителя вместо измеренной role/view-level lazy-loading границы.",
+        "docs/ROADMAP.md:27-36 — performance budget и bundle analysis остаются незавершённым quality gate.",
+        "docs/ROADMAP.md:60-64 — нагрузочные тесты отложены до решения о production, хотя ограниченный пилот уже будет зависеть от одновременных сканов, отчётов и кадровой синхронизации."
+      ],
+      "impact": "Нельзя доказать, что портал быстро откроется на поддерживаемом складе/телефоне, что scan ответит в операционно допустимое время и что отчёты не вытеснят транзакции питания при реалистичном объёме данных.",
+      "risk": "Пилот может обнаружить медленный initial JS, рост D1 query latency, конкуренцию scan/report/import и длинные хвосты p95/p99 только на живой смене; build PASS не является доказательством приемлемой производительности.",
+      "severity": "P1",
+      "recommendation": "Совместно с операцией задать отдельные бюджеты для login/home, открытия QR, scan round-trip, schedule matrix и exports: p75 пользовательских метрик, p95/p99 API latency, error rate, допустимая конкуренция и объём сотрудников/смен/событий. Снять cold/warm baseline на минимальном поддерживаемом устройстве и складском профиле сети, добавить bundle analyzer и budgets в CI, затем нагрузить ephemeral/staging Worker реалистичным seed с одновременными scans, reads и report generation. По измерению разделить role/view chunks и отложить QR/report/admin код, если он попадает в ненужный initial bundle.",
+      "estimated_effort": "1–2 спринта на budgets, instrumentation, bundle split и первый load profile; дальнейшее наблюдение постоянно",
+      "confidence": 0.97,
+      "impact_score": 5,
+      "risk_score": 4,
+      "cost_score": 4,
+      "complexity_score": 4
+    },
+    {
+      "area": "cross-browser / responsive / visual regression",
+      "problem": "Автоматическая и ручная браузерная выборка доказывает только Chromium desktop и эмуляцию Pixel 7; Firefox, WebKit/iOS Safari, корпоративный Edge, другие ширины, zoom/font scaling, печать/скачивание QR и фактический USB-сканер не проверены. Visual test проверяет регулярные выражения в исходниках, а не отрисованные пиксели.",
+      "evidence": [
+        "playwright.config.ts:18-29 — настроены только chromium-desktop и chromium-mobile; мобильный проект использует эмулированный Pixel 7.",
+        ".github/workflows/quality.yml:32-48 — CI устанавливает только Chromium и запускает один Playwright suite.",
+        "baseline-evidence.md:23-36 — browser evidence ограничен desktop home четырёх ролей и employee 390×844; сами снимки названы наблюдением, а не заключением.",
+        "tests/v12-visual-language.test.mjs:5-18 — visual-language test читает page.tsx/globals.css и проверяет match/d doesNotMatch, не выполняя screenshot comparison.",
+        "playwright.config.ts:12-17 — screenshots создаются только при падении; утверждаемого visual baseline нет.",
+        "docs/ROADMAP.md:27-36 — visual regression desktop/mobile не выполнен; реальные модели телефонов и scanner/printer оставлены этапу пилота в docs/ROADMAP.md:51-58."
+      ],
+      "impact": "Верстка сложных таблиц, fixed mobile navigation, модальные окна, QR SVG, download/print и scanner focus могут выглядеть и работать иначе в фактически выданных устройствах, оставаясь зелёными в текущем CI.",
+      "risk": "Браузерная несовместимость или визуальное перекрытие выявятся у сотрудника или оператора, а не в PR; особенно уязвимы iOS viewport/zoom, warehouse kiosk policies и HID-сканеры.",
+      "severity": "P2",
+      "recommendation": "Сначала утвердить корпоративную support matrix. Добавить Chromium, Firefox и WebKit desktop/mobile projects в соответствии с ней, а Chrome/Edge, iOS/Android и HID scanner проверить на реальных целевых устройствах. Создать reviewable screenshot baselines для login, home, schedule tables, scanner states, dialogs, errors/empty/loading и QR на ключевых ширинах и при 200% zoom/font scaling; обновление снимка должно требовать осмысленного PR-одобрения, а не автоматической перезаписи.",
+      "estimated_effort": "1–2 спринта на матрицу и visual suite плюс 1–2 дня device-lab на каждую целевую конфигурацию",
+      "confidence": 1.0,
+      "impact_score": 4,
+      "risk_score": 4,
+      "cost_score": 3,
+      "complexity_score": 3
+    },
+    {
+      "area": "accessibility execution evidence",
+      "problem": "Доступность нельзя принять по текущим доказательствам: DOM-снимки показывают полезные accessible names и E2E использует role/name selectors, но нет выполненного automated accessibility scan, полного keyboard journey, screen-reader проверки, измерения contrast, touch targets или поведения при zoom/reflow. Наличие prefers-reduced-motion в CSS проверяется только как строка исходника.",
+      "evidence": [
+        "browser/employee-mobile-390x844.dom.txt:18-24,84-94 — мобильные кнопки и нижняя навигация имеют доступные имена, что является позитивным, но ограниченным семантическим доказательством.",
+        "e2e/critical-flows.spec.ts:26-61 и e2e/mobile.spec.ts:3-10 — проверки используют role/name, но не выполняют Tab/Shift+Tab, focus restoration, screen-reader assertions, zoom или contrast audit.",
+        "package.json:30-50 — в test tooling присутствует Playwright, но нет axe или другого accessibility runner.",
+        "tests/v12-visual-language.test.mjs:10-18 — reduced-motion подтверждается regex по CSS, без запуска браузера с соответствующей media preference.",
+        "docs/ROADMAP.md:27-36 — accessibility scan и исправление слишком мелких подписей прямо отмечены как незавершённые.",
+        "baseline-evidence.md:25-36 — browser inspection фиксирует только отсутствие console errors; accessibility conclusions специально оставлены специалистам и последующим стадиям."
+      ],
+      "impact": "Сотрудник с клавиатурой, увеличением, нарушением зрения или моторики может не завершить вход, QR, заявку или восстановление ошибки, даже если smoke E2E и DOM snapshot зелёные.",
+      "risk": "Обязательный accessibility gate будет заменён косвенными признаками, а блокирующие focus traps, невидимый focus, низкий контраст, мелкие подписи и touch targets обнаружатся после согласования DEMO или уже в пилоте.",
+      "severity": "P1",
+      "recommendation": "Зафиксировать применимый стандарт и support AT matrix (как минимум рассмотреть WCAG 2.2 AA). Запускать axe/эквивалент на основных экранах и состояниях всех ролей; вручную пройти полные journeys только клавиатурой, NVDA+Chrome и VoiceOver+Safari либо утверждёнными корпоративными сочетаниями. Отдельно проверить focus order/return, dialogs/toasts/live regions, error association, contrast, 200–400% zoom/reflow, reduced motion и 44×44 touch targets. Gate должен хранить отчёт: 0 critical/serious automated violations, 0 keyboard blockers и закрытые manual observations с screenshots/video.",
+      "estimated_effort": "1–2 спринта на первый аудит и исправления; automated scan и ручной checklist затем входят в каждый релиз",
+      "confidence": 0.99,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 4,
+      "complexity_score": 4
+    }
+  ],
+  "missed_opportunities": [
+    "Публиковать единый PR quality artifact: test matrix, browser/device coverage, accessibility violations, visual diffs, bundle sizes, Web Vitals и API/load percentiles с сравнением против предыдущей контрольной точки.",
+    "Добавить синтетический production-like monitor для login, employee QR и operator scan/readback без реальных данных, чтобы видеть latency и ошибки между релизами, а не только в CI.",
+    "Создать переиспользуемый network-chaos fixture Playwright для offline, timeout, 429, 5xx, delayed/aborted response и reconnect и применять его к каждому критическому workflow.",
+    "Сделать состояния loading/empty/error/partial/recovery визуальными контрактами компонентов и автоматически снимать их на поддерживаемых ширинах и media preferences."
+  ],
+  "questions": [
+    "Какие точные браузеры, версии ОС, телефоны, kiosk/terminal configurations, принтеры и USB/HID-сканеры являются поддерживаемой корпоративной матрицей?",
+    "Каковы ожидаемые максимумы сотрудников, смен, строк табеля, meal/audit events, одновременных пользователей и сканов в минуту, и какие p75/p95/p99 SLO операция считает приемлемыми?",
+    "Как оператор должен действовать при timeout или потере ответа после scan POST: ждать, сверять последнюю операцию, повторять с idempotency key или переходить на утверждённый ручной процесс?",
+    "Какой accessibility стандарт и какие assistive-technology/browser сочетания обязательны для DEMO approval и корпоративного пилота?",
+    "Каков утверждённый состав справочника в baseline — 12 или 13 элементов — и кто является владельцем этого контракта?",
+    "Допустим ли официально Chrome-only DEMO, или демонстрация руководству также должна быть подтверждена в Edge/Safari/Firefox и на реальном мобильном устройстве?"
+  ]
+}

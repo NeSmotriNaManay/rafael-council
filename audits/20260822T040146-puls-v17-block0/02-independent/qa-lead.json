@@ -1,0 +1,145 @@
+{
+  "summary": "Независимая QA-оценка: 5.4/10. База полезная: lint/build/artifact проходят, Playwright использует ephemeral D1, один worker и failure artifacts, а Worker integration действительно обращается к скомпилированному приложению и in-memory D1. Однако обязательный npm test сейчас красный, и его единственный ранний failure обрывает большую часть наиболее ценных integration-проверок. Найдены четыре P1 и два P2. DEMO можно показывать только с явно зафиксированным известным QA-риском; handover/release нельзя объявлять зелёным до закрытия RAF-QA-001 и повторного полного прогона. Корпоративный pilot не имеет достаточного traceability и release evidence до закрытия всех P1. Оценка ниже 9/10 основана на конкретных исполняемых и документальных разрывах, а не на количестве тестов.",
+  "findings": [
+    {
+      "area": "QA / deterministic fixtures and baseline gate",
+      "problem": "RAF-QA-001 — Обязательный integration gate зависит от реального календарного времени: тест сравнивает публичный, отфильтрованный справочник с полным seed-count, поэтому контрольная ветка воспроизводимо красная после истечения одного материала.",
+      "evidence": [
+        "audits/20260822T040146-puls-v17-block0/baseline-evidence.md:15-21 фиксирует PASS для lint/build/artifact/E2E, но повторяемый FAIL npm test: на tests/v08-worker.integration.test.mjs:159 ожидалось 13, получено 12.",
+        "app/api/demo/directory/route.ts:17-27 берёт new Date() и скрывает записи с valid_until <= now.",
+        "db/demo-seed.ts:203-214 задаёт одному активному объявлению validUntil=2026-08-18T00:00:00.000Z, тогда как аудит выполняется 2026-08-22.",
+        "tests/v08-worker.integration.test.mjs:155-161 требует ровно 13 публичных items, а tests/demo-foundation.test.mjs:3-14 отдельно подтверждает 13 как общее число seed-объектов, не число актуальных публикаций.",
+        "Read-only вычисление на 2026-08-22 тем же active/validFrom/validUntil predicate дало total=13 и visible=12; исключена ровно истёкшая запись. Это доказывает clock coupling, не объявляя фильтрацию продукта дефектом.",
+        "docs/TESTING.md:27 всё ещё утверждает, что все 34 теста пройдены, а docs/TESTING.md:94-100 требует зелёный npm test для Definition of Done."
+      ],
+      "impact": "Ветка не выполняет собственный обязательный DoD, handover-документация сообщает устаревший зелёный статус, а корректная продуктовая фильтрация по сроку публикации ломает тест по мере течения времени.",
+      "risk": "Каждая дата с новым boundary может давать ложный regression либо побуждать разработчика ослабить правильное правило продукта ради теста; текущий красный gate также скрывает другие дефекты.",
+      "severity": "P1",
+      "recommendation": "Ввести инъецируемый Clock/frozen now для route/domain tests и разделить assertions на total seeded и currently visible. Добавить boundary cases до validFrom, внутри окна и ровно/после validUntil. Критерий: тесты дают одинаковый результат при системной дате до и после 18.08.2026, npm test зелёный на чистом commit, а docs/TESTING обновляется только ссылкой на конкретный зелёный run.",
+      "estimated_effort": "1-3 инженерных дня",
+      "confidence": 1.0,
+      "impact_score": 4,
+      "risk_score": 4,
+      "cost_score": 1,
+      "complexity_score": 2
+    },
+    {
+      "area": "QA / integration test isolation and failure diagnostics",
+      "problem": "RAF-QA-002 — Почти весь Worker integration собран в один top-level test на 618 строк: первый assert failure прекращает выполнение всех последующих независимых критических сценариев, поэтому результат 33/34 сильно завышает фактически проверенное покрытие.",
+      "evidence": [
+        "tests/v08-worker.integration.test.mjs:69 открывает единственный test(...), который закрывается только на tests/v08-worker.integration.test.mjs:686; отдельных subtests/fixtures внутри нет.",
+        "Фактический failure расположен на tests/v08-worker.integration.test.mjs:159, поэтому assertions после него в этом run не выполнялись.",
+        "После точки отказа находятся role/substitute/transfer flows (tests/v08-worker.integration.test.mjs:206-299), real QR duplicate/concurrency/expiry (300-378), export/import (453-533), session reset/change/lock (535-638) и restore (649-682).",
+        "docs/TESTING.md:18-25 описывает этот один файл как весь уровень Worker integration, а baseline-evidence.md:18-21 агрегирует отказ как только один тест из 34."
+      ],
+      "impact": "Контрольная точка не имеет свежего доказательства для большей части серверных бизнес-инвариантов, хотя отчётность выглядит почти зелёной; локализация причины и повторный запуск становятся дорогими.",
+      "risk": "Независимый regression в QR race, privilege scope, reset или restore останется незамеченным, пока более ранний несвязанный assert красный; один stateful сценарий также затрудняет параллелизацию и анализ flaky behavior.",
+      "severity": "P1",
+      "recommendation": "Разбить файл на независимые suites по auth/scope, directory, roles/transfer, meals/QR, reports/import, sessions и restore. Каждая suite должна создавать свою in-memory D1 из версии fixture и очищаться в afterEach; общие login/request helpers вынести без общего mutable state. Критерий: искусственный failure directory-suite не препятствует выполнению и отчёту остальных suites, а CI показывает scenario-level результаты.",
+      "estimated_effort": "4-7 инженерных дней",
+      "confidence": 1.0,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 3,
+      "complexity_score": 3
+    },
+    {
+      "area": "QA / behavioral security and business-rule coverage",
+      "problem": "RAF-QA-003 — Значительная часть тестов критичных auth, authorization, role, transfer и pilot-readiness свойств проверяет наличие строк/regex в исходниках, но не выполняет маршрут, не проверяет результат записи и не доказывает отрицательный сценарий.",
+      "evidence": [
+        "docs/TESTING.md:18-24 прямо классифицирует v10/v12/v13/v16 как Static contract, но docs/ROADMAP.md:3-14 одновременно утверждает, что auth, sessions, roles, server-side scope, transfer и account security автоматически проверяются.",
+        "tests/v17-account-security-server.test.mjs:18-50 читает schema/runtime/auth/routes как текст и делает assert.match для lock, reset, session revoke и account scope; endpoint behavior и DB effects не исполняются.",
+        "tests/v14-transfers.test.mjs:5-25 принимает наличие строк DELETE/UPDATE/canDecide за проверку receiving-team invariant; rollback, invalid date, replay и частичная запись не проверяются.",
+        "tests/v13-profiles-roles-exports.test.mjs:5-33 проверяет role grant/revoke и 14-day substitute regex-совпадениями, а tests/v11-pilot-readiness.test.mjs:5-18 делает то же для system status/restore.",
+        "docs/BUSINESS_RULES.md:3-92 содержит обязательные ДОЛЖЕН/НЕЛЬЗЯ/ТОЛЬКО инварианты, а AGENTS.md требует positive+negative tests и integration test для race/replay; исполняемое поведение покрыто лишь частью одного монолитного Worker-сценария."
+      ],
+      "impact": "Тест остаётся зелёным, если опасная логика перестала работать, но нужное слово или SQL-фрагмент сохранились в файле; заявленная защита становится проверкой формы кода, а не результата для пользователя и данных.",
+      "risk": "Ошибки self/team/all, повторное решение заявки, частичный transfer, неверный revoke и отказ хранилища могут пройти CI и проявиться уже на демонстрации или пилоте.",
+      "severity": "P1",
+      "recommendation": "Сохранить static checks только как дешёвый lint-layer, но для каждого обязательного DEC/бизнес-инварианта добавить API/domain integration contract: positive, wrong-role/wrong-team, boundary, malformed input, replay, concurrent request и storage failure/rollback. Критерий: намеренная инверсия каждой защищаемой ветки ломает соответствующий behavioral test; source-string test не считается единственным доказательством P1/P0 control.",
+      "estimated_effort": "8-15 инженерных дней поэтапно, начиная с auth/roles/transfer/restore",
+      "confidence": 0.99,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 4,
+      "complexity_score": 4
+    },
+    {
+      "area": "QA / browser, mobile and non-functional coverage",
+      "problem": "RAF-QA-004 — Зелёные 7/7 Playwright являются узким smoke, а не evidence для заявленных критичных UI-цепочек: реальные формы reset/transfer/timesheet, error/recovery, concurrent QR, privileged actions, accessibility, visual regression и широкий mobile/browser контур не проверяются.",
+      "evidence": [
+        "baseline-evidence.md:18 и baseline-evidence.md:25-34 фиксирует шесть desktop checks и один employee mobile check; это соответствует всего семи тестам.",
+        "e2e/critical-flows.spec.ts:26-61 содержит четыре UI smoke с переходом и проверкой видимости; e2e/critical-flows.spec.ts:63-83 добавляет только один 403 API и success/duplicate через demoScenario, а не полный пользовательский QR workflow.",
+        "e2e/mobile.spec.ts:3-10 проверяет только employee login, наличие mobile navigation и открытие QR-раздела; supervisor/manager/operator, формы, клавиатура, ориентация и recovery отсутствуют.",
+        "playwright.config.ts:18-28 запускает только Chromium Desktop и один Pixel 7 profile.",
+        "docs/PRODUCT_MAP.md:17-107 перечисляет десятки форм, таблиц и действий для пяти ролей, а docs/ROADMAP.md:27-36 оставляет незакрытыми expanded negative paths, accessibility scan, visual regression, coverage и performance budget."
+      ],
+      "impact": "Основные экраны выглядят доступными, но нет автоматического доказательства, что критичное действие можно завершить, ошибку понять и восстановить состояние на реальных размерах/устройствах.",
+      "risk": "Demo может пройти CI с неработающей кнопкой внутри модалки, потерей данных формы, мобильным overflow/focus defect или несовместимостью scanner/browser; pilot даст дорогие полевые дефекты.",
+      "severity": "P2",
+      "recommendation": "Построить риск-ориентированный E2E набор: по одному end-to-end happy+negative workflow каждой роли, reset/forced password, transfer receive/reject, timesheet batch validation, real QR token/replay, role grant/revoke и error/retry. Добавить automated axe-like accessibility gate, visual snapshots ключевых states и минимум Chromium+корпоративный browser/device/scanner matrix. Критерий: каждый P0/P1 control и каждый primary task из PRODUCT_MAP связан с исполняемым browser/API scenario; smoke остаётся быстрым PR subset, расширенный набор идёт nightly/pre-release.",
+      "estimated_effort": "8-14 инженерных дней для критического набора; device matrix уточняется после пилотного оборудования",
+      "confidence": 0.99,
+      "impact_score": 4,
+      "risk_score": 4,
+      "cost_score": 4,
+      "complexity_score": 4
+    },
+    {
+      "area": "QA / CI and artifact release gate",
+      "problem": "RAF-QA-005 — Workflow, создающий и помечающий Sites artifact, не воспроизводит основной quality gate: использует плавающий Node 22 и npm install вместо lock-enforced npm ci, не запускает E2E и не зависит от успешного quality workflow/защиты ветки.",
+      "evidence": [
+        ".github/workflows/quality.yml:18-43 использует Node 22.13.1, npm ci и отдельный E2E job — это более строгий основной gate.",
+        ".github/workflows/build-sites.yml:20-28 использует node-version:22 и npm install, поэтому runtime/dependency resolution отличается от quality gate.",
+        ".github/workflows/build-sites.yml:30-53 выполняет lint/npm test/artifact packaging, но не npm run test:e2e; .github/workflows/build-sites.yml:55-84 всё равно публикует отдельный success commit status и загружает artifact.",
+        "docs/ROADMAP.md:16-25 отмечает workflow как сделанный, но branch protection для main и обязательный PR review — невыполненными.",
+        "docs/TESTING.md:94-101 требует lint, npm test и E2E зелёными для Definition of Done, чего artifact workflow целиком не доказывает."
+      ],
+      "impact": "Два разных определения зелёной сборки могут дать разные результаты; загруженный artifact и success status не гарантируют тот же dependency graph и browser evidence, которые проверял PR.",
+      "risk": "Ручной checkpoint способен произвести артефакт из commit, не прошедшего полный gate, либо после отличающегося npm resolution; без branch protection такой статус нельзя считать release authorization.",
+      "severity": "P2",
+      "recommendation": "Свести build-sites к reusable workflow/needs на один immutable quality result: точный Node, npm ci, lockfile hash, build один раз, E2E против того же artifact, затем package+SHA-256/provenance. Публиковать status только для точного commit после всех required jobs. Включить branch protection с required checks и review. Критерий: artifact workflow не может загрузить пакет, если E2E или любой required check этого SHA неуспешен, и повторная сборка использует идентичные версии.",
+      "estimated_effort": "2-4 инженерных дня плюс настройка GitHub branch protection владельцем",
+      "confidence": 0.99,
+      "impact_score": 4,
+      "risk_score": 3,
+      "cost_score": 2,
+      "complexity_score": 2
+    },
+    {
+      "area": "QA / requirements traceability and pilot release evidence",
+      "problem": "RAF-QA-006 — Нет версионированной цепочки requirement/DEC → acceptance criterion → test ID → run evidence → owner/sign-off; список критических сценариев и Product Map не показывают, какие обязательные правила реально доказаны, а pilot exit criteria ещё не определены.",
+      "evidence": [
+        "docs/BUSINESS_RULES.md:1-92 определяет множество обязательных правил, а docs/DECISIONS.md содержит принятые DEC, но в этих источниках нет stable test IDs или ссылок на evidence runs.",
+        "docs/TESTING.md:29-72 перечисляет критические сценарии буллетами без requirement IDs, конкретных test cases, данных, ожидаемых результатов, владельца и последнего run; docs/TESTING.md:27 содержит уже устаревшее утверждение all passed.",
+        "docs/PRODUCT_MAP.md:3 и docs/PRODUCT_MAP.md:109-111 предназначает карту ручному QA, но ограничивается controls и общей ссылкой на static/E2E, без acceptance result по строкам.",
+        "tests/v11-pilot-readiness.test.mjs:5-18 под названием pilot readiness проверяет только наличие нескольких строк в исходниках, а не pilot environment или exit criteria.",
+        "docs/ROADMAP.md:51-65 оставляет незакрытыми pilot rollback/incident loop, приёмочные критерии и подписи владельцев, нагрузочные/security tests, SLA, backup и retention."
+      ],
+      "impact": "Нельзя ответить, какие обязательные правила доказаны на конкретном SHA, какие только описаны, кто принял остаточный риск и что именно разрешает переход DEMO→pilot.",
+      "risk": "Количество зелёных тестов будет ошибочно принято за готовность; критичный DEC может остаться без проверки, а pilot стартует без измеримых stop/go критериев и подписей ответственных.",
+      "severity": "P1",
+      "recommendation": "Создать минимальную traceability matrix с стабильными BR/DEC/API/UX IDs, уровнем риска, test IDs (automated/manual), fixture/role, expected result, evidence URL+commit, owner и сроком актуальности. Определить отдельные DEMO exit и pilot entry gates: zero open P0/P1, зелёный immutable SHA, approved exceptions с expiry, device/browser matrix, performance/security/load/restore evidence, rollback drill и подписи Product/IT/IB/HR/Operations. Критерий: любой обязательный DEC трассируется до хотя бы одного positive и одного negative evidence item либо явно помечен GAP с владельцем.",
+      "estimated_effort": "3-6 инженерных/QA дней для baseline matrix; далее поддержка в каждом PR",
+      "confidence": 0.99,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 3,
+      "complexity_score": 3
+    }
+  ],
+  "missed_opportunities": [
+    "Вынести единый TestClock и versioned fixture factory для unit, Worker integration и E2E, чтобы даты, expiry, idle timeout и scheduled content проверялись одинаковыми boundary tables.",
+    "Добавить line/branch coverage только как навигационный сигнал и mutation testing для permissions, schedule rules, QR state machine и recovery: важен тест, который падает при изменении инварианта, а не высокий процент сам по себе.",
+    "Ввести executable API schemas/contract tests для 37 Route Handlers, включая единый error envelope и backward compatibility между DEMO UI и Worker artifact.",
+    "Собирать trend по duration, retry-pass/flaky, quarantined tests и самым частым failure signatures; CI retries сейчас могут скрыть нестабильность без отдельного отчёта.",
+    "Разделить быстрый PR gate, расширенный nightly и pilot preflight, сохраняя JUnit/HTML/trace, screenshot, artifact digest и environment manifest как один release evidence bundle."
+  ],
+  "questions": [
+    "Какой runtime является эталоном release evidence: baseline Node 26.7.0, CI Node 22.13.1 или Cloudflare Worker runtime, и нужен ли совместимый matrix?",
+    "Является ли build-sites artifact фактическим deployable кандидатом или только внутренним preview; кто имеет право запустить workflow_dispatch и утвердить его выпуск?",
+    "Какие корпоративные браузеры, модели телефонов, сканеры/камеры и сетевые ограничения войдут в обязательную pilot device matrix?",
+    "Кто подписывает DEMO exit и pilot entry со стороны Product, склада, IT, ИБ, HR/ПДн, и какие измеримые stop/go thresholds они принимают?",
+    "Какие DEC/бизнес-инварианты владелец считает release-blocking, чтобы первым этапом превратить их static checks в независимые behavioral tests?"
+  ]
+}

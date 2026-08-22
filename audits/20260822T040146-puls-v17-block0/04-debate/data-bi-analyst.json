@@ -1,0 +1,125 @@
+{
+  "responses": [
+    {
+      "finding_id": "RAF-BI-001",
+      "position": "EXTEND",
+      "argument": "Finding верно выявляет расхождение, но формула не должна быть исправлена до owner decision о зерне заказа и service day. Entitlement-grain точнее текущего shift-grain, однако требует явных правил revoked/cancelled/already-issued.",
+      "evidence": [
+        "docs/BUSINESS_RULES.md:51-57 определяет regular, additional, blocked и cancelled доменные состояния.",
+        "lib/demo-reports.ts:250-279 строит planned из primary/overtime shift entries.",
+        "lib/demo-reports.ts:318-325 вычисляет remaining через Math.max(0, planned-issued), скрывая отрицательную разницу."
+      ],
+      "proposed_change": "Утвердить metric contract: grain, warehouse timezone/service-day, включение base/overtime/manual additional и правила revoked/cancelled/issued. Показывать компоненты отдельно и signed variance; fixtures обязаны сходиться до строки entitlement."
+    },
+    {
+      "finding_id": "RAF-BI-002",
+      "position": "ALTERNATIVE",
+      "argument": "Полная физическая воспроизводимость каждого live-отчёта может конфликтовать с retention/minimization и дорого хранить snapshots. Нужны два режима: immutable published evidence для решений и versioned corrected live view для операционной работы.",
+      "evidence": [
+        "docs/PRODUCT.md:55 заявляет ценность воспроизводимых отчётов.",
+        "app/api/demo/shifts/[id]/route.ts:31 обновляет shift entry in place, поэтому одинаковые фильтры позже могут дать другой результат.",
+        "RAF-PRIV-005 требует retention/purge/legal-hold lifecycle, что ограничивает бессрочное хранение детальных snapshots."
+      ],
+      "proposed_change": "Каждой выгрузке выдавать reportId, cutoff, formulaVersion, source revisions, filters, row counts и digest. Снимок хранить только для formally published decision/order по утверждённому retention; live view помечать новой revision и ссылкой на superseded report."
+    },
+    {
+      "finding_id": "RAF-BI-003",
+      "position": "AGREE",
+      "argument": "Текущие KPI смешивают записи и людей, а «критичная ошибка» не имеет управляемого определения. Это семантическая ошибка, не только UI copy: процент может выглядеть точным при неверном grain.",
+      "evidence": [
+        "app/page.tsx:2843-2876 считает «В смене сегодня» как workingDays+overtimeDays и делит на employees.",
+        "lib/demo-reports.ts:471-484 учитывает primary и overtime как отдельные записи/счётчики.",
+        "app/api/demo/audit/route.ts:112-151 возвращает events/downloads/authored, но не authoritative critical classification."
+      ],
+      "proposed_change": "Создать versioned metric dictionary с owner, grain, numerator/denominator, timezone, exclusions и null rules. «В смене» считать distinct employees; overtime показывать отдельно; critical count строить только по утверждённому event taxonomy."
+    },
+    {
+      "finding_id": "RAF-BI-004",
+      "position": "AGREE",
+      "argument": "Итоги включают overtime minutes, тогда как day-level rows их не показывают; пользователь не может воспроизвести сумму. Отдельная детализация немного расширит файл, но делает отчёт проверяемым.",
+      "evidence": [
+        "lib/demo-reports.ts:471-475 прибавляет planned/actual minutes до ветки source='overtime'.",
+        "lib/demo-reports.ts:477-484 не добавляет overtime entry в row.days.",
+        "lib/demo-reports.ts:550-567 строит видимые day columns только из row.days, но выводит общие planned/actual totals."
+      ],
+      "proposed_change": "Отображать overtime по датам отдельной строкой/колонкой или как primary+overtime breakdown; JSON, CSV и XLSX fixtures должны доказывать, что сумма видимых day details равна строковому и общему итогу."
+    },
+    {
+      "finding_id": "RAF-DATA-004",
+      "position": "AGREE",
+      "argument": "Historical facts действительно атрибутируются через текущую employee card. Для closed-period analytics нужен event-time team/job snapshot или effective-dated dimension; current-state join допустим только в явно названном live view.",
+      "evidence": [
+        "docs/BUSINESS_RULES.md:30-37 требует сохранять историю до даты transfer за исходной сменой.",
+        "lib/demo-reports.ts:290-296 группирует meal facts по текущему e.team_id.",
+        "lib/demo-reports.ts:299-309 также выводит event teamName через текущий employees→teams join."
+      ],
+      "proposed_change": "Сохранять team/job/eligibility context на shift/entitlement/event либо вводить effective-dated dimension. Разделить as-of и current-state отчёты; transfer fixtures должны оставлять закрытые totals и scope неизменными."
+    },
+    {
+      "finding_id": "RAF-DATA-005",
+      "position": "AGREE",
+      "argument": "Тихая обрезка делает summary и detail несверяемыми и опасна именно потому, что малый DEMO seed не проявляет дефект. Preview и export требуют разных контрактов.",
+      "evidence": [
+        "lib/demo-reports.ts:299-310 ограничивает meal events LIMIT 300.",
+        "lib/demo-reports.ts:363-393 строит CSV/XLSX из уже ограниченного report.events.",
+        "app/api/demo/audit/route.ts:112-116 ограничивает audit query LIMIT 500."
+      ],
+      "proposed_change": "Preview возвращает totalCount, returnedCount, truncated и cursor; export потоково/пакетно выдаёт все строки либо явно завершается ошибкой. Добавить 301/501 fixtures и reconcile aggregate totals с полным detail."
+    },
+    {
+      "finding_id": "RAF-AUDIT-001",
+      "position": "EXTEND",
+      "argument": "Append-only sink защищает evidence, но не делает KPI-классификацию авторитетной автоматически. Event taxonomy и formula version должны управляться отдельно; иначе неизменяемый журнал всё равно даст неоднозначные «critical» цифры.",
+      "evidence": [
+        "db/runtime.ts:540-558 включает audit_events в DEMO reset.",
+        "app/api/demo/audit/route.ts:112-151 не возвращает governed severity taxonomy.",
+        "RAF-BI-003 фиксирует отсутствие formal critical classification."
+      ],
+      "proposed_change": "Помимо external append-only copy хранить event schema/taxonomy version, sequence/gap reconciliation и classification owner. Dashboard должен показывать formula/taxonomy version и unknown events, а не превращать их в ноль."
+    },
+    {
+      "finding_id": "RAF-PRIV-004",
+      "position": "EXTEND",
+      "argument": "Aggregates по умолчанию правильны, но сверка спора или поставщика иногда требует идентифицируемого detail. Полный запрет ухудшит reconciliation; нужен controlled exception с минимальным scope и сроком.",
+      "evidence": [
+        "lib/demo-reports.ts:299-375 выбирает и экспортирует demo_code, display_name, team, time, result и reason.",
+        "app/api/demo/reports/meals/route.ts:22-38 пишет audit download, но текущий metadata не доказывает purpose/recipient/expiry.",
+        "RAF-DATA-005 показывает, что даже разрешённый detail export сейчас может быть неполным."
+      ],
+      "proposed_change": "Default — агрегат. Именной export требует отдельного permission, purpose/case, минимального периода/scope, recipient/expiry label и audit evidence; acceptance одновременно проверяет privacy controls и полноту разрешённой выборки."
+    },
+    {
+      "finding_id": "RAF-LEG-001",
+      "position": "AGREE",
+      "argument": "Пока источник официального учёта и dispute process не определены, термин «табель» создаёт ложный статус. Временная маркировка дешевле, чем последующая сверка решений, принятых по неофициальным данным.",
+      "evidence": [
+        "app/page.tsx:3189-3193 называет выгрузку «Табель за период».",
+        "lib/demo-reports.ts:573-580 использует titles «Табель за период»/«Табель».",
+        "01-request.json отделяет working DEMO от корпоративного пилота и запрещает считать их одинаковой готовностью."
+      ],
+      "proposed_change": "До HR/Legal owner decision назвать экран и export «Оперативный график / предварительный учёт», добавить watermark и source/cutoff. Pilot entry должен назвать official system, reconciliation owner, correction и dispute path."
+    },
+    {
+      "finding_id": "RAF-PROD-001",
+      "position": "ALTERNATIVE",
+      "argument": "BI может надёжно рассчитать recommendation, но не должен изображать supplier transaction. Для первого пилота manual handoff предпочтительнее несуществующего цифрового lifecycle; статус заказа появится только при наблюдаемом acknowledgement.",
+      "evidence": [
+        "app/page.tsx:3193 называет расчёт «заказом питания».",
+        "lib/demo-reports.ts:249-339 вычисляет план/факт, но не supplier submission/acknowledgement/delivery.",
+        "RAF-PROD-001 acceptance прямо допускает truthful manual handoff."
+      ],
+      "proposed_change": "Переименовать показатель в «Рекомендация к заказу», показать cutoff, formula version и ответственного за внешнюю отправку. Digital order statuses вводить только вместе с supplier acknowledgement, delivery и reconciliation events."
+    },
+    {
+      "finding_id": "RAF-QA-005",
+      "position": "EXTEND",
+      "argument": "Traceability без versioned metric contract докажет лишь запуск теста, но не смысл числа. Для BI evidence должен связывать requirement с formula version, grain, fixture и reconciliation result.",
+      "evidence": [
+        "docs/TESTING.md:29-72 перечисляет сценарии без stable metric IDs/formula versions.",
+        "RAF-BI-001—RAF-BI-004 требуют owner decisions о grain, history и detail.",
+        "app/page.tsx:3303-3305 показывает server-backed reports без раскрытия formula/cutoff."
+      ],
+      "proposed_change": "В readiness matrix добавить metric ID/version, grain, source/cutoff, owner, golden fixture и totals=detail assertion; change формулы без нового version и обновлённого evidence не может считаться тем же прошедшим требованием."
+    }
+  ]
+}

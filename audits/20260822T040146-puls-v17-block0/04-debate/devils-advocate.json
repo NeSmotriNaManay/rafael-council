@@ -1,0 +1,141 @@
+{
+  "responses": [
+    {
+      "finding_id": "RAF-PROD-005",
+      "position": "AGREE",
+      "argument": "Формулировка «быстро переключить DEMO в пилот» скрывает отдельную программу квалификации. Текущий продукт доказывает связность синтетического сценария, но не корпоративную идентичность, правовой режим данных, восстановление, поддержку или физическую операцию точки питания.",
+      "evidence": [
+        "docs/ROADMAP.md:39-49 оставляет незакрытыми owners, SSO/deprovisioning, MFA, zones, operator policy, database/backup, storage и external alerts/SIEM.",
+        "docs/ROADMAP.md:51-64 отдельно требует device tests, training, rollback/incident channel, acceptance, SLA, backup и retention.",
+        "docs/CONTRADICTIONS.md:18-26 перечисляет критичные организационные и правовые решения до пилота."
+      ],
+      "proposed_change": "Переименовать следующий этап в pilot design and qualification. До оценки срока подписать dependency map с владельцами, non-goals и go/no-go gates; затем проверить узкий thin slice: отдельный контур, одна точка, одна смена, минимальные SSO/HR seams и без payroll/timekeeping authority."
+    },
+    {
+      "finding_id": "RAF-PROD-003",
+      "position": "EXTEND",
+      "argument": "Одна DEMO-плашка не устраняет ложную гарантию, если исполнительные экраны, статусы и выгрузки продолжают говорить «сегодня», «живые», «актуально» или «неизменяемая». Истинность должна быть системным контрактом, а не локальным текстовым исправлением.",
+      "evidence": [
+        "db/demo-seed.ts:66 фиксирует DEMO_REFERENCE_DATE как 2026-08-10.",
+        "app/page.tsx:1902-1918 показывает «Сегодня, 10 августа» и статус «Актуально».",
+        "app/page.tsx:2871-2888 называет fixed seed «живыми данными демобазы» и «фактическими операциями».",
+        "app/page.tsx:3372-3377 заявляет «Неизменяемая история» и показывает константный ноль критичных ошибок."
+      ],
+      "proposed_change": "Использовать единый BusinessClock и обязательный scenario descriptor во всех экранах и exports; удалить неподтверждённые current/live/immutable claims. К leadership walkthrough приложить readiness matrix и показать хотя бы один denial/conflict и один server/network failure, чтобы решение не опиралось только на happy path."
+    },
+    {
+      "finding_id": "RAF-OPS-001",
+      "position": "EXTEND",
+      "argument": "Главный неразрешённый случай — потеря ответа после успешного commit: оператор не знает, повторять ли скан, а fail-closed режим превращается в физическую очередь. Простое сообщение «нет сети» не обеспечивает непрерывность и не доказывает отсутствие двойной выдачи.",
+      "evidence": [
+        "docs/DECISIONS.md:32-39 запрещает offline issuance и требует server-authoritative scan.",
+        "app/page.tsx:1689-1707 выполняет scan fetch без bounded timeout, operation id или outcome lookup.",
+        "app/page.tsx:1723-1725 безусловно сообщает об активной operator session даже при недоступном API.",
+        "public/offline.html:19-25 предлагает только reload и не определяет операционный процесс."
+      ],
+      "proposed_change": "Не ослаблять DEC-004 без нового Council Decision. Добавить idempotent operation id, bounded timeout, status lookup, сохранение input и persistent degraded state; затем провести field game day для timeout, 5xx, lost response, reconnect и очереди с утверждёнными stop/escalation/reconciliation правилами."
+    },
+    {
+      "finding_id": "RAF-DATA-001",
+      "position": "EXTEND",
+      "argument": "Канонический migration ledger необходим, но сам по себе не доказывает безопасное обновление существующего состояния. Два файла 0002 и runtime DDL требуют не только переименования, а воспроизводимого upgrade-path с retry и проверкой результата на production-like clone.",
+      "evidence": [
+        "drizzle/meta/_journal.json:4-18 регистрирует только migrations 0000 и 0001.",
+        "drizzle/0002_shocking_songbird.sql:1-16 и drizzle/0002_operational_timesheet_meals.sql:1-24 используют один ordinal для разных изменений.",
+        "db/runtime.ts:292-364 выполняет PRAGMA, ALTER и backfill во время runtime initialization."
+      ],
+      "proposed_change": "Зафиксировать один ledger и baseline, вынести миграции в отдельный release job и доказать empty→latest, N-1→latest, interrupted retry, schema diff и roll-forward rehearsal на clone после recovery point. Environment fencing и отсутствие DEMO seed/reset должны отдельно закрываться RAF-ARCH-002."
+    },
+    {
+      "finding_id": "RAF-PROD-004",
+      "position": "CHALLENGE",
+      "argument": "Подписанная data-authority matrix легко становится документом без операционного эффекта. Если интеграционные adapters не применяют effective dates, conflict rules и reconciliation, текущие UI-термины всё равно превратят operational schedule и meal history в теневой кадровый источник.",
+      "evidence": [
+        "docs/CONTRADICTIONS.md:12-14 оставляет нерешёнными zone model, individual/shared operator accounts и official timesheet status.",
+        "docs/ROADMAP.md:68-75 запрещает использовать operational schedule как official timesheet/payroll source до Council Decision.",
+        "app/page.tsx:1325-1351 продолжает называть матрицу «График и табель» и разрешает manager исправлять ячейки.",
+        "app/page.tsx:3189-3193 предлагает «Табель за период» и идентифицируемую историю питания."
+      ],
+      "proposed_change": "Помимо матрицы реализовать узкие adapters с effective-date semantics, quarantine конфликтов, owner workflow и регулярным drift/reconciliation report. До отдельной acceptance помечать schedule/reports как operational и запрещённые для payroll или дисциплинарных решений."
+    },
+    {
+      "finding_id": "RAF-QA-005",
+      "position": "CHALLENGE",
+      "argument": "Traceability spreadsheet может создать второй слой optimistic assurance: наличие строки не доказывает исполнение требования. Нужна непрерывная связь с конкретным SHA, artifact, environment и сроком действия evidence, иначе matrix станет формальностью.",
+      "evidence": [
+        "tests/v11-pilot-readiness.test.mjs:5-18 проверяет наличие файлов/текста, а не работоспособность pilot controls.",
+        "e2e/critical-flows.spec.ts:63-84 проверяет denial и duplicate прямыми API calls, минуя операторский UI и recovery.",
+        "e2e/mobile.spec.ts:3-10 покрывает только login, нижнюю навигацию и открытие meal page.",
+        "docs/ROADMAP.md:27-36 оставляет accessibility, visual regression, negative paths, API schemas и performance budget незакрытыми."
+      ],
+      "proposed_change": "Сделать matrix machine-checkable: requirement/DEC ID, positive и negative test, immutable evidence URL, commit и artifact digest, environment/device, owner, expiry и явный GAP. DEMO exit и pilot entry подписывать только против exact release SHA; просроченный или неприменимый evidence автоматически возвращает GAP."
+    },
+    {
+      "finding_id": "RAF-ARCH-002",
+      "position": "CHALLENGE",
+      "argument": "APP_MODE и composition root недостаточны, если один deployable artifact всё ещё содержит DEMO login, seed, restore или scenario routes. Ошибка конфигурации тогда остаётся единственной границей между синтетикой и реальными данными.",
+      "evidence": [
+        "worker/index.ts:29-45 передаёт один Env приложению без mode gate.",
+        "db/runtime.ts:529-537 запускает DEMO initialization из runtime path.",
+        "app/api/demo/system/restore/route.ts:6-23 сохраняет destructive restore на поверхности приложения.",
+        ".openai/hosting.json:1-5 описывает один project_id и один DB binding."
+      ],
+      "proposed_change": "Требовать физически отдельные artifact/project/database/credentials. Pilot build не должен включать DEMO routes или seed accounts, должен отвечать 404 на DEMO paths и fail startup при marker mismatch; это подтвердить negative deployment test, а не только code review конфигурации."
+    },
+    {
+      "finding_id": "RAF-QA-001",
+      "position": "CHALLENGE",
+      "argument": "Заморозка часов устранит недетерминизм, но может просто зафиксировать неверное ожидание. Сейчас неизвестно, является ли контракт directory общим seed count или только currently visible records; это продуктовый вопрос, а не автоматически дефект теста или реализации.",
+      "evidence": [
+        "app/api/demo/directory/route.ts:17-27 использует new Date() и фильтрует записи по validity window.",
+        "tests/v08-worker.integration.test.mjs:155-161 ожидает 13 элементов без отдельного утверждения total-versus-visible contract.",
+        "db/demo-seed.ts:203-214 содержит запись со сроком до 2026-08-18, из-за чего результат зависит от даты запуска."
+      ],
+      "proposed_change": "Сначала владелец продукта фиксирует contract total/visible и boundary semantics; затем внедрить Clock и отдельные fixtures/assertions для before, inside, exact expiry и after. Не менять ожидаемое число только ради зелёного baseline."
+    },
+    {
+      "finding_id": "RAF-REL-001",
+      "position": "CHALLENGE",
+      "argument": "Release manifest бесполезен, если его можно создать для одного build, а затем пересобрать или опубликовать другой. Нужен принудительный promotion одних и тех же bytes и доказанный rollback, а не только метаданные о намерении.",
+      "evidence": [
+        ".github/workflows/quality.yml:23-43 использует pinned Node 22.13.1, npm ci и Chromium E2E.",
+        ".github/workflows/build-sites.yml:23-28 использует floating Node 22 и npm install.",
+        ".github/workflows/build-sites.yml:46-84 публикует отдельный artifact/status без полного same-SHA E2E gate."
+      ],
+      "proposed_change": "Собирать immutable artifact один раз в защищённом workflow, прикреплять digest/SBOM/checks/approvals и продвигать exact bytes между staging и pilot. Запретить rebuild/bypass, проверить environment separation и выполнить rollback rehearsal с тем же manifest."
+    },
+    {
+      "finding_id": "RAF-OPS-002",
+      "position": "CHALLENGE",
+      "argument": "Политика backup или успешный export не являются recovery evidence. До независимого restore drill неизвестно, восстанавливаются ли согласованные данные, укладывается ли процесс в RTO/RPO и не зависит ли он от того же повреждённого контура.",
+      "evidence": [
+        "docs/ROADMAP.md:39-49 относит encrypted backup и restore drill к незавершённому Corporate pilot design.",
+        "docs/ROADMAP.md:60-64 оставляет SLA, backup и retention условием production decision.",
+        "docs/DATABASE.md:66-76 прямо отличает DEMO restore от backup."
+      ],
+      "proposed_change": "Утвердить data classes, RPO/RTO и независимый retention; создать recovery point перед migration/deploy. Провести restore в изолированный контур и проверить integrity, golden reads, permissions и фактическое время восстановления; только drill закрывает finding."
+    },
+    {
+      "finding_id": "RAF-PERF-001",
+      "position": "ALTERNATIVE",
+      "argument": "Произвольный Lighthouse score или общий p95 создаст зелёную цифру без связи со складской нагрузкой. Сначала нужно определить реальные устройства, сеть, объём данных, конкурентность и критичные действия, затем ставить budgets по этим сценариям.",
+      "evidence": [
+        "docs/ROADMAP.md:27-36 оставляет performance budget и bundle analysis незавершёнными.",
+        "package.json:8-20 не содержит performance, bundle-analysis или load-test scripts.",
+        "playwright.config.ts:18-28 моделирует только Chromium desktop и Pixel 7, но не подтверждает складские устройства/сеть."
+      ],
+      "proposed_change": "Снять cold/warm baseline на минимальном поддерживаемом устройстве и деградированной сети для login/home, QR open, scan round-trip, schedule matrix и exports. Владелец операции утверждает peak workload и допустимые p75 UI, p95/p99 API/error-rate thresholds; затем staged load доказывает budgets."
+    },
+    {
+      "finding_id": "RAF-PROD-002",
+      "position": "EXTEND",
+      "argument": "Подписанный Pilot Charter не защищает от sunk-cost escalation, если метрики не имеют baseline, stop thresholds, источника и заранее назначенного лица, способного остановить пилот. Общая цель «проверить продукт» недостаточна для go/no-go.",
+      "evidence": [
+        "docs/ROADMAP.md:41 оставляет product, IT, security, HR и privacy owners будущим checkbox.",
+        "docs/ROADMAP.md:58 обещает ежедневный разбор ошибок и метрик, но не определяет метрики и пороги.",
+        "docs/ROADMAP.md:60-64 перечисляет условия production decision без датированного decision mechanism."
+      ],
+      "proposed_change": "Зафиксировать baseline существующего процесса, 5–8 outcome/guardrail metrics, источник и частоту каждого показателя, target и stop thresholds, accountable owner и дату решения. Charter должен заранее определять pause/exit actions и хранить evidence, а не только итоговую оценку."
+    }
+  ]
+}

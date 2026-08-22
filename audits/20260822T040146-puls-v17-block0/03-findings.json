@@ -1,0 +1,2719 @@
+{
+  "run_id": "20260822T040146-puls-v17-block0",
+  "stage": "03-findings",
+  "product": "Пульс Логистика v1.7",
+  "source_branch": "council/project-handover-v1.7",
+  "source_commit": "7480163f30cfc39f13921cf435d81731191ae5b2",
+  "summary": "Neutral Stage 3 normalization after adjudication: materially overlapping submissions share one stable RAF finding; distinct risks and recorded tensions remain separate.",
+  "raw_count": 101,
+  "canonical_count": 57,
+  "findings": [
+    {
+      "id": "RAF-A11Y-001",
+      "product": "Пульс Логистика v1.7",
+      "area": "accessibility",
+      "agent": "ux-accessibility",
+      "problem": "Dialogs/popovers lack consistent initial focus, containment, Escape close and return to invoker.",
+      "evidence": [
+        "[ux-accessibility#5] app/page.tsx:409 — форма общего диалога не имеет ref, initial focus или keyboard handler.",
+        "[frontend-engineer#5] app/page.tsx:407-421 реализует DemoDialog только как backdrop + form и закрытие мышью; keyboard/focus."
+      ],
+      "impact": "Screen-reader пользователь может не услышать контекст открытия, клавиатурный — уйти на controls под overlay или потерять место после.",
+      "risk": "Потеря фокуса в критичной форме повышает вероятность ошибки и фактически блокирует часть пользователей от завершения задачи.",
+      "severity": "P2",
+      "recommendation": "Создать единый Dialog primitive: aria-labelledby/aria-describedby, детерминированный initial focus, trap, Escape с запретом закрытия во время server mutation, inert фона и возврат focus trigger. Мигрировать все dialog implementations и добавить Playwright keyboard tests плюс.",
+      "estimated_effort": "Средний: 3–5 дней на primitive, миграцию и проверки.",
+      "confidence": 0.99,
+      "impact_score": 4,
+      "risk_score": 4,
+      "cost_score": 3,
+      "complexity_score": 3,
+      "source_submissions": [
+        "frontend-engineer#5",
+        "ui-design-system#3",
+        "ux-accessibility#5",
+        "ux-architect#6"
+      ],
+      "normalization_note": "Merged 4 submissions because they describe the same underlying risk with compatible remediation; strongest severity and scores are retained.",
+      "acceptance_evidence": "Keyboard E2E covers open, initial focus, traversal, submit, cancel, Escape and return for every overlay.",
+      "proposed_block": "block-5-ux-ui-accessibility",
+      "subarea": "accessibility-dialog-popover-focus-lifecycle"
+    },
+    {
+      "id": "RAF-A11Y-002",
+      "product": "Пульс Логистика v1.7",
+      "area": "accessibility",
+      "agent": "ux-accessibility",
+      "problem": "The offscreen mobile sidebar can remain tabbable and exposed as a navigation landmark.",
+      "evidence": [
+        "[ux-accessibility#4] app/page.tsx:3520 — Sidebar рендерится всегда независимо от menuOpen.",
+        "[ux-accessibility#4] app/page.tsx:3528 — MobileNav одновременно рендерится отдельным landmark."
+      ],
+      "impact": "Keyboard и screen-reader пользователь проходит невидимые дубли перед основным контентом, слышит два набора одинаковых пунктов и не.",
+      "risk": "Фокус может оказаться на невидимом элементе; мобильная навигация становится непредсказуемой и замедляет срочное выполнение задач.",
+      "severity": "P2",
+      "recommendation": "В закрытом состоянии unmount sidebar либо применять inert и aria-hidden с гарантированным исключением controls из tab order. Кнопке меню добавить aria-expanded/aria-controls.",
+      "estimated_effort": "Небольшой: 1–3 дня на drawer primitive и тесты.",
+      "confidence": 0.99,
+      "impact_score": 4,
+      "risk_score": 3,
+      "cost_score": 2,
+      "complexity_score": 2,
+      "source_submissions": [
+        "ux-accessibility#4"
+      ],
+      "normalization_note": "Kept distinct because no other submission described the same underlying risk with the same remediation and acceptance contract.",
+      "acceptance_evidence": "Closed drawer has no tab stops/landmark exposure; aria-expanded and focus lifecycle pass keyboard tests.",
+      "proposed_block": "block-5-ux-ui-accessibility",
+      "subarea": "accessibility-mobile-navigation-focus-order"
+    },
+    {
+      "id": "RAF-A11Y-003",
+      "product": "Пульс Логистика v1.7",
+      "area": "accessibility",
+      "agent": "ux-accessibility",
+      "problem": "Scanner outcomes are not reliably announced, focused or retained for assistive-technology users.",
+      "evidence": [
+        "[ux-accessibility#6] app/page.tsx:1680 — по истечении восьми секунд результат удаляется автоматически.",
+        "[ux-accessibility#6] app/page.tsx:1676 — при появлении scanResult запускается автоматический обратный отсчёт."
+      ],
+      "impact": "Screen-reader пользователь может не получить результат выдачи и потерять focus; пользователь с когнитивными или зрительными ограничениями.",
+      "risk": "Оператор способен повторить уже успешный скан, неверно интерпретировать отказ или задержать очередь.",
+      "severity": "P2",
+      "recommendation": "После ответа объявлять результат через подходящий live region: success/duplicate как status, denied/error как alert; переводить focus на заголовок результата без нарушения потока USB-сканера. Не очищать результат, пока пользователь взаимодействует с ним, и дать настраиваемый.",
+      "estimated_effort": "Небольшой–средний: 2–4 дня на state/focus feedback и тесты.",
+      "confidence": 0.98,
+      "impact_score": 4,
+      "risk_score": 4,
+      "cost_score": 2,
+      "complexity_score": 2,
+      "source_submissions": [
+        "ux-accessibility#6"
+      ],
+      "normalization_note": "Kept distinct because no other submission described the same underlying risk with the same remediation and acceptance contract.",
+      "acceptance_evidence": "Success, duplicate, denial and error are announced once; focus lands correctly; timeout pause/continue is tested.",
+      "proposed_block": "block-5-ux-ui-accessibility",
+      "subarea": "accessibility-operator-dynamic-feedback"
+    },
+    {
+      "id": "RAF-ARCH-001",
+      "product": "Пульс Логистика v1.7",
+      "area": "architecture",
+      "agent": "software-architect",
+      "problem": "Business decisions, bulk operations and meal changes can commit separately from their audit record.",
+      "evidence": [
+        "[software-architect#1] app/api/demo/requests/[id]/route.ts:99-104 сначала отдельным run() переводит change_request из pending.",
+        "[application-security#4] lib/demo-meals.ts:474-523 завершает atomic meal claim в db.batch, но записывает meal.issued отдельным."
+      ],
+      "impact": "Система может показать руководителю принятое решение, но не применить график, перевод или временную роль; выдача питания и массовое.",
+      "risk": "Ошибка D1, лимит или прерывание Worker между коммитами оставит частично применённое состояние без автоматической компенсации.",
+      "severity": "P1",
+      "recommendation": "Ввести application-service/unit-of-work для каждого критичного сценария. Решение по заявке, доменные эффекты, уведомление/outbox и аудит выполнять одним атомарным batch.",
+      "estimated_effort": "7–12 рабочих дней",
+      "confidence": 0.99,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 4,
+      "complexity_score": 4,
+      "source_submissions": [
+        "application-security#4",
+        "database-data-engineer#4",
+        "software-architect#1"
+      ],
+      "normalization_note": "Merged 3 submissions because they describe the same underlying risk with compatible remediation; strongest severity and scores are retained.",
+      "acceptance_evidence": "Fault injection at each step gives complete rollback or a resumable operation with a complete correlated audit/outbox.",
+      "proposed_block": "block-2-critical-domain-integrity",
+      "subarea": "architecture-transactional-unit-of-work"
+    },
+    {
+      "id": "RAF-ARCH-002",
+      "product": "Пульс Логистика v1.7",
+      "area": "architecture",
+      "agent": "software-architect",
+      "problem": "The same runtime and deployment surface can contain DEMO authentication, seed, scenario, restore and fixed-date capabilities in pilot.",
+      "evidence": [
+        "[software-architect#3] worker/index.ts:29-45 без mode gate передаёт один и тот же Env приложению, а db/runtime.ts:529-537 при.",
+        "[application-security#3] app/api/demo/meals/scan/route.ts:26-39 принимает из обычного operator-запроса demoScenario и запускает."
+      ],
+      "impact": "Подключение сотрудников — это не конфигурационное переключение, а затрагивающий большинство слоёв рефакторинг.",
+      "risk": "Если подключить реальные данные к существующему runtime, в контуре останутся DEMO seed/accounts, restore и локальные реализации.",
+      "severity": "P1",
+      "recommendation": "Ввести fail-closed APP_MODE=demo|pilot и явный composition root с портами IdentityProvider, PersonnelSource, BusinessClock, BlobStorage, AuditSink и NotificationChannel. DEMO должен подключать seed/local adapters, pilot — корпоративные bindings; DEMO login/seed/restore обязаны.",
+      "estimated_effort": "10–20 рабочих дней поэтапно",
+      "confidence": 1.0,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 5,
+      "complexity_score": 5,
+      "source_submissions": [
+        "application-security#3",
+        "frontend-engineer#2",
+        "operations-release#3",
+        "privacy-specialist#6",
+        "software-architect#3"
+      ],
+      "normalization_note": "Adjudication keeps the five DEMO-to-pilot boundary submissions together and excludes devils-advocate#4: its unique migration-ledger criterion belongs to RAF-DATA-001.",
+      "acceptance_evidence": "Pilot uses separate artifact/project/database/credentials, returns 404 for DEMO routes, contains no seed accounts, and fails startup on mode-marker mismatch.",
+      "proposed_block": "block-3-security-privacy-iam",
+      "subarea": "architecture-demo-pilot-isolation"
+    },
+    {
+      "id": "RAF-ARCH-003",
+      "product": "Пульс Логистика v1.7",
+      "area": "architecture",
+      "agent": "software-architect",
+      "problem": "Images are encoded into D1 and returned with list data without blob-storage, validation, scanning or quarantine boundaries.",
+      "evidence": [
+        "[software-architect#6] app/components/DirectoryView.tsx:452-485 читает загруженные файлы через FileReader.readAsDataURL() и.",
+        "[software-architect#6] docs/SECURITY.md:95 фиксирует изображения внутри D1 как P1 и требует object storage, malware scanning и."
+      ],
+      "impact": "Рост числа материалов увеличивает размер D1, чтений, резервных копий и каждого списка справочника; мобильный интерфейс получает.",
+      "risk": "При переходе к пользовательским загрузкам MIME-проверка строки не заменяет проверку magic bytes и malware scan.",
+      "severity": "P1",
+      "recommendation": "Ввести BlobStorage adapter: прямую/предподписанную загрузку с лимитами, проверкой magic bytes, декодированием, malware scan и состояниями quarantined/approved/rejected. В D1 хранить только object id, метаданные, hash и статус; список возвращать без тела файла, а доставку делать.",
+      "estimated_effort": "5–10 рабочих дней плюс инфраструктура",
+      "confidence": 0.99,
+      "impact_score": 4,
+      "risk_score": 5,
+      "cost_score": 3,
+      "complexity_score": 3,
+      "source_submissions": [
+        "software-architect#6"
+      ],
+      "normalization_note": "Kept distinct because no other submission described the same underlying risk with the same remediation and acceptance contract.",
+      "acceptance_evidence": "Spoofed/malicious uploads are rejected or quarantined; D1 stores metadata only and list responses exclude image bodies.",
+      "proposed_block": "block-6-platform-release-operations",
+      "subarea": "architecture-blob-storage-boundary"
+    },
+    {
+      "id": "RAF-AUDIT-001",
+      "product": "Пульс Логистика v1.7",
+      "area": "compliance",
+      "agent": "software-architect",
+      "problem": "The D1 audit trail is mutable or resettable while the UI presents it as immutable and critical-error classification is not authoritative.",
+      "evidence": [
+        "[software-architect#4] db/runtime.ts:540-558 включает DELETE FROM audit_events в DEMO reset.",
+        "[legal-compliance#5] docs/API.md:68-75 — текущий контракт описывает чтение/CSV журнала, но не механизм целостности или."
+      ],
+      "impact": "Журнал не может служить независимым доказательством действий операторов и администраторов, основой расследования инцидентов или надёжным.",
+      "risk": "Компрометация привилегированного доступа к D1, ошибочный reset или сбой после доменного коммита позволяют изменить, удалить либо не.",
+      "severity": "P1",
+      "recommendation": "Записывать transactional outbox вместе с доменной операцией, затем экспортировать события в отдельный append-only/SIEM/WORM-контур с retention, контролем доступа и наблюдаемой задержкой доставки. Добавить последовательность/hash-chain или внешний immutable event id для.",
+      "estimated_effort": "8–15 рабочих дней плюс инфраструктура",
+      "confidence": 1.0,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 4,
+      "complexity_score": 4,
+      "source_submissions": [
+        "legal-compliance#5",
+        "software-architect#4"
+      ],
+      "normalization_note": "Merged 2 submissions because they describe the same underlying risk with compatible remediation; strongest severity and scores are retained.",
+      "acceptance_evidence": "Copy is truthful; an external append-only sink detects gaps/mutation, applies retention and computes event classification.",
+      "proposed_block": "block-3-security-privacy-iam",
+      "subarea": "audit-evidentiary-integrity"
+    },
+    {
+      "id": "RAF-BI-001",
+      "product": "Пульс Логистика v1.7",
+      "area": "analytics",
+      "agent": "data-bi-analyst",
+      "problem": "Meal-demand calculation omits manual additional rights and clamps variance, obscuring the signed difference.",
+      "evidence": [
+        "[data-bi-analyst#1] docs/BUSINESS_RULES.md:57 — дополнительная порция является предусмотренной доменной операцией с автором.",
+        "[data-bi-analyst#1] lib/demo-reports.ts:249 — planned строится исключительно из effective_primary shift entries и."
+      ],
+      "impact": "НС и руководитель могут сформировать заниженный заказ, оператор получит больше действительных прав, чем отражено в плане, а план/факт.",
+      "risk": "P1 pilot gate: ошибка затрагивает основное операционное решение и может вызвать материальный пользовательский и финансовый вред; DEMO.",
+      "severity": "P1",
+      "recommendation": "Утвердить зерно метрики заказа и считать спрос по правам на питание на дату обслуживания: отдельно показать базовые, overtime и ручные additional права, исключая отменённые/отозванные по согласованному правилу. Вместо clamp вывести signed variance/«выдано сверх плана».",
+      "estimated_effort": "3–5 рабочих дней на доменное определение, запросы, UI/экспорт и интеграционные тесты",
+      "confidence": 0.99,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 3,
+      "complexity_score": 3,
+      "source_submissions": [
+        "data-bi-analyst#1"
+      ],
+      "normalization_note": "Kept distinct because no other submission described the same underlying risk with the same remediation and acceptance contract.",
+      "acceptance_evidence": "Base, overtime and additional-right fixtures reconcile to the displayed order total; variance remains signed.",
+      "proposed_block": "block-2-critical-domain-integrity",
+      "subarea": "analytics-meal-demand"
+    },
+    {
+      "id": "RAF-BI-002",
+      "product": "Пульс Логистика v1.7",
+      "area": "analytics",
+      "agent": "data-bi-analyst",
+      "problem": "Reports lack durable identity, cutoff, formula version, source revisions and digest.",
+      "evidence": [
+        "[data-bi-analyst#4] docs/PRODUCT.md:55 — воспроизводимые отчёты названы одной из ценностей продукта.",
+        "[data-bi-analyst#4] app/api/demo/shifts/[id]/route.ts:31 — shift entry обновляется in place, а audit metadata сохраняет."
+      ],
+      "impact": "Две выгрузки с одинаковыми фильтрами могут иметь разные цифры без способа доказать, какая версия была показана руководству или.",
+      "risk": "Для DEMO это снижает доверие на повторной демонстрации; для пилота блокирует расследование, согласование и сверку с кадровым/поставщицким.",
+      "severity": "P2",
+      "recommendation": "Ввести версионированный report manifest: reportId, generatedAt, warehouse timezone/service-day rule, sourceLastChangedAt/dataCutoff, seed/source version, formulaVersion, filters/scope, total/detail counts и SHA-256 содержимого. Для пилота выбрать и зафиксировать контракт:.",
+      "estimated_effort": "5–10 рабочих дней для manifest и ревизий; хранение полных снимков может потребовать отдельного решения архитектуры/retention",
+      "confidence": 0.97,
+      "impact_score": 4,
+      "risk_score": 4,
+      "cost_score": 4,
+      "complexity_score": 4,
+      "source_submissions": [
+        "data-bi-analyst#4"
+      ],
+      "normalization_note": "Kept distinct because no other submission described the same underlying risk with the same remediation and acceptance contract.",
+      "acceptance_evidence": "A prior export remains uniquely identifiable and reproducible after later mutations, or records an explicit approved revision.",
+      "proposed_block": "block-2-critical-domain-integrity",
+      "subarea": "analytics-report-reproducibility-lineage"
+    },
+    {
+      "id": "RAF-BI-003",
+      "product": "Пульс Логистика v1.7",
+      "area": "analytics",
+      "agent": "data-bi-analyst",
+      "problem": "Dashboard KPIs have ambiguous grains: in-shift can count records, while critical errors lack a formal classification.",
+      "evidence": [
+        "[data-bi-analyst#5] app/page.tsx:3376 — UI всегда показывает «0 критичных ошибок»; при нуле событий он также показывает.",
+        "[data-bi-analyst#5] app/api/demo/audit/route.ts:151 — сервер возвращает только events, downloads и authored, не определяет."
+      ],
+      "impact": "Сотрудник с подработкой может быть посчитан дважды, процент состава способен превысить 100%, а руководство получает необоснованный зелёный.",
+      "risk": "Показатели выглядят точными и server-backed, поэтому пользователь не видит необходимости перепроверять их; исправление требует прежде.",
+      "severity": "P2",
+      "recommendation": "Создать metric dictionary с владельцем, grain, числителем, знаменателем, исключениями, timezone и обработкой null/zero. «В смене» считать COUNT(DISTINCT employeeId), а overtime показывать отдельным числом записей/людей.",
+      "estimated_effort": "2–4 рабочих дня после решения владельца метрик",
+      "confidence": 0.99,
+      "impact_score": 4,
+      "risk_score": 4,
+      "cost_score": 2,
+      "complexity_score": 2,
+      "source_submissions": [
+        "data-bi-analyst#5"
+      ],
+      "normalization_note": "Kept distinct because no other submission described the same underlying risk with the same remediation and acceptance contract.",
+      "acceptance_evidence": "Tests prove distinct-person counting, approved critical classification and explicit null/empty behavior.",
+      "proposed_block": "block-2-critical-domain-integrity",
+      "subarea": "analytics-kpi-semantics"
+    },
+    {
+      "id": "RAF-BI-004",
+      "product": "Пульс Логистика v1.7",
+      "area": "analytics",
+      "agent": "data-bi-analyst",
+      "problem": "Overtime totals cannot be reconciled to visible day-level detail.",
+      "evidence": [
+        "[data-bi-analyst#6] lib/demo-reports.ts:471 — plannedMinutes и actualMinutes прибавляются до проверки source='overtime'.",
+        "[data-bi-analyst#6] lib/demo-reports.ts:473 — overtime увеличивает только overtimeDays и затем пропускает добавление записи."
+      ],
+      "impact": "НС и руководитель не могут объяснить разницу между дневными значениями и итогом без обращения к базе; downstream-проверка или ручная сумма.",
+      "risk": "Дефект проявляется в разрешённом рабочем сценарии подтверждённой подработки и снижает пригодность экспорта даже как оперативного.",
+      "severity": "P2",
+      "recommendation": "Показывать overtime-часовку по датам отдельной строкой/колонкой или объединённой ячейкой с явной расшифровкой primary+overtime; отдельно определить plan/fact overtime. Добавить инвариант: сумма видимой детализации равна строковому и общему итогу для CSV, Excel и JSON во всех.",
+      "estimated_effort": "2–4 рабочих дня на формат, экспорт и интеграционные проверки",
+      "confidence": 0.99,
+      "impact_score": 4,
+      "risk_score": 4,
+      "cost_score": 3,
+      "complexity_score": 3,
+      "source_submissions": [
+        "data-bi-analyst#6"
+      ],
+      "normalization_note": "Kept distinct because no other submission described the same underlying risk with the same remediation and acceptance contract.",
+      "acceptance_evidence": "Visible details sum exactly to totals for boundary fixtures in JSON, CSV and XLSX.",
+      "proposed_block": "block-2-critical-domain-integrity",
+      "subarea": "analytics-timesheet-reconciliation"
+    },
+    {
+      "id": "RAF-DATA-001",
+      "product": "Пульс Логистика v1.7",
+      "area": "database",
+      "agent": "database-data-engineer",
+      "problem": "Schema evolution has competing sources, a duplicate migration identifier and runtime DDL outside one ledger.",
+      "evidence": [
+        "[database-data-engineer#1] drizzle/meta/_journal.json:4-18 регистрирует только 0000_safe_thunderbird и 0001_strange_magus.",
+        "[operations-release#2] drizzle/meta/_journal.json:4-19 — migration journal перечисляет только 0000_safe_thunderbird и."
+      ],
+      "impact": "Нельзя доказать, что новая или существующая D1-база будет приведена к одной и той же схеме, а после неудачного pilot-релиза можно вернуть.",
+      "risk": "Сбой между runtime ALTER-операциями оставит частично обновлённую схему; откат приложения не откатит DDL.",
+      "severity": "P1",
+      "recommendation": "Сформировать один канонический migration ledger, устранить конфликт ordinal 0002 и зафиксировать baseline текущей схемы. Миграции выполнять отдельным release step с CI-сценариями empty→latest, N-1→latest, schema diff и forward/rollback rehearsal; runtime должен только проверять.",
+      "estimated_effort": "7–12 рабочих дней плюс инфраструктура backup",
+      "confidence": 1.0,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 4,
+      "complexity_score": 5,
+      "source_submissions": [
+        "database-data-engineer#1",
+        "operations-release#2",
+        "simplicity-advocate#1",
+        "software-architect#2",
+        "devils-advocate#4"
+      ],
+      "normalization_note": "Adjudication adds devils-advocate#4 for its migration-chain claim. Its DEMO-boundary clauses only corroborate RAF-ARCH-002 and are not counted as another risk.",
+      "acceptance_evidence": "CI proves empty→latest, N-1→latest, interrupted/retried migration, schema diff and roll-forward rehearsal.",
+      "proposed_block": "block-6-platform-release-operations",
+      "subarea": "data-schema-migration-lifecycle"
+    },
+    {
+      "id": "RAF-DATA-002",
+      "product": "Пульс Логистика v1.7",
+      "area": "database",
+      "agent": "database-data-engineer",
+      "problem": "GET requests write state and can materialize or overwrite confirmed/manual schedule and meal data.",
+      "evidence": [
+        "[database-data-engineer#2] app/api/demo/schedule/route.ts:4-11 обслуживает обычный GET через getDemoSchedule().",
+        "[simplicity-advocate#2] lib/demo-reports.ts:93-99 материализует каждый месяц диапазона через getDemoSchedule перед построением."
+      ],
+      "impact": "Подтверждённый НС/руководителем код дня может исчезнуть после простого обновления страницы или построения отчёта.",
+      "risk": "Пользователь получает 200/audit успешного изменения, но read-path позже молча отменяет результат.",
+      "severity": "P1",
+      "recommendation": "Сделать read-path чистым. Шаблонные смены либо вычислять как view без записи, либо материализовать отдельной идемпотентной командой с template_version.",
+      "estimated_effort": "3–6 рабочих дней",
+      "confidence": 1.0,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 3,
+      "complexity_score": 3,
+      "source_submissions": [
+        "database-data-engineer#2",
+        "simplicity-advocate#2"
+      ],
+      "normalization_note": "Merged 2 submissions because they describe the same underlying risk with compatible remediation; strongest severity and scores are retained.",
+      "acceptance_evidence": "Repeated GET produces zero writes and preserves overrides; explicit materialization is idempotent under retry/concurrency.",
+      "proposed_block": "block-2-critical-domain-integrity",
+      "subarea": "data-pure-read-schedule-materialization"
+    },
+    {
+      "id": "RAF-DATA-003",
+      "product": "Пульс Логистика v1.7",
+      "area": "database",
+      "agent": "database-data-engineer",
+      "problem": "Cancelling an issued meal can leave the uniqueness slot occupied and allow inconsistent repeat cancellation or reissue.",
+      "evidence": [
+        "[database-data-engineer#3] tests/v07-operations.test.mjs:32-37 проверяет лишь наличие строки cancel-issue в исходнике.",
+        "[database-data-engineer#3] db/schema.ts:194-207 создаёт partial unique meal_events_issued_entitlement_unique по entitlement_id для."
+      ],
+      "impact": "После заявленной успешной отмены сотрудник получает талон, которым нельзя восстановить порцию; при сканировании entitlement снова может.",
+      "risk": "Оператор и НС видят противоречащие друг другу статусы, журнал и фактическую выдачу.",
+      "severity": "P2",
+      "recommendation": "Разделить immutable event log и текущий claim: хранить для успешной выдачи reversed_at/reversal_event_id либо отдельную meal_claims запись со статусом active/reversed. Уникальность должна относиться только к активной выдаче, а cancel, освобождение entitlement, reversal event.",
+      "estimated_effort": "3–6 рабочих дней",
+      "confidence": 0.98,
+      "impact_score": 4,
+      "risk_score": 4,
+      "cost_score": 3,
+      "complexity_score": 4,
+      "source_submissions": [
+        "database-data-engineer#3"
+      ],
+      "normalization_note": "Kept distinct because no other submission described the same underlying risk with the same remediation and acceptance contract.",
+      "acceptance_evidence": "Issue→cancel→reissue succeeds exactly once under policy; repeated/concurrent cancel and scan stay consistent.",
+      "proposed_block": "block-2-critical-domain-integrity",
+      "subarea": "data-meal-reversal-invariant"
+    },
+    {
+      "id": "RAF-DATA-004",
+      "product": "Пульс Логистика v1.7",
+      "area": "database",
+      "agent": "database-data-engineer",
+      "problem": "Reports join historical facts to current employee team, job or status and can rewrite closed periods.",
+      "evidence": [
+        "[database-data-engineer#5] docs/BUSINESS_RULES.md:30-37 требует, чтобы история до даты перевода оставалась связанной с исходной.",
+        "[data-bi-analyst#3] lib/demo-reports.ts:249 — meal plan группируется по ep.team_id исторической shift entry, но."
+      ],
+      "impact": "После перевода старые выдачи исчезают из отчёта исходной смены и появляются у новой; planned и issued могут относиться к разным командам.",
+      "risk": "Team-scoped пользователь может увидеть историю, которую он не обслуживал, а предыдущая команда теряет собственный факт.",
+      "severity": "P1",
+      "recommendation": "Ввести effective-dated assignment/status dimension либо снапшоты team_id, job_title/position_id и eligibility_reason на момент смены/entitlement/event. Для фактов использовать event/shift team, а не текущую карточку; разделить отчёты current-state и as-of.",
+      "estimated_effort": "8–15 рабочих дней",
+      "confidence": 0.99,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 4,
+      "complexity_score": 4,
+      "source_submissions": [
+        "data-bi-analyst#3",
+        "database-data-engineer#5"
+      ],
+      "normalization_note": "Merged 2 submissions because they describe the same underlying risk with compatible remediation; strongest severity and scores are retained.",
+      "acceptance_evidence": "Transfer/profile-change fixtures do not change closed-period team totals or access scope.",
+      "proposed_block": "block-2-critical-domain-integrity",
+      "subarea": "data-historical-event-time-attribution"
+    },
+    {
+      "id": "RAF-DATA-005",
+      "product": "Пульс Логистика v1.7",
+      "area": "database",
+      "agent": "data-bi-analyst",
+      "problem": "Preview and export paths impose 300/500-row caps without reliably disclosing truncation.",
+      "evidence": [
+        "[data-bi-analyst#2] lib/demo-reports.ts:363 — CSV/Excel «Кто питался и когда» строится непосредственно из уже обрезанного.",
+        "[database-data-engineer#6] lib/demo-reports.ts:299-310 ограничивает events query значением LIMIT 300."
+      ],
+      "impact": "Руководитель может принять неполный журнал за полный, итоги питания не будут сверяться с детализацией, а выгрузка аудита потеряет старые.",
+      "risk": "P1 pilot gate: тихая потеря строк в контрольной или персональной выборке создаёт существенный операционный и комплаенс-риск; на малом seed.",
+      "severity": "P1",
+      "recommendation": "Разделить preview и export: preview должен возвращать totalCount/returnedCount/truncated/cursor, а выгрузка — потоково или пакетно включать все строки либо завершаться явной ошибкой. Summary считать отдельными aggregate queries по полному набору.",
+      "estimated_effort": "3–6 рабочих дней, включая API-контракт, UI предупреждения и объёмные интеграционные тесты",
+      "confidence": 0.99,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 3,
+      "complexity_score": 3,
+      "source_submissions": [
+        "data-bi-analyst#2",
+        "database-data-engineer#6"
+      ],
+      "normalization_note": "Merged 2 submissions because they describe the same underlying risk with compatible remediation; strongest severity and scores are retained.",
+      "acceptance_evidence": "301/501-row fixtures export fully; preview reports total, returned, truncated and cursor values.",
+      "proposed_block": "block-2-critical-domain-integrity",
+      "subarea": "data-report-export-completeness"
+    },
+    {
+      "id": "RAF-FE-001",
+      "product": "Пульс Логистика v1.7",
+      "area": "frontend",
+      "agent": "frontend-engineer",
+      "problem": "Client code is concentrated in a multi-thousand-line component coupling role views, state and networking.",
+      "evidence": [
+        "[frontend-engineer#3] docs/ROADMAP.md:27-36 оставляет performance budget и bundle analysis невыполненными, поэтому влияние.",
+        "[simplicity-advocate#4] app/page.tsx:1 помечает весь модуль use client; app/page.tsx:3-53 импортирует общий React/UI-набор и."
+      ],
+      "impact": "Любая финальная правка календаря, питания, профилей или ролей затрагивает общий файл и повышает стоимость review.",
+      "risk": "Кросс-ролевые регрессии, merge-конфликты и замедление последующих блоков Совета.",
+      "severity": "P2",
+      "recommendation": "Провести инкрементальное извлечение без переписывания: сначала session/API shell, затем schedule, meals, people/roles и reports в feature-модули с локальными hooks и typed API adapters; тяжёлые role-only views/QR/report code подключать динамически. Зафиксировать baseline.",
+      "estimated_effort": "8–15 инженерных дней серией небольших PR",
+      "confidence": 0.99,
+      "impact_score": 4,
+      "risk_score": 4,
+      "cost_score": 4,
+      "complexity_score": 4,
+      "source_submissions": [
+        "frontend-engineer#3",
+        "simplicity-advocate#4"
+      ],
+      "normalization_note": "Adjudication keeps structural maintainability here and separates unmeasured performance budgets into RAF-PERF-001 because the acceptance contracts can pass independently.",
+      "acceptance_evidence": "Shell/features are split incrementally, role chunks lazy-load, contracts remain stable and bundle/regression deltas are published.",
+      "proposed_block": "block-8-code-simplicity",
+      "subarea": "frontend-client-boundaries-performance-budget"
+    },
+    {
+      "id": "RAF-PERF-001",
+      "product": "Пульс Логистика v1.7",
+      "area": "performance",
+      "agent": "qa-experience-performance",
+      "problem": "No approved bundle, latency, cold-start or concurrent-load budget has target-device evidence.",
+      "evidence": [
+        "[qa-experience-performance#4] docs/ROADMAP.md:27-36 — performance budget и bundle analysis остаются незавершённым quality gate.",
+        "[qa-experience-performance#4] package.json:8-20 — scripts не содержат performance, bundle analysis, Lighthouse или load-test команды."
+      ],
+      "impact": "Нельзя доказать, что портал быстро откроется на поддерживаемом складе/телефоне, что scan ответит в операционно допустимое время и что.",
+      "risk": "Пилот может обнаружить медленный initial JS, рост D1 query latency, конкуренцию scan/report/import и длинные хвосты p95/p99 только на.",
+      "severity": "P1",
+      "recommendation": "Совместно с операцией задать отдельные бюджеты для login/home, открытия QR, scan round-trip, schedule matrix и exports: p75 пользовательских метрик, p95/p99 API latency, error rate, допустимая конкуренция и объём сотрудников/смен/событий. Снять cold/warm baseline на минимальном.",
+      "estimated_effort": "1–2 спринта на budgets, instrumentation, bundle split и первый load profile; дальнейшее наблюдение постоянно",
+      "confidence": 0.97,
+      "impact_score": 5,
+      "risk_score": 4,
+      "cost_score": 4,
+      "complexity_score": 4,
+      "source_submissions": [
+        "qa-experience-performance#4"
+      ],
+      "normalization_note": "Adjudication separates measured bundle, latency and load budgets from RAF-FE-001's module-boundary risk because either acceptance can pass while the other fails.",
+      "acceptance_evidence": "Release evidence reports bundle and p50/p95/p99/error rates; staged scan/report load meets approved budgets.",
+      "proposed_block": "block-7-performance-and-assurance",
+      "subarea": "Performance / bundle and load budgets"
+    },
+    {
+      "id": "RAF-IAM-001",
+      "product": "Пульс Логистика v1.7",
+      "area": "iam",
+      "agent": "iam-specialist",
+      "problem": "Pilot identity lacks authoritative external subjects, HR provisioning/deprovisioning and reconciliation.",
+      "evidence": [
+        "[iam-specialist#1] docs/ROADMAP.md:39-45 оставляет SSO, provisioning/deprovisioning, MFA и kiosk/individual operator.",
+        "[iam-specialist#1] docs/CONTRADICTIONS.md:7 и docs/CONTRADICTIONS.md:18-24 оставляют выбор корпоративного SSO, кадрового."
+      ],
+      "impact": "Нельзя доказуемо связать пользователя с корпоративным сотрудником, автоматически закрыть доступ при увольнении/переводе или согласованно.",
+      "risk": "В текущем синтетическом DEMO это P1-гейт, а не активный P0.",
+      "severity": "P1",
+      "recommendation": "До пилота ввести provider-independent IdentityProvider/WorkforceDirectory boundary: уникальный ключ issuer+subject и стабильный HR employee ID, утверждённый mapping групп в роли/зоны, event-driven и периодическое reconciliation provisioning/deprovisioning, fail-closed при.",
+      "estimated_effort": "15-25 инженерных дней плюс согласование и настройка корпоративного IdP/HR/ИБ",
+      "confidence": 0.99,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 5,
+      "complexity_score": 5,
+      "source_submissions": [
+        "iam-specialist#1"
+      ],
+      "normalization_note": "Kept distinct because no other submission described the same underlying risk with the same remediation and acceptance contract.",
+      "acceptance_evidence": "IdP+HR mapping is tested; disablement revokes within SLA, reconciliation reports drift, and pilot blocks local DEMO authentication.",
+      "proposed_block": "block-3-security-privacy-iam",
+      "subarea": "iam-corporate-identity-lifecycle"
+    },
+    {
+      "id": "RAF-IAM-002",
+      "product": "Пульс Логистика v1.7",
+      "area": "authentication",
+      "agent": "iam-specialist",
+      "problem": "One activation code can complete more than one password/session ceremony under concurrency.",
+      "evidence": [
+        "[iam-specialist#2] lib/demo-auth.ts:263-280 сначала читает used_at и отдельно проверяет hash кода до начала записи.",
+        "[application-security#1] lib/demo-auth.ts:261-280 сначала читает used_at и проверяет код вне критической операции."
+      ],
+      "impact": "Одноразовое доказательство владения перестаёт быть одноразовым: конкурентные запросы способны вернуть несколько успешных ответов, менять.",
+      "risk": "Злоумышленник, получивший или перебирающий короткий recovery code, может состязаться с легитимным пользователем; различимые ответы.",
+      "severity": "P1",
+      "recommendation": "Сделать claim кода единственным условием всей операции: атомарный UPDATE/transaction должен проверить exactly-one changed row до изменения account и выдачи session. Добавить idempotency/nonce, единообразный внешний ответ, лимиты на code+employee+source/gateway и security alert.",
+      "estimated_effort": "2-4 инженерных дня",
+      "confidence": 0.99,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 2,
+      "complexity_score": 3,
+      "source_submissions": [
+        "application-security#1",
+        "iam-specialist#2"
+      ],
+      "normalization_note": "Merged 2 submissions because they describe the same underlying risk with compatible remediation; strongest severity and scores are retained.",
+      "acceptance_evidence": "Two simultaneous activation requests yield exactly one success, one final password and one valid session; the loser changes no state.",
+      "proposed_block": "block-3-security-privacy-iam",
+      "subarea": "iam-activation-recovery-race"
+    },
+    {
+      "id": "RAF-IAM-003",
+      "product": "Пульс Логистика v1.7",
+      "area": "authentication",
+      "agent": "iam-specialist",
+      "problem": "Concurrent authentication or activation failures can bypass counters, and activation lacks layered route/source/global budgets.",
+      "evidence": [
+        "[iam-specialist#3] lib/demo-auth.ts:205-216 вычисляет failedLoginCount в JavaScript из ранее прочитанного.",
+        "[application-security#5] docs/SECURITY.md:92 сам проект классифицирует per-account/D1-only rate limit и отсутствие gateway/WAF."
+      ],
+      "impact": "Контроль против password guessing работает слабее документированного и может пропускать существенно больше пяти попыток, особенно при.",
+      "risk": "Для синтетического DEMO риск ограничен, но тот же механизм нельзя переносить в pilot: атакующий может обойти локальную блокировку.",
+      "severity": "P1",
+      "recommendation": "Заменить snapshot update на атомарный SQL increment/conditional lock с одним серверным временем и проверяемым результатом; определить окно и разблокировку как явный state machine. Перед пилотом добавить IdP/gateway/WAF throttling по account, source и поведенческому сигналу без.",
+      "estimated_effort": "1-3 инженерных дня для D1-механики; 2-5 дней для pilot gateway policy",
+      "confidence": 0.99,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 3,
+      "complexity_score": 3,
+      "source_submissions": [
+        "application-security#5",
+        "iam-specialist#3"
+      ],
+      "normalization_note": "Merged 2 submissions because they describe the same underlying risk with compatible remediation; strongest severity and scores are retained.",
+      "acceptance_evidence": "One hundred parallel failures throttle at the threshold; gateway tests cover route, account, source and global limits.",
+      "proposed_block": "block-3-security-privacy-iam",
+      "subarea": "iam-login-abuse-throttling"
+    },
+    {
+      "id": "RAF-IAM-004",
+      "product": "Пульс Логистика v1.7",
+      "area": "authentication",
+      "agent": "iam-specialist",
+      "problem": "The client or API can claim logout while revocation failed, and remote 401/403 does not consistently clear the authenticated shell.",
+      "evidence": [
+        "[iam-specialist#4] lib/demo-auth.ts:382-388 показывает, что фактический logout зависит от успешного UPDATE.",
+        "[frontend-engineer#1] app/page.tsx:3454-3466 проверяет /api/demo/auth/session только один раз при монтировании App."
+      ],
+      "impact": "Пользователь получает ложное подтверждение завершения доступа и теряет локальный token, по которому можно было повторить revoke, тогда как.",
+      "risk": "Кратковременная ошибка D1 во время выхода превращается в скрытое окно до 60 минут активности или 12 часов абсолютного срока для уже.",
+      "severity": "P1",
+      "recommendation": "Cookie на клиенте можно очистить fail-safe, но API должен вернуть явный 503/incomplete logout, записать/поставить в очередь retry и предложить пользователю повторить отзыв всех сессий. Для pilot добавить account/session revocation epoch либо denylist cache, позволяющий.",
+      "estimated_effort": "1-3 инженерных дня; до 5 дней с revocation epoch/retry",
+      "confidence": 1.0,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 2,
+      "complexity_score": 3,
+      "source_submissions": [
+        "frontend-engineer#1",
+        "iam-specialist#4"
+      ],
+      "normalization_note": "Merged 2 submissions because they describe the same underlying risk with compatible remediation; strongest severity and scores are retained.",
+      "acceptance_evidence": "Storage/network failure never shows success; the old token is unusable or logout is explicitly incomplete; remote revoke clears the shell.",
+      "proposed_block": "block-3-security-privacy-iam",
+      "subarea": "iam-logout-session-revocation-boundary"
+    },
+    {
+      "id": "RAF-IAM-005",
+      "product": "Пульс Логистика v1.7",
+      "area": "authorization",
+      "agent": "iam-specialist",
+      "problem": "Existing bearer sessions can inherit newly granted privilege, while high-risk changes lack recent-auth or MFA step-up.",
+      "evidence": [
+        "[iam-specialist#5] db/schema.ts:85-100 хранит session expiry/device/revocation, но не auth_time, acr/amr.",
+        "[application-security#2] lib/demo-auth.ts:168-193 создаёт session только с account_id и token; в записи нет role assignment."
+      ],
+      "impact": "Компрометация одной долгоживущей supervisor/manager session сразу даёт злоумышленнику средство захвата учётных записей команды и изменения.",
+      "risk": "Особенно опасна связка reset + отображение временного пароля в том же канале: украденная manager session может создать новую credential и.",
+      "severity": "P1",
+      "recommendation": "Определить privileged-action policy: свежий IdP MFA/step-up (например, auth_time не старше 5 минут и допустимые acr/amr) для reset, grant, revoke, restore и security export; для высоких ролей — dual approval. Не передавать временный пароль через сессию инициатора: использовать.",
+      "estimated_effort": "8-15 инженерных дней после выбора корпоративного IdP и внешнего канала",
+      "confidence": 0.99,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 4,
+      "complexity_score": 4,
+      "source_submissions": [
+        "application-security#2",
+        "iam-specialist#5"
+      ],
+      "normalization_note": "Merged 2 submissions because they describe the same underlying risk with compatible remediation; strongest severity and scores are retained.",
+      "acceptance_evidence": "A pre-grant or stolen session cannot elevate; reset, grant, revoke and restore reject requests without fresh step-up.",
+      "proposed_block": "block-3-security-privacy-iam",
+      "subarea": "iam-privileged-step-up-session-boundary"
+    },
+    {
+      "id": "RAF-IAM-006",
+      "product": "Пульс Логистика v1.7",
+      "area": "authorization",
+      "agent": "iam-specialist",
+      "problem": "Concurrent duplicate role grants can survive one revoke and leave privilege active.",
+      "evidence": [
+        "[iam-specialist#6] db/schema.ts:59-73 имеет лишь неуникальные индексы по accountId и teamId; уникального ключа для.",
+        "[iam-specialist#6] app/api/demo/roles/route.ts:268-307 отзывает только один переданный assignmentId и не проверяет/не."
+      ],
+      "impact": "Администратор увидит успешный отзыв конкретной записи, но пользователь может сохранить тот же уровень полномочий; аудит grant/revoke.",
+      "risk": "Редкая конкурентная операция или повтор запроса после сетевого timeout создаёт скрытый duplicate grant, который превращает последующий.",
+      "severity": "P1",
+      "recommendation": "Сделать grant идемпотентной доменной командой с каноническим grant key/version и enforceable DB uniqueness либо сериализованной транзакцией. Revoke должен атомарно закрывать все эквивалентные активные grants, увеличивать role/account authorization version и.",
+      "estimated_effort": "3-6 инженерных дней с миграцией и конкурентными тестами",
+      "confidence": 0.98,
+      "impact_score": 5,
+      "risk_score": 4,
+      "cost_score": 3,
+      "complexity_score": 3,
+      "source_submissions": [
+        "iam-specialist#6"
+      ],
+      "normalization_note": "Kept distinct because no other submission described the same underlying risk with the same remediation and acceptance contract.",
+      "acceptance_evidence": "Concurrent identical grants leave one active record; one revoke removes permission from all sessions.",
+      "proposed_block": "block-3-security-privacy-iam",
+      "subarea": "iam-role-grant-integrity"
+    },
+    {
+      "id": "RAF-LEG-001",
+      "product": "Пульс Логистика v1.7",
+      "area": "legal",
+      "agent": "legal-compliance",
+      "problem": "UI and exports call the feature a timesheet although official, payroll and dispute status is undefined.",
+      "evidence": [
+        "[legal-compliance#2] app/page.tsx:288-301 — навигация руководителя использует название «График и табель».",
+        "[legal-compliance#2] app/page.tsx:3189-3193 — каталог отчётов предлагает «Табель за период» с кодами дней и итоговыми часами."
+      ],
+      "impact": "Руководитель или получатель файла может принять предварительные данные за официальный учёт времени и использовать их для начислений.",
+      "risk": "Ошибочные выплаты и кадровые выводы, споры о рабочем времени и доказательном статусе, расхождение с корпоративным источником истины и.",
+      "severity": "P1",
+      "recommendation": "До отдельного решения HR/Legal/Product переименовать пользовательский блок и файлы в «Оперативный график / предварительный учёт»; добавить заметный статус «не для расчёта зарплаты и официального табеля» непосредственно на экран, в заголовок и метаданные каждой выгрузки.",
+      "estimated_effort": "1–2 спринта плюс решение HR/Legal о процессе и источнике истины",
+      "confidence": 0.99,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 3,
+      "complexity_score": 4,
+      "source_submissions": [
+        "legal-compliance#2"
+      ],
+      "normalization_note": "Kept distinct because no other submission described the same underlying risk with the same remediation and acceptance contract.",
+      "acceptance_evidence": "Approved labels/watermarks appear everywhere; pilot approval names system of record, reconciliation owner and dispute path.",
+      "proposed_block": "block-3-security-privacy-iam",
+      "subarea": "legal-employment-timekeeping-status"
+    },
+    {
+      "id": "RAF-OPS-001",
+      "product": "Пульс Логистика v1.7",
+      "area": "operations",
+      "agent": "product-manager",
+      "problem": "Scan is online-only and lacks bounded timeout, outcome lookup, duplicate-safe retry, reconciliation and approved outage handling.",
+      "evidence": [
+        "[product-manager#2] docs/CONTRADICTIONS.md:13 — индивидуальный оператор или общий терминал остаётся нерешённым pilot.",
+        "[devils-advocate#3] app/pwa-client.tsx:52-58 — offline banner подтверждает, что schedule, scan и QR недоступны до."
+      ],
+      "impact": "При кратком сбое сотрудник не получает предусмотренное питание, оператор не может выполнить работу или корректно передать очередь.",
+      "risk": "P1 pilot gate: единичная зависимость от сети/сервера у физической точки создаёт материальный вред людям и остановку сервиса.",
+      "severity": "P1",
+      "recommendation": "Создать блок «Рабочее место и непрерывность точки»: индивидуальная/kiosk identity policy, открытие–handover–закрытие смены, spare scanner/device, резервный канал связи, support owner/SLA и сценарии phone unavailable. Сохранить DEC-004 до отдельного решения: либо обеспечить.",
+      "estimated_effort": "5–8 дней на service blueprint, регламент и полевой прогон; техническое резервирование оценивается отдельно",
+      "confidence": 0.99,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 4,
+      "complexity_score": 4,
+      "source_submissions": [
+        "devils-advocate#3",
+        "product-manager#2",
+        "qa-experience-performance#3"
+      ],
+      "normalization_note": "Merged 3 submissions because they describe the same underlying risk with compatible remediation; strongest severity and scores are retained.",
+      "acceptance_evidence": "Network/5xx/lost-response game day causes no double issue and records bounded result/lookup, escalation and reconciliation.",
+      "proposed_block": "block-4-pilot-operating-model",
+      "subarea": "operations-point-of-service-continuity"
+    },
+    {
+      "id": "RAF-OPS-002",
+      "product": "Пульс Логистика v1.7",
+      "area": "reliability",
+      "agent": "operations-release",
+      "problem": "No evidenced production backup, RPO/RTO or restore drill exists for pilot data.",
+      "evidence": [
+        "[operations-release#4] docs/ROADMAP.md:60-64 — support, SLA, backup и retention остаются условием решения о production.",
+        "[operations-release#4] docs/ROADMAP.md:39-49 — encrypted backup и restore drill входят в незавершённый Corporate pilot design."
+      ],
+      "impact": "После ошибочной миграции, удаления, повреждения или неверного релиза невозможно гарантированно восстановить графики, права питания, выдачи.",
+      "risk": "Пилот может потерять operational history или длительно остановить сканирование и управление сменами; непроверенная копия создаёт ложную.",
+      "severity": "P1",
+      "recommendation": "Владелец операции должен утвердить RPO/RTO и классы retention по данным. Реализовать поддерживаемый D1 backup/export или иной утверждённый механизм с encryption, access separation, monitoring и независимым retention; перед migration/deploy делать recovery point.",
+      "estimated_effort": "1–2 спринта на политику и автоматизацию, затем регулярный квартальный или согласованный restore drill",
+      "confidence": 1.0,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 4,
+      "complexity_score": 4,
+      "source_submissions": [
+        "operations-release#4"
+      ],
+      "normalization_note": "Adjudication keeps production backup and disaster recovery separate from DEMO reset atomicity because RPO/RTO recovery and reset fencing have independent acceptance.",
+      "acceptance_evidence": "An encrypted independent backup restores in isolation within RTO/RPO and passes integrity and golden-read checks.",
+      "proposed_block": "block-6-platform-release-operations",
+      "subarea": "operations-backup-disaster-recovery"
+    },
+    {
+      "id": "RAF-OPS-005",
+      "product": "Пульс Логистика v1.7",
+      "area": "reliability",
+      "agent": "software-architect",
+      "problem": "DEMO restore performs destructive delete/reseed work without an atomic boundary or maintenance fence.",
+      "evidence": [
+        "[software-architect#5] tests/v08-worker.integration.test.mjs:656-682 проверяет только успешный happy path и роли, но не сбой.",
+        "[software-architect#5] db/runtime.ts:540-564 сначала одним batch удаляет таблицы, затем сбрасывает module-global."
+      ],
+      "impact": "Даже DEMO может остаться пустым или частично засеянным при ошибке, а для пилота нет подтверждённых RPO/RTO и способа вернуть.",
+      "risk": "Запросы, уже прошедшие ensureDemoDatabase(), могут выполняться во время reset; сбой после DELETE уничтожит рабочее состояние до завершения.",
+      "severity": "P2",
+      "recommendation": "Жёстко отключить endpoint вне demo mode. Для DEMO добавить maintenance lock/generation fence и fault-injection/concurrency test; безопаснее готовить и валидировать новый snapshot до переключения binding.",
+      "estimated_effort": "3–6 дней для DEMO fence; 8–15 дней плюс инфраструктура для pilot backup/restore",
+      "confidence": 0.99,
+      "impact_score": 4,
+      "risk_score": 4,
+      "cost_score": 3,
+      "complexity_score": 4,
+      "source_submissions": [
+        "software-architect#5"
+      ],
+      "normalization_note": "Adjudication separates safe DEMO restore atomicity and fencing from RAF-OPS-002's production backup/DR contract because either control can pass while the other fails.",
+      "acceptance_evidence": "The route is unreachable outside DEMO; fault/concurrency tests never expose partially deleted or seeded state.",
+      "proposed_block": "block-1-baseline-truth-and-quality",
+      "subarea": "Operations / safe DEMO restore"
+    },
+    {
+      "id": "RAF-OPS-003",
+      "product": "Пульс Логистика v1.7",
+      "area": "operations",
+      "agent": "operations-release",
+      "problem": "No evidenced production telemetry, objectives, alerts or synthetic monitoring covers critical journeys.",
+      "evidence": [
+        "[operations-release#5] docs/ROADMAP.md:51-64 — ежедневный разбор метрик, support и SLA не реализованы.",
+        "[operations-release#5] docs/SECURITY.md:85-96 — внешний security notification channel и SIEM остаются P1-рисками до пилота."
+      ],
+      "impact": "Команда не узнает вовремя о росте 5xx/latency, недоступности D1, сбоях входа или деградации scan path и не сможет быстро связать жалобу.",
+      "risk": "Инцидент будет обнаружен очередью на точке питания или сообщением руководителя; без baseline и alert thresholds невозможно отличить.",
+      "severity": "P1",
+      "recommendation": "Определить SLIs/SLO для availability, p95/p99 latency и error rate отдельно для login/session, employee home, QR/meal scan, schedule mutations и reports; согласовать error budgets. Добавить redacted structured logs с request/correlation id, route template.",
+      "estimated_effort": "1–2 спринта на telemetry contract, dashboards, alerts и synthetic monitors; tuning продолжается в пилоте",
+      "confidence": 0.99,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 4,
+      "complexity_score": 4,
+      "source_submissions": [
+        "operations-release#5"
+      ],
+      "normalization_note": "Kept distinct because no other submission described the same underlying risk with the same remediation and acceptance contract.",
+      "acceptance_evidence": "Redacted correlated telemetry, dashboards, alerts and synthetic paths measure approved SLO/error budget.",
+      "proposed_block": "block-6-platform-release-operations",
+      "subarea": "operations-observability-slo-alerting"
+    },
+    {
+      "id": "RAF-OPS-004",
+      "product": "Пульс Логистика v1.7",
+      "area": "operations",
+      "agent": "operations-release",
+      "problem": "Pilot incident ownership, on-call escalation, runbooks and support channels are undefined or unexercised.",
+      "evidence": [
+        "[operations-release#6] docs/ROADMAP.md:60-64 — acceptance signatures, support regulation и SLA не определены.",
+        "[operations-release#6] docs/ROADMAP.md:39-49 — product, IT, security, HR/ПДн owners и внешний notification/SIEM ещё не."
+      ],
+      "impact": "Даже обнаруженный инцидент не имеет предсказуемого владельца, времени реакции, полномочий и безопасного запасного процесса для точки.",
+      "risk": "Команда будет импровизировать во время простоя или компрометации, использовать недоступный внутренний канал, слишком поздно откатит релиз.",
+      "severity": "P1",
+      "recommendation": "До ограниченного пилота утвердить RACI/on-call и поддержку по уровням severity с 24/7 или согласованным покрытием смены, внешними контактами, response targets и правом остановить rollout. Подготовить короткие runbooks: Worker rollback, D1 degradation/restore, failed migration.",
+      "estimated_effort": "1 спринт на RACI/runbooks/training плюс 1–2 дня на tabletop и recovery game day",
+      "confidence": 0.99,
+      "impact_score": 5,
+      "risk_score": 4,
+      "cost_score": 3,
+      "complexity_score": 3,
+      "source_submissions": [
+        "operations-release#6"
+      ],
+      "normalization_note": "Kept distinct because no other submission described the same underlying risk with the same remediation and acceptance contract.",
+      "acceptance_evidence": "Signed RACI and reachable escalation exist; a timed exercise demonstrates detection through recovery and communication.",
+      "proposed_block": "block-6-platform-release-operations",
+      "subarea": "operations-incident-response-support"
+    },
+    {
+      "id": "RAF-PRIV-001",
+      "product": "Пульс Логистика v1.7",
+      "area": "privacy",
+      "agent": "privacy-specialist",
+      "problem": "DEMO forms accept arbitrary phones/free text and can store real personal data despite synthetic posture.",
+      "evidence": [
+        "[privacy-specialist#1] docs/DECISIONS.md:5-12 запрещает DEMO принимать реальные ФИО, телефоны, номера, фото, графики и журналы.",
+        "[privacy-specialist#1] app/page.tsx:2447-2461 предлагает изменить телефон через обычный input с правдоподобным форматом номера."
+      ],
+      "impact": "Пользователь DEMO может ненамеренно или намеренно сохранить реальный номер, имя, обстоятельства болезни/питания или иную ПДн вне.",
+      "risk": "Это текущее нарушение Accepted DEC-001, а не лишь будущий pilot gap; integrity status может остаться зелёным при наличии реальных данных.",
+      "severity": "P1",
+      "recommendation": "В DEMO отключить изменение phone или разрешить только явно зарезервированные synthetic fixtures; заменить free-text reason/comment на кодированные варианты там, где текст не обязателен. На оставшихся полях дать явный notice и server-side защиту.",
+      "estimated_effort": "2–4 рабочих дня плюс privacy incident review данных",
+      "confidence": 0.99,
+      "impact_score": 4,
+      "risk_score": 5,
+      "cost_score": 2,
+      "complexity_score": 2,
+      "source_submissions": [
+        "privacy-specialist#1"
+      ],
+      "normalization_note": "Kept distinct because no other submission described the same underlying risk with the same remediation and acceptance contract.",
+      "acceptance_evidence": "Real-like fixtures are rejected and absent from database, exports, logs and backups; D1 privacy scan passes.",
+      "proposed_block": "block-3-security-privacy-iam",
+      "subarea": "privacy-synthetic-demo-input-boundary"
+    },
+    {
+      "id": "RAF-PRIV-002",
+      "product": "Пульс Логистика v1.7",
+      "area": "privacy",
+      "agent": "privacy-specialist",
+      "problem": "No complete field inventory connects purpose, legal basis, controller/processor, owner and employee-monitoring assessment.",
+      "evidence": [
+        "[privacy-specialist#2] docs/SECURITY.md:70-75 описывает лишь общий запрет и прямо откладывает классификацию, правовое.",
+        "[legal-compliance#1] docs/ROADMAP.md:39-49 — владелец продукта и ответственные ИТ/ИБ/HR/ПДн, корпоративный контур."
+      ],
+      "impact": "Нельзя обосновать, какие точные employee/absence/meal/timekeeping поля нужны, кто их владелец, кому они передаются и когда удаляются.",
+      "risk": "Точные коды болезни, maternity/parental leave, явки и питания могут получить повышенную правовую/трудовую чувствительность в зависимости.",
+      "severity": "P1",
+      "recommendation": "До пилота утвердить data map/record of processing: поле и производные данные, категория/чувствительность, цель, основание, source of truth, controller/processor, роли/получатели, exports, срок, deletion/legal hold и rights path. Провести DPIA и employee-monitoring assessment с.",
+      "estimated_effort": "1–2 недели межфункциональной работы",
+      "confidence": 0.99,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 4,
+      "complexity_score": 5,
+      "source_submissions": [
+        "legal-compliance#1",
+        "privacy-specialist#2"
+      ],
+      "normalization_note": "Merged 2 submissions because they describe the same underlying risk with compatible remediation; strongest severity and scores are retained.",
+      "acceptance_evidence": "Every schema field/export maps to purpose, basis, owner, recipient, retention and an approved DPIA/monitoring record.",
+      "proposed_block": "block-3-security-privacy-iam",
+      "subarea": "privacy-data-inventory-processing-governance"
+    },
+    {
+      "id": "RAF-PRIV-003",
+      "product": "Пульс Логистика v1.7",
+      "area": "privacy",
+      "agent": "privacy-specialist",
+      "problem": "Role responses expose phone, exact HR attributes or meal reasons beyond demonstrated task need.",
+      "evidence": [
+        "[privacy-specialist#3] docs/CONTRADICTIONS.md:12 признаёт, что manager видит весь склад, а модель зон ещё не создана и.",
+        "[privacy-specialist#3] app/api/demo/employees/route.ts:68-91 возвращает все эти поля любому допущенному schedule-reader, без."
+      ],
+      "impact": "Начальник смены, которому нужен график команды, получает также телефон, детальную категорию отсутствия и причину food restriction; manager.",
+      "risk": "После подключения HR такой response нарушит purpose limitation/need-to-know и увеличит масштаб insider и account-compromise exposure.",
+      "severity": "P1",
+      "recommendation": "Разделить API DTO и permissions на schedule, contact, HR eligibility, meal administration и security; по умолчанию возвращать минимум. Для руководителя линии заменить точный hrStatus на целевой eligibility/absence code, если более детальный код не доказанно необходим; свободные.",
+      "estimated_effort": "1–2 спринта с пересмотром role model",
+      "confidence": 0.99,
+      "impact_score": 5,
+      "risk_score": 4,
+      "cost_score": 3,
+      "complexity_score": 3,
+      "source_submissions": [
+        "privacy-specialist#3"
+      ],
+      "normalization_note": "Kept distinct because no other submission described the same underlying risk with the same remediation and acceptance contract.",
+      "acceptance_evidence": "Role DTO snapshots prove sensitive fields absent without explicit permission and recorded purpose.",
+      "proposed_block": "block-3-security-privacy-iam",
+      "subarea": "privacy-field-level-least-privilege"
+    },
+    {
+      "id": "RAF-PRIV-004",
+      "product": "Пульс Логистика v1.7",
+      "area": "privacy",
+      "agent": "privacy-specialist",
+      "problem": "Detailed meal/time exports can expose employee-monitoring data without separate purpose, permission or distribution controls.",
+      "evidence": [
+        "[privacy-specialist#4] lib/demo-reports.ts:299-375 выбирает и экспортирует по каждому meal event табельный код, ФИО, команду.",
+        "[legal-compliance#3] docs/ROADMAP.md:60-65 — правовой статус питания оставлен условием решения о production."
+      ],
+      "impact": "После скачивания файл выходит из контролируемого контура и может храниться на личном/общем устройстве, пересылаться и использоваться для.",
+      "risk": "Детальные attendance/meal patterns позволяют профилировать сотрудника.",
+      "severity": "P1",
+      "recommendation": "Сделать aggregated reports по умолчанию; выделить identifiable meal/timekeeping export в отдельные permissions и утверждённые purposes. Перед скачиванием требовать purpose/case reference, накладывать классификацию/получателя/дату на файл, ограничить period/scope, подключить.",
+      "estimated_effort": "1–2 спринта плюс corporate DLP workstream",
+      "confidence": 0.99,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 3,
+      "complexity_score": 4,
+      "source_submissions": [
+        "legal-compliance#3",
+        "privacy-specialist#4"
+      ],
+      "normalization_note": "Merged 2 submissions because they describe the same underlying risk with compatible remediation; strongest severity and scores are retained.",
+      "acceptance_evidence": "Aggregates are default; identifiable export requires special permission and emits purpose, label, recipient, expiry and audit evidence.",
+      "proposed_block": "block-3-security-privacy-iam",
+      "subarea": "privacy-identifiable-monitoring-export-controls"
+    },
+    {
+      "id": "RAF-PRIV-005",
+      "product": "Пульс Логистика v1.7",
+      "area": "privacy",
+      "agent": "privacy-specialist",
+      "problem": "No end-to-end retention, purge, legal-hold or rights workflow covers duplicated and historical employee data.",
+      "evidence": [
+        "[privacy-specialist#5] docs/API.md:8-75 описывает auth, profile, schedule, meal, directory, report и audit endpoints, но не.",
+        "[legal-compliance#4] docs/SECURITY.md:94-98 — политика retention аудита и production backup/restore отмечены как незакрытые."
+      ],
+      "impact": "Исправленное или более ненужное значение остаётся в history/audit/notifications бессрочно.",
+      "risk": "Бессрочное накопление трудовой истории увеличивает масштаб любой утечки и может нарушить принципы accuracy, storage limitation и rights.",
+      "severity": "P1",
+      "recommendation": "Утвердить табличную retention policy по dataset/purpose и юрисдикции; добавить expiry/anonymization/purge jobs, legal hold и доказуемые deletion runs. Не копировать old/new contact в общий audit: хранить field name, request ID и контрольную сумму/статус, а чувствительную.",
+      "estimated_effort": "2–4 спринта после утверждения политики",
+      "confidence": 0.99,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 4,
+      "complexity_score": 4,
+      "source_submissions": [
+        "legal-compliance#4",
+        "privacy-specialist#5"
+      ],
+      "normalization_note": "Merged 2 submissions because they describe the same underlying risk with compatible remediation; strongest severity and scores are retained.",
+      "acceptance_evidence": "Expiry, deprovisioning and rights-request fixtures purge all linked copies unless a recorded hold applies.",
+      "proposed_block": "block-3-security-privacy-iam",
+      "subarea": "privacy-retention-deletion-rights-lifecycle"
+    },
+    {
+      "id": "RAF-PROD-001",
+      "product": "Пульс Логистика v1.7",
+      "area": "product",
+      "agent": "product-manager",
+      "problem": "A recommendation is presented as an order although supplier submission, acknowledgement, delivery and reconciliation are undefined.",
+      "evidence": [
+        "[product-manager#1] app/page.tsx:1918 — карточка НС называется «Заказ питания», имеет статус «Актуально» и показывает.",
+        "[product-manager#1] docs/PRODUCT_MAP.md:68 — у руководителя в блоке питания доступны download и раскрытие журнала; в."
+      ],
+      "impact": "В DEMO пользователь видит полезный калькулятор.",
+      "risk": "P1 pilot gate: затрагивает основной физический результат продукта и может причинить материальный пользовательский и финансовый вред.",
+      "severity": "P1",
+      "recommendation": "Принять owner decision без переписывания ядра: (A) переименовать блок в «Рекомендация к заказу» и зафиксировать внешние шаги — владелец, cutoff, канал отправки, подтверждение, приёмка и ежедневная сверка; либо (B) создать отдельный блок «Заказ питания» со статусами draft →.",
+      "estimated_effort": "2–4 дня для явного ручного контракта; 2–4 недели для минимального цифрового order lifecycle",
+      "confidence": 0.99,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 3,
+      "complexity_score": 3,
+      "source_submissions": [
+        "product-manager#1"
+      ],
+      "normalization_note": "Kept distinct because no other submission described the same underlying risk with the same remediation and acceptance contract.",
+      "acceptance_evidence": "One day traces plan→supplier acknowledgement→delivery→issue/reconciliation, or UI truthfully ends at approved manual handoff.",
+      "proposed_block": "block-4-pilot-operating-model",
+      "subarea": "product-meal-order-service"
+    },
+    {
+      "id": "RAF-PROD-002",
+      "product": "Пульс Логистика v1.7",
+      "area": "product",
+      "agent": "product-manager",
+      "problem": "Pilot lacks owner, baseline, target thresholds, stop condition and dated go/no-go decision.",
+      "evidence": [
+        "[product-manager#4] docs/ROADMAP.md:41 — владелец продукта и ответственные IT/ИБ/HR/ПДн всё ещё checkbox будущего этапа.",
+        "[product-manager#4] docs/ROADMAP.md:58 — обещан ежедневный разбор «ошибок и метрик пилота», но сами метрики, пороги и."
+      ],
+      "impact": "Команда способна успешно запустить технику и всё равно не ответить, уменьшились ли очереди, ошибки, ручной труд и повторные выдачи.",
+      "risk": "Значимые затраты времени и доверия при наличии ручного обходного пути — согласовать charter до старта; текущая DEMO может показываться без.",
+      "severity": "P2",
+      "recommendation": "Создать одностраничный Pilot Charter до любых реальных данных: accountable owner, одна точка/когорта/период, baseline существующего процесса, 5–8 outcome и guardrail metrics, источники, целевые/stop thresholds, ежедневный владелец разбора и дата go/no-go. Минимальный набор.",
+      "estimated_effort": "2–4 рабочих дня с владельцами процесса; сбор baseline — 1–2 недели в shadow mode",
+      "confidence": 0.99,
+      "impact_score": 5,
+      "risk_score": 4,
+      "cost_score": 2,
+      "complexity_score": 2,
+      "source_submissions": [
+        "product-manager#4"
+      ],
+      "normalization_note": "Kept distinct because no other submission described the same underlying risk with the same remediation and acceptance contract.",
+      "acceptance_evidence": "Signed charter names cohort, 5–8 metrics, thresholds and owners and yields a dated evidence-backed go/no-go.",
+      "proposed_block": "block-4-pilot-operating-model",
+      "subarea": "product-pilot-outcomes-governance"
+    },
+    {
+      "id": "RAF-PROD-003",
+      "product": "Пульс Логистика v1.7",
+      "area": "product",
+      "agent": "product-manager",
+      "problem": "Fixed scenario dates are presented as today, live or current, overstating freshness and operational status.",
+      "evidence": [
+        "[product-manager#5] db/demo-seed.ts:65 — DEMO имеет фиксированные DEMO_SEED_VERSION и DEMO_REFERENCE_DATE='2026-08-10'.",
+        "[devils-advocate#2] db/demo-seed.ts:66 — DEMO_REFERENCE_DATE жёстко равна 2026-08-10."
+      ],
+      "impact": "Руководитель может принять server-backed synthetic state за текущую складскую картину и «зелёную» функциональную приёмку.",
+      "risk": "Значимый риск неверного управленческого вывода с простым обходным путём: честная микрокопия и формальный demo acceptance pack.",
+      "severity": "P1",
+      "recommendation": "Сохранить фиксированный seed, но на всех executive/operator/НС экранах показывать «Сценарий на 10.08.2026 · синтетические данные»; заменить «сегодня/живые/фактические/актуально» на точное «server-backed DEMO» или фактическое значение источника. Создать три golden journeys с.",
+      "estimated_effort": "3–5 рабочих дней на микрокопию, demo contract и три сквозных сценария; диагностика упавшего теста отдельно",
+      "confidence": 1.0,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 3,
+      "complexity_score": 3,
+      "source_submissions": [
+        "devils-advocate#2",
+        "product-manager#5",
+        "ux-architect#3"
+      ],
+      "normalization_note": "Adjudication merges truthful DEMO labelling and BusinessClock because both remove the same fixed-date/current-state mismatch and share one acceptance contract.",
+      "acceptance_evidence": "All screens/exports show scenario date and synthetic status; one BusinessClock drives date logic; false current/immutable labels are absent.",
+      "proposed_block": "block-1-baseline-truth-and-quality",
+      "subarea": "product-truthful-demo-readiness-language"
+    },
+    {
+      "id": "RAF-PROD-004",
+      "product": "Пульс Логистика v1.7",
+      "area": "product",
+      "agent": "product-manager",
+      "problem": "Field authority, effective dates, conflict policy and accountability for employee, zone, manager and operator data are unresolved.",
+      "evidence": [
+        "[product-manager#3] docs/PRODUCT.md:12 — одна из основных проблем сформулирована как отсутствие единой версии графика и.",
+        "[devils-advocate#5] app/page.tsx:3189-3193 — reports предлагают «Табель за период» и идентифицируемый «Кто питался и когда»."
+      ],
+      "impact": "После подключения HR одна система может восстановить старую команду/должность поверх решения НС, уволенный сотрудник — остаться с.",
+      "risk": "P1 pilot gate: неверный кадровый статус или конфликт расписаний затрагивает доступ, питание, ответственность НС и персональные данные.",
+      "severity": "P1",
+      "recommendation": "До integration work принять data authority matrix для employee status, ФИО, номер, должность, команда, график, actual hours, meal opt-out и ролей: system of record, направление/частота sync, effective date, conflict rule, manual correction owner, audit/reconciliation и.",
+      "estimated_effort": "3–6 дней на совместный контракт Warehouse/HR/IT; реализация коннектора оценивается после решения",
+      "confidence": 0.99,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 4,
+      "complexity_score": 4,
+      "source_submissions": [
+        "devils-advocate#5",
+        "product-manager#3"
+      ],
+      "normalization_note": "Merged 2 submissions because they describe the same underlying risk with compatible remediation; strongest severity and scores are retained.",
+      "acceptance_evidence": "A signed field matrix names authority, owner, effective-date and conflict rules and maps them to operating roles.",
+      "proposed_block": "block-4-pilot-operating-model",
+      "subarea": "product-workforce-source-of-truth"
+    },
+    {
+      "id": "RAF-PROD-005",
+      "product": "Пульс Логистика v1.7",
+      "area": "product",
+      "agent": "product-manager",
+      "problem": "A promised quick DEMO-to-pilot conversion hides a separate qualification program and unresolved dependencies/non-goals.",
+      "evidence": [
+        "[product-manager#6] docs/CONTRADICTIONS.md:18 — семь критичных решений до пилота перечислены без owner, due date.",
+        "[devils-advocate#1] docs/CONTRADICTIONS.md:18-26 — семь организационных и правовых решений названы критичными до пилота."
+      ],
+      "impact": "Финальная доработка может расходовать время на низкорисковые страницы, пока заказ, точка выдачи, источники данных и измерение результата.",
+      "risk": "Существенная задержка и распыление при наличии обратимого решения — изменить порядок работ, сохранив готовый код как DEMO/backlog.",
+      "severity": "P1",
+      "recommendation": "Пересобрать roadmap блоками, не переписывая приложение: 1) DEMO truth + golden journeys; 2) Pilot Charter, owner и data/role decisions; 3) создать «Food order lifecycle» и «Point-of-service operations»; 4) identity/data/security/infra gates; 5) shadow mode и ограниченный pilot.",
+      "estimated_effort": "1–3 рабочих дня на dependency map и переприоритизацию; реализация идёт отдельными принятыми блоками",
+      "confidence": 0.99,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 4,
+      "complexity_score": 5,
+      "source_submissions": [
+        "devils-advocate#1",
+        "product-manager#6"
+      ],
+      "normalization_note": "Merged 2 submissions because they describe the same underlying risk with compatible remediation; strongest severity and scores are retained.",
+      "acceptance_evidence": "A signed dependency map and thin pilot scope name owners, non-goals, blocking assumptions and go/no-go evidence.",
+      "proposed_block": "block-4-pilot-operating-model",
+      "subarea": "product-pilot-qualification-dependencies"
+    },
+    {
+      "id": "RAF-QA-001",
+      "product": "Пульс Логистика v1.7",
+      "area": "qa",
+      "agent": "qa-lead",
+      "problem": "Baseline tests fail because a date-filtered visible count is asserted against total seed data tied to wall-clock behavior.",
+      "evidence": [
+        "[qa-lead#1] app/api/demo/directory/route.ts:17-27 берёт new Date() и скрывает записи с valid_until <= now.",
+        "[qa-experience-performance#1] docs/TESTING.md:94-101 — Definition of Done требует зелёных npm test и test:e2e."
+      ],
+      "impact": "Ветка не выполняет собственный обязательный DoD, handover-документация сообщает устаревший зелёный статус, а корректная продуктовая.",
+      "risk": "Каждая дата с новым boundary может давать ложный regression либо побуждать разработчика ослабить правильное правило продукта ради теста.",
+      "severity": "P1",
+      "recommendation": "Ввести инъецируемый Clock/frozen now для route/domain tests и разделить assertions на total seeded и currently visible. Добавить boundary cases до validFrom, внутри окна и ровно/после validUntil.",
+      "estimated_effort": "1-3 инженерных дня",
+      "confidence": 1.0,
+      "impact_score": 4,
+      "risk_score": 4,
+      "cost_score": 2,
+      "complexity_score": 2,
+      "source_submissions": [
+        "qa-experience-performance#1",
+        "qa-lead#1"
+      ],
+      "normalization_note": "Merged 2 submissions because they describe the same underlying risk with compatible remediation; strongest severity and scores are retained.",
+      "acceptance_evidence": "Full suite passes with frozen clock/boundary fixtures and is invariant across host system date.",
+      "proposed_block": "block-1-baseline-truth-and-quality",
+      "subarea": "qa-deterministic-calendar-fixtures"
+    },
+    {
+      "id": "RAF-QA-002",
+      "product": "Пульс Логистика v1.7",
+      "area": "qa",
+      "agent": "qa-lead",
+      "problem": "A large monolithic Worker integration test lets one early assertion skip later critical controls.",
+      "evidence": [
+        "[qa-lead#2] Фактический failure расположен на tests/v08-worker.integration.test.mjs:159, поэтому assertions после.",
+        "[qa-lead#2] docs/TESTING.md:18-25 описывает этот один файл как весь уровень Worker integration, а."
+      ],
+      "impact": "Контрольная точка не имеет свежего доказательства для большей части серверных бизнес-инвариантов, хотя отчётность выглядит почти зелёной.",
+      "risk": "Независимый regression в QR race, privilege scope, reset или restore останется незамеченным, пока более ранний несвязанный assert красный.",
+      "severity": "P1",
+      "recommendation": "Разбить файл на независимые suites по auth/scope, directory, roles/transfer, meals/QR, reports/import, sessions и restore. Каждая suite должна создавать свою in-memory D1 из версии fixture и очищаться в afterEach; общие login/request helpers вынести без общего mutable state.",
+      "estimated_effort": "4-7 инженерных дней",
+      "confidence": 1.0,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 3,
+      "complexity_score": 3,
+      "source_submissions": [
+        "qa-lead#2"
+      ],
+      "normalization_note": "Kept distinct because no other submission described the same underlying risk with the same remediation and acceptance contract.",
+      "acceptance_evidence": "When one suite is intentionally failed, unrelated auth, authorization, schedule, meal and audit suites still run.",
+      "proposed_block": "block-7-performance-and-assurance",
+      "subarea": "qa-integration-test-isolation"
+    },
+    {
+      "id": "RAF-QA-003",
+      "product": "Пульс Логистика v1.7",
+      "area": "qa",
+      "agent": "qa-lead",
+      "problem": "Critical controls are partly asserted by source-text regular expressions instead of observable behavior.",
+      "evidence": [
+        "[qa-lead#3] tests/v14-transfers.test.mjs:5-25 принимает наличие строк DELETE/UPDATE/canDecide за проверку.",
+        "[qa-lead#3] tests/v13-profiles-roles-exports.test.mjs:5-33 проверяет role grant/revoke и 14-day substitute."
+      ],
+      "impact": "Тест остаётся зелёным, если опасная логика перестала работать, но нужное слово или SQL-фрагмент сохранились в файле; заявленная защита.",
+      "risk": "Ошибки self/team/all, повторное решение заявки, частичный transfer, неверный revoke и отказ хранилища могут пройти CI и проявиться уже на.",
+      "severity": "P1",
+      "recommendation": "Сохранить static checks только как дешёвый lint-layer, но для каждого обязательного DEC/бизнес-инварианта добавить API/domain integration contract: positive, wrong-role/wrong-team, boundary, malformed input, replay, concurrent request и storage failure/rollback. Критерий:.",
+      "estimated_effort": "8-15 инженерных дней поэтапно, начиная с auth/roles/transfer/restore",
+      "confidence": 0.99,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 4,
+      "complexity_score": 4,
+      "source_submissions": [
+        "qa-lead#3"
+      ],
+      "normalization_note": "Kept distinct because no other submission described the same underlying risk with the same remediation and acceptance contract.",
+      "acceptance_evidence": "Runtime-branch mutations are caught by positive, negative, boundary, replay, concurrency and storage-failure tests.",
+      "proposed_block": "block-7-performance-and-assurance",
+      "subarea": "qa-behavioral-control-coverage"
+    },
+    {
+      "id": "RAF-QA-004",
+      "product": "Пульс Логистика v1.7",
+      "area": "qa",
+      "agent": "qa-lead",
+      "problem": "E2E is shallow/API-centric and misses critical role UI journeys, denials and recovery.",
+      "evidence": [
+        "[qa-lead#4] playwright.config.ts:18-28 запускает только Chromium Desktop и один Pixel 7 profile.",
+        "[frontend-engineer#6] docs/ROADMAP.md:27-36 прямо оставляет незавершёнными negative paths reset/transfer/табеля."
+      ],
+      "impact": "Основные экраны выглядят доступными, но нет автоматического доказательства, что критичное действие можно завершить, ошибку понять и.",
+      "risk": "Demo может пройти CI с неработающей кнопкой внутри модалки, потерей данных формы, мобильным overflow/focus defect или несовместимостью.",
+      "severity": "P1",
+      "recommendation": "Построить риск-ориентированный E2E набор: по одному end-to-end happy+negative workflow каждой роли, reset/forced password, transfer receive/reject, timesheet batch validation, real QR token/replay, role grant/revoke и error/retry. Добавить automated axe-like accessibility gate.",
+      "estimated_effort": "8-14 инженерных дней для критического набора; device matrix уточняется после пилотного оборудования",
+      "confidence": 1.0,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 4,
+      "complexity_score": 4,
+      "source_submissions": [
+        "frontend-engineer#6",
+        "qa-experience-performance#2",
+        "qa-lead#4"
+      ],
+      "normalization_note": "Merged 3 submissions because they describe the same underlying risk with compatible remediation; strongest severity and scores are retained.",
+      "acceptance_evidence": "Role UI journeys verify rendered state, server effect, denial, retry and recovery for employee, supervisor, manager and operator.",
+      "proposed_block": "block-7-performance-and-assurance",
+      "subarea": "qa-risk-based-end-to-end-journeys"
+    },
+    {
+      "id": "RAF-QA-005",
+      "product": "Пульс Логистика v1.7",
+      "area": "qa",
+      "agent": "qa-lead",
+      "problem": "Requirements/readiness claims are not mapped to tests, artifacts, commit SHA, owner and unresolved gap.",
+      "evidence": [
+        "[qa-lead#6] tests/v11-pilot-readiness.test.mjs:5-18 под названием pilot readiness проверяет только наличие.",
+        "[devils-advocate#6] e2e/mobile.spec.ts:3-10 — единственный mobile scenario проверяет вход, нижнюю навигацию и открытие meal."
+      ],
+      "impact": "Нельзя ответить, какие обязательные правила доказаны на конкретном SHA, какие только описаны, кто принял остаточный риск и что именно.",
+      "risk": "Количество зелёных тестов будет ошибочно принято за готовность; критичный DEC может остаться без проверки, а pilot стартует без измеримых.",
+      "severity": "P1",
+      "recommendation": "Создать минимальную traceability matrix с стабильными BR/DEC/API/UX IDs, уровнем риска, test IDs (automated/manual), fixture/role, expected result, evidence URL+commit, owner и сроком актуальности. Определить отдельные DEMO exit и pilot entry gates: zero open P0/P1, зелёный.",
+      "estimated_effort": "3-6 инженерных/QA дней для baseline matrix; далее поддержка в каждом PR",
+      "confidence": 1.0,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 4,
+      "complexity_score": 4,
+      "source_submissions": [
+        "devils-advocate#6",
+        "qa-lead#6"
+      ],
+      "normalization_note": "Merged 2 submissions because they describe the same underlying risk with compatible remediation; strongest severity and scores are retained.",
+      "acceptance_evidence": "Every mandatory decision maps to positive/negative evidence or an owned GAP; DEMO/pilot gates are signed against release SHA.",
+      "proposed_block": "block-1-baseline-truth-and-quality",
+      "subarea": "qa-readiness-requirement-evidence-traceability"
+    },
+    {
+      "id": "RAF-QA-006",
+      "product": "Пульс Логистика v1.7",
+      "area": "qa",
+      "agent": "qa-experience-performance",
+      "problem": "Coverage is Chromium-only and lacks approved visual baselines and representative scanner/printer/mobile hardware.",
+      "evidence": [
+        "[qa-experience-performance#5] .github/workflows/quality.yml:32-48 — CI устанавливает только Chromium и запускает один Playwright suite.",
+        "[qa-experience-performance#5] playwright.config.ts:12-17 — screenshots создаются только при падении; утверждаемого visual baseline нет."
+      ],
+      "impact": "Верстка сложных таблиц, fixed mobile navigation, модальные окна, QR SVG, download/print и scanner focus могут выглядеть и работать иначе в.",
+      "risk": "Браузерная несовместимость или визуальное перекрытие выявятся у сотрудника или оператора, а не в PR; особенно уязвимы iOS viewport/zoom.",
+      "severity": "P2",
+      "recommendation": "Сначала утвердить корпоративную support matrix. Добавить Chromium, Firefox и WebKit desktop/mobile projects в соответствии с ней, а Chrome/Edge, iOS/Android и HID scanner проверить на реальных целевых устройствах.",
+      "estimated_effort": "1–2 спринта на матрицу и visual suite плюс 1–2 дня device-lab на каждую целевую конфигурацию",
+      "confidence": 1.0,
+      "impact_score": 4,
+      "risk_score": 4,
+      "cost_score": 3,
+      "complexity_score": 3,
+      "source_submissions": [
+        "qa-experience-performance#5"
+      ],
+      "normalization_note": "Kept distinct because no other submission described the same underlying risk with the same remediation and acceptance contract.",
+      "acceptance_evidence": "Supported-browser runs, reviewed screenshot diffs and representative phone, kiosk, scanner and printer tests pass.",
+      "proposed_block": "block-7-performance-and-assurance",
+      "subarea": "qa-cross-browser-responsive-visual"
+    },
+    {
+      "id": "RAF-QA-007",
+      "product": "Пульс Логистика v1.7",
+      "area": "qa",
+      "agent": "qa-experience-performance",
+      "problem": "No automated/manual accessibility evidence spans roles, keyboard, AT, zoom and failure states.",
+      "evidence": [
+        "[qa-experience-performance#6] package.json:30-50 — в test tooling присутствует Playwright, но нет axe или другого accessibility runner.",
+        "[qa-experience-performance#6] docs/ROADMAP.md:27-36 — accessibility scan и исправление слишком мелких подписей прямо отмечены как."
+      ],
+      "impact": "Сотрудник с клавиатурой, увеличением, нарушением зрения или моторики может не завершить вход, QR, заявку или восстановление ошибки, даже.",
+      "risk": "Обязательный accessibility gate будет заменён косвенными признаками, а блокирующие focus traps, невидимый focus, низкий контраст, мелкие.",
+      "severity": "P1",
+      "recommendation": "Зафиксировать применимый стандарт и support AT matrix (как минимум рассмотреть WCAG 2.2 AA). Запускать axe/эквивалент на основных экранах и состояниях всех ролей; вручную пройти полные journeys только клавиатурой, NVDA+Chrome и VoiceOver+Safari либо утверждёнными корпоративными.",
+      "estimated_effort": "1–2 спринта на первый аудит и исправления; automated scan и ручной checklist затем входят в каждый релиз",
+      "confidence": 0.99,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 4,
+      "complexity_score": 4,
+      "source_submissions": [
+        "qa-experience-performance#6"
+      ],
+      "normalization_note": "Kept distinct because no other submission described the same underlying risk with the same remediation and acceptance contract.",
+      "acceptance_evidence": "Zero critical/serious automated violations and keyboard blockers; reviewed manual AT/zoom report covers all roles.",
+      "proposed_block": "block-7-performance-and-assurance",
+      "subarea": "qa-accessibility-execution-evidence"
+    },
+    {
+      "id": "RAF-REL-001",
+      "product": "Пульс Логистика v1.7",
+      "area": "reliability",
+      "agent": "operations-release",
+      "problem": "Release workflows do not prove one immutable artifact, complete same-SHA checks, controlled environments, provenance and rollback.",
+      "evidence": [
+        "[operations-release#1] .openai/hosting.json:1-5 — описан один project_id и один D1 binding DB без разделения окружений.",
+        "[qa-lead#5] .github/workflows/quality.yml:18-43 использует Node 22.13.1, npm ci и отдельный E2E job — это более."
+      ],
+      "impact": "Нельзя доказать, какой именно immutable artifact, конфигурация и миграция попали в конкретный контур, кто разрешил выпуск, прошёл ли он.",
+      "risk": "Ручная пересборка или публикация не той ветки/конфигурации может дать неповторимый релиз; отсутствие проверенного rollback увеличит.",
+      "severity": "P1",
+      "recommendation": "Создать отдельные Cloudflare/Sites projects, D1 bindings и credentials для DEMO, staging и pilot; запретить общий DB. На merge в защищённую ветку один раз собирать immutable artifact через npm ci, сохранять commit, dependency lock digest, artifact hash, migration version и.",
+      "estimated_effort": "1–2 спринта на environments, release manifest, deploy/smoke/rollback automation и branch protection",
+      "confidence": 0.99,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 4,
+      "complexity_score": 4,
+      "source_submissions": [
+        "operations-release#1",
+        "qa-lead#5"
+      ],
+      "normalization_note": "Merged 2 submissions because they describe the same underlying risk with compatible remediation; strongest severity and scores are retained.",
+      "acceptance_evidence": "Manifest ties commit, artifact digest, dependencies, checks, approvals, environment, smoke and rollback to promoted bytes.",
+      "proposed_block": "block-6-platform-release-operations",
+      "subarea": "release-immutable-artifact-promotion"
+    },
+    {
+      "id": "RAF-SEC-001",
+      "product": "Пульс Логистика v1.7",
+      "area": "security",
+      "agent": "application-security",
+      "problem": "Browser content-security policy is incomplete for a pilot handling employee workflows.",
+      "evidence": [
+        "[application-security#6] next.config.ts:1-7 не добавляет environment-specific headers или nonce на уровне приложения.",
+        "[application-security#6] docs/SECURITY.md:97 явно фиксирует отсутствие CSP nonce и полной security regression suite как открытый."
+      ],
+      "impact": "При появлении одной DOM/server injection браузер не получит полезного ограничения на исполнение скрипта или вывод данных; после перехода к.",
+      "risk": "Сейчас React рендерит user content как текст, поэтому непосредственный exploit не доказан; риск — отсутствие defense-in-depth при будущей.",
+      "severity": "P2",
+      "recommendation": "В report-only режиме собрать необходимые origins, затем включить явный default-src 'none'/'self', nonce- или hash-based script-src, узкие connect/img/style/font и environment-specific frame-ancestors. Добавить integration-тест заголовков и DAST в pilot gate; не допускать.",
+      "estimated_effort": "2–4 рабочих дня плюс цикл report-only",
+      "confidence": 0.99,
+      "impact_score": 4,
+      "risk_score": 3,
+      "cost_score": 2,
+      "complexity_score": 3,
+      "source_submissions": [
+        "application-security#6"
+      ],
+      "normalization_note": "Kept distinct because no other submission described the same underlying risk with the same remediation and acceptance contract.",
+      "acceptance_evidence": "A reviewed report-only inventory precedes enforced CSP; negative header/DAST tests reject unsafe script, frame and connection sources.",
+      "proposed_block": "block-3-security-privacy-iam",
+      "subarea": "web-security-csp-browser-containment"
+    },
+    {
+      "id": "RAF-SIM-001",
+      "product": "Пульс Логистика v1.7",
+      "area": "engineering",
+      "agent": "simplicity-advocate",
+      "problem": "Meal and QR domain rules are implemented in multiple paths and can diverge.",
+      "evidence": [
+        "[simplicity-advocate#3] app/api/demo/meals/team/route.ts:303-333 содержит третий локальный путь: отменяет выдачу и вручную.",
+        "[simplicity-advocate#3] lib/demo-meals.ts:178-227 реализует createStoredToken/permanentToken, а lib/demo-meals.ts:348-365 —."
+      ],
+      "impact": "Правило QR или питания приходится менять в нескольких местах; supervisor и self-service сценарии могут незаметно расходиться, а route.",
+      "risk": "При следующем изменении срока, отзыва, блокировки, audit или replay-защиты один путь может остаться старым и создать операционно разные.",
+      "severity": "P1",
+      "recommendation": "Сохранить текущие API и UI, но выделить небольшой набор доменных команд issuePermanent, reissuePermanent, issueTemporary, addEntitlement, blockMeal, cancelIssue. Команды должны владеть проверками, транзакцией и audit, а route handlers — scope, HTTP validation и представлением.",
+      "estimated_effort": "5–8 рабочих дней поэтапно, начиная с permanent/temporary issuance",
+      "confidence": 0.99,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 3,
+      "complexity_score": 4,
+      "source_submissions": [
+        "simplicity-advocate#3"
+      ],
+      "normalization_note": "Kept distinct because no other submission described the same underlying risk with the same remediation and acceptance contract.",
+      "acceptance_evidence": "All role/API entry points use the same commands and pass identical success, retry, conflict and denial contracts.",
+      "proposed_block": "block-2-critical-domain-integrity",
+      "subarea": "simplicity-meal-qr-domain-service"
+    },
+    {
+      "id": "RAF-SIM-002",
+      "product": "Пульс Логистика v1.7",
+      "area": "engineering",
+      "agent": "simplicity-advocate",
+      "problem": "Type assertions and local DTOs do not validate critical API requests and responses at runtime.",
+      "evidence": [
+        "[simplicity-advocate#5] docs/ROADMAP.md:33 прямо оставляет API contract schemas невыполненным quality gate.",
+        "[simplicity-advocate#5] app/page.tsx:478-508, app/page.tsx:871-882, app/page.tsx:2554-2600 и app/page.tsx:2819-2829 приводят."
+      ],
+      "impact": "Переименование или изменение nullable/enum поля может скомпилироваться и проявиться только в конкретном экране; разработчик вынужден.",
+      "risk": "DEMO→pilot добавит SSO/HR данные и больше вариантов ошибок, что увеличит вероятность тихого contract drift и ошибочных fallback-состояний.",
+      "severity": "P2",
+      "recommendation": "Ввести минимальный shared contract слой только на HTTP-границе: одна схема запроса/ответа и runtime parser для критичных auth, schedule и meal endpoints, из которой выводятся TypeScript-типы. Не вводить крупную платформу или тотальную codegen-миграцию; переносить endpoint за.",
+      "estimated_effort": "5–9 рабочих дней по критичным endpoint-группам",
+      "confidence": 0.98,
+      "impact_score": 4,
+      "risk_score": 4,
+      "cost_score": 3,
+      "complexity_score": 3,
+      "source_submissions": [
+        "simplicity-advocate#5"
+      ],
+      "normalization_note": "Kept distinct because no other submission described the same underlying risk with the same remediation and acceptance contract.",
+      "acceptance_evidence": "Critical auth, schedule and meal request/response schema tests fail on incompatible drift.",
+      "proposed_block": "block-8-code-simplicity",
+      "subarea": "simplicity-runtime-api-contracts"
+    },
+    {
+      "id": "RAF-UI-001",
+      "product": "Пульс Логистика v1.7",
+      "area": "ui",
+      "agent": "ui-design-system",
+      "problem": "Microtext, contrast, focus treatment and touch targets fall below dependable accessible-use thresholds.",
+      "evidence": [
+        "[ui-design-system#1] app/globals.css:31 и app/globals.css:51 задают общий 3px focus-outline через полупрозрачный --focus; на.",
+        "[frontend-engineer#4] docs/DESIGN_SYSTEM.md:119-124 требует ключевую touch-зону не меньше 44 px, что не выполняется для ячеек."
+      ],
+      "impact": "Сотрудники хуже считывают статусы и последствия, клавиатурные пользователи теряют текущий фокус, а слабый контраст основной CTA создаёт.",
+      "risk": "При переносе DEMO в пилот нарушения станут системным accessibility-gate и увеличат вероятность ошибочного выбора статуса или критичного.",
+      "severity": "P1",
+      "recommendation": "Оформить Proposed Council Decision на строгую семантическую шкалу текста и контраста: функциональный текст не меньше 12px на desktop и 14px для ключевых mobile-сценариев; исключения только для доказанно плотной матрицы с альтернативным увеличенным представлением. Затем заменить.",
+      "estimated_effort": "5–8 рабочих дней на токены, миграцию критичных экранов и автоматизированную проверку",
+      "confidence": 1.0,
+      "impact_score": 5,
+      "risk_score": 4,
+      "cost_score": 4,
+      "complexity_score": 3,
+      "source_submissions": [
+        "frontend-engineer#4",
+        "ui-design-system#1",
+        "ux-accessibility#3",
+        "ux-architect#5"
+      ],
+      "normalization_note": "Merged 4 submissions because they describe the same underlying risk with compatible remediation; strongest severity and scores are retained.",
+      "acceptance_evidence": "Text contrast ≥4.5:1, UI/focus ≥3:1, targets 44×44 CSS px; 200% zoom and forced-colors pass.",
+      "proposed_block": "block-5-ux-ui-accessibility",
+      "subarea": "ui-typography-contrast-focus-touch"
+    },
+    {
+      "id": "RAF-UI-002",
+      "product": "Пульс Логистика v1.7",
+      "area": "ui",
+      "agent": "ux-accessibility",
+      "problem": "Approval, access revocation and similar dangerous actions are compact/direct or ambiguously named and lack consistent recovery.",
+      "evidence": [
+        "[ux-accessibility#1] app/page.tsx:1878 — decide немедленно отправляет PATCH решения на сервер.",
+        "[ui-design-system#2] app/globals.css:1342-1344 задаёт чип роли текстом 7px и кнопку отзыва размером 19×19px."
+      ],
+      "impact": "На сенсорном экране, при работе в перчатках, моторных ограничениях или высокой скорости НС может попасть в соседнюю кнопку.",
+      "risk": "Ошибочное подтверждение немедленно применит график или профиль; ошибочное отклонение остановит корректную заявку.",
+      "severity": "P1",
+      "recommendation": "Убрать прямое принятие решения из компактной строки. Нажатие должно открывать существующий подробный review с полным «Было → Станет», сотрудником, датами и последствиями; финальные кнопки — видимые текстовые, минимум 44×44px, разнесённые и с уникальными accessible names.",
+      "estimated_effort": "Небольшой–средний: 2–4 дня на переиспользование review, размеры controls и E2E.",
+      "confidence": 0.99,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 2,
+      "complexity_score": 2,
+      "source_submissions": [
+        "ui-design-system#2",
+        "ux-accessibility#1"
+      ],
+      "normalization_note": "Merged 2 submissions because they describe the same underlying risk with compatible remediation; strongest severity and scores are retained.",
+      "acceptance_evidence": "Accessible names are unique, targets 44×44, duplicate submit is blocked, and consequence-aware confirmation/undo is tested.",
+      "proposed_block": "block-5-ux-ui-accessibility",
+      "subarea": "ui-critical-action-error-prevention"
+    },
+    {
+      "id": "RAF-UI-003",
+      "product": "Пульс Логистика v1.7",
+      "area": "ui",
+      "agent": "ui-design-system",
+      "problem": "A large override cascade, literals and undefined tokens make visual behavior hard to govern and regress safely.",
+      "evidence": [
+        "[ui-design-system#5] app/globals.css:1260 использует var(--text-muted), которого нет среди токенов app/globals.css:3-38.",
+        "[simplicity-advocate#6] Селектор .visually-hidden определён повторно в app/globals.css:667 и app/globals.css:815; mobile-nav."
+      ],
+      "impact": "Одинаковые кнопки, карточки, радиусы и статусы получают разные фактические правила в зависимости от порядка CSS.",
+      "risk": "Без исправления governance последующие блоки Совета будут создавать новые исключения, визуальные регрессии и повторную работу перед пилотом.",
+      "severity": "P2",
+      "recommendation": "Не переписывать сайт целиком. Зафиксировать Council Decision на семантические токены и 7 базовых примитивов: Button/IconButton, Field, StatusBadge, Dialog/Popover, AsyncState, Panel и DataTable.",
+      "estimated_effort": "8–12 рабочих дней поэтапно, без остановки функциональной разработки",
+      "confidence": 0.99,
+      "impact_score": 4,
+      "risk_score": 3,
+      "cost_score": 4,
+      "complexity_score": 4,
+      "source_submissions": [
+        "simplicity-advocate#6",
+        "ui-design-system#5"
+      ],
+      "normalization_note": "Merged 2 submissions because they describe the same underlying risk with compatible remediation; strongest severity and scores are retained.",
+      "acceptance_evidence": "Recorded Council Decision defines tokens/primitives; no undefined vars remain; lint and key-state visual regressions pass.",
+      "proposed_block": "block-5-ux-ui-accessibility",
+      "subarea": "ui-design-system-css-token-governance"
+    },
+    {
+      "id": "RAF-UX-001",
+      "product": "Пульс Логистика v1.7",
+      "area": "ux",
+      "agent": "ux-architect",
+      "problem": "Loading, failed, empty, stale and verified-zero states are conflated, making transport failure look like valid business data.",
+      "evidence": [
+        "[ux-architect#2] app/page.tsx:3360 — ошибка журнала аудита также сохраняется только в toast.",
+        "[ui-design-system#4] app/page.tsx:356-385 ограничивает ToastTone значениями success/warning/info и использует role=status."
+      ],
+      "impact": "Сотрудник может принять отсутствие данных за выходной, руководитель — нули за фактическое отсутствие событий, оператор — считать точку.",
+      "risk": "В пилоте возможны пропущенные смены, решения на неполных данных и продолжение операций при неподтверждённой связи.",
+      "severity": "P1",
+      "recommendation": "Ввести общий контракт async-state: initial-loading, refreshing-with-last-good-data, partial-error, blocking-error, verified-empty. Никогда не подставлять бизнес-значение вместо неизвестного.",
+      "estimated_effort": "Средний: 3–5 дней на общий компонент состояния, внедрение в критичные экраны и негативные E2E.",
+      "confidence": 0.99,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 3,
+      "complexity_score": 3,
+      "source_submissions": [
+        "ui-design-system#4",
+        "ux-accessibility#2",
+        "ux-architect#2"
+      ],
+      "normalization_note": "Merged 3 submissions because they describe the same underlying risk with compatible remediation; strongest severity and scores are retained.",
+      "acceptance_evidence": "Every endpoint failure shows unavailable/partial, last-updated and retry; unknown never becomes a valid zero/online state.",
+      "proposed_block": "block-5-ux-ui-accessibility",
+      "subarea": "ux-async-data-state-recovery"
+    },
+    {
+      "id": "RAF-UX-002",
+      "product": "Пульс Логистика v1.7",
+      "area": "ux",
+      "agent": "ux-architect",
+      "problem": "Mobile navigation/management depend on horizontal scrolling, desktop tables or Shift-click.",
+      "evidence": [
+        "[ux-architect#4] app/page.tsx:293 — у руководителя девять пунктов верхнего уровня.",
+        "[ui-design-system#6] app/page.tsx:284-302 содержит 7 пунктов навигации начальника смены и 9 пунктов руководителя."
+      ],
+      "impact": "Критичные разделы на телефоне скрыты без явного признака «ещё», навигация требует горизонтального поиска, а массовые операции становятся.",
+      "risk": "Начальник смены на складе может пропустить согласования или питание, ошибиться при выборе дат либо отказаться от мобильного интерфейса.",
+      "severity": "P2",
+      "recommendation": "Оставить в нижней панели 4–5 приоритетных задач роли и добавить явный пункт «Ещё» с доступным листом остальных разделов. Для выбора диапазона дать touch-механику «Начать диапазон / закончить диапазон» или отдельный range picker.",
+      "estimated_effort": "Средний–крупный: 4–7 дней с исследованием приоритетов, адаптацией IA и E2E.",
+      "confidence": 0.97,
+      "impact_score": 4,
+      "risk_score": 4,
+      "cost_score": 3,
+      "complexity_score": 3,
+      "source_submissions": [
+        "ui-design-system#6",
+        "ux-architect#4"
+      ],
+      "normalization_note": "Merged 2 submissions because they describe the same underlying risk with compatible remediation; strongest severity and scores are retained.",
+      "acceptance_evidence": "Role journeys pass at 360/390/768 px with no required horizontal scroll or keyboard-only range action.",
+      "proposed_block": "block-5-ux-ui-accessibility",
+      "subarea": "ux-mobile-role-navigation-responsive-tasks"
+    },
+    {
+      "id": "RAF-UX-003",
+      "product": "Пульс Логистика v1.7",
+      "area": "ux",
+      "agent": "ux-architect",
+      "problem": "“Finish session” changes only local state/audit while the server can still authorize scans.",
+      "evidence": [
+        "[ux-architect#1] app/page.tsx:279 — постоянная навигация оператора всегда содержит отдельный пункт «Сканирование».",
+        "[ux-architect#1] app/page.tsx:1796 — после успешного session_finished интерфейс выполняет только setActive(false)."
+      ],
+      "impact": "Оператор может нажать «Завершить», вернуться через навигацию к сканеру и продолжить выдачи.",
+      "risk": "В пилоте это разрушает подотчётность смены: аудит фиксирует завершение операторской сессии, после которого тот же пользователь продолжает.",
+      "severity": "P1",
+      "recommendation": "Определить серверный контракт завершения. Если требуется повторный вход, session_finished должен атомарно записать аудит и отозвать текущую auth-сессию; scan endpoint после этого обязан вернуть 401/403.",
+      "estimated_effort": "Небольшой–средний: 1–3 дня на серверный контракт, UI и E2E.",
+      "confidence": 0.99,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 2,
+      "complexity_score": 2,
+      "source_submissions": [
+        "ux-architect#1"
+      ],
+      "normalization_note": "Kept distinct because no other submission described the same underlying risk with the same remediation and acceptance contract.",
+      "acceptance_evidence": "After finish, scan returns 401/403 until the intended re-entry creates a new authorized server session.",
+      "proposed_block": "block-4-pilot-operating-model",
+      "subarea": "ux-operator-session-integrity"
+    }
+  ],
+  "normalization_map": {
+    "application-security#1": "RAF-IAM-002",
+    "application-security#2": "RAF-IAM-005",
+    "application-security#3": "RAF-ARCH-002",
+    "application-security#4": "RAF-ARCH-001",
+    "application-security#5": "RAF-IAM-003",
+    "application-security#6": "RAF-SEC-001",
+    "data-bi-analyst#1": "RAF-BI-001",
+    "data-bi-analyst#2": "RAF-DATA-005",
+    "data-bi-analyst#3": "RAF-DATA-004",
+    "data-bi-analyst#4": "RAF-BI-002",
+    "data-bi-analyst#5": "RAF-BI-003",
+    "data-bi-analyst#6": "RAF-BI-004",
+    "database-data-engineer#1": "RAF-DATA-001",
+    "database-data-engineer#2": "RAF-DATA-002",
+    "database-data-engineer#3": "RAF-DATA-003",
+    "database-data-engineer#4": "RAF-ARCH-001",
+    "database-data-engineer#5": "RAF-DATA-004",
+    "database-data-engineer#6": "RAF-DATA-005",
+    "devils-advocate#1": "RAF-PROD-005",
+    "devils-advocate#2": "RAF-PROD-003",
+    "devils-advocate#3": "RAF-OPS-001",
+    "devils-advocate#4": "RAF-DATA-001",
+    "devils-advocate#5": "RAF-PROD-004",
+    "devils-advocate#6": "RAF-QA-005",
+    "frontend-engineer#1": "RAF-IAM-004",
+    "frontend-engineer#2": "RAF-ARCH-002",
+    "frontend-engineer#3": "RAF-FE-001",
+    "frontend-engineer#4": "RAF-UI-001",
+    "frontend-engineer#5": "RAF-A11Y-001",
+    "frontend-engineer#6": "RAF-QA-004",
+    "iam-specialist#1": "RAF-IAM-001",
+    "iam-specialist#2": "RAF-IAM-002",
+    "iam-specialist#3": "RAF-IAM-003",
+    "iam-specialist#4": "RAF-IAM-004",
+    "iam-specialist#5": "RAF-IAM-005",
+    "iam-specialist#6": "RAF-IAM-006",
+    "legal-compliance#1": "RAF-PRIV-002",
+    "legal-compliance#2": "RAF-LEG-001",
+    "legal-compliance#3": "RAF-PRIV-004",
+    "legal-compliance#4": "RAF-PRIV-005",
+    "legal-compliance#5": "RAF-AUDIT-001",
+    "operations-release#1": "RAF-REL-001",
+    "operations-release#2": "RAF-DATA-001",
+    "operations-release#3": "RAF-ARCH-002",
+    "operations-release#4": "RAF-OPS-002",
+    "operations-release#5": "RAF-OPS-003",
+    "operations-release#6": "RAF-OPS-004",
+    "privacy-specialist#1": "RAF-PRIV-001",
+    "privacy-specialist#2": "RAF-PRIV-002",
+    "privacy-specialist#3": "RAF-PRIV-003",
+    "privacy-specialist#4": "RAF-PRIV-004",
+    "privacy-specialist#5": "RAF-PRIV-005",
+    "privacy-specialist#6": "RAF-ARCH-002",
+    "product-manager#1": "RAF-PROD-001",
+    "product-manager#2": "RAF-OPS-001",
+    "product-manager#3": "RAF-PROD-004",
+    "product-manager#4": "RAF-PROD-002",
+    "product-manager#5": "RAF-PROD-003",
+    "product-manager#6": "RAF-PROD-005",
+    "qa-experience-performance#1": "RAF-QA-001",
+    "qa-experience-performance#2": "RAF-QA-004",
+    "qa-experience-performance#3": "RAF-OPS-001",
+    "qa-experience-performance#4": "RAF-PERF-001",
+    "qa-experience-performance#5": "RAF-QA-006",
+    "qa-experience-performance#6": "RAF-QA-007",
+    "qa-lead#1": "RAF-QA-001",
+    "qa-lead#2": "RAF-QA-002",
+    "qa-lead#3": "RAF-QA-003",
+    "qa-lead#4": "RAF-QA-004",
+    "qa-lead#5": "RAF-REL-001",
+    "qa-lead#6": "RAF-QA-005",
+    "simplicity-advocate#1": "RAF-DATA-001",
+    "simplicity-advocate#2": "RAF-DATA-002",
+    "simplicity-advocate#3": "RAF-SIM-001",
+    "simplicity-advocate#4": "RAF-FE-001",
+    "simplicity-advocate#5": "RAF-SIM-002",
+    "simplicity-advocate#6": "RAF-UI-003",
+    "software-architect#1": "RAF-ARCH-001",
+    "software-architect#2": "RAF-DATA-001",
+    "software-architect#3": "RAF-ARCH-002",
+    "software-architect#4": "RAF-AUDIT-001",
+    "software-architect#5": "RAF-OPS-005",
+    "software-architect#6": "RAF-ARCH-003",
+    "ui-design-system#1": "RAF-UI-001",
+    "ui-design-system#2": "RAF-UI-002",
+    "ui-design-system#3": "RAF-A11Y-001",
+    "ui-design-system#4": "RAF-UX-001",
+    "ui-design-system#5": "RAF-UI-003",
+    "ui-design-system#6": "RAF-UX-002",
+    "ux-accessibility#1": "RAF-UI-002",
+    "ux-accessibility#2": "RAF-UX-001",
+    "ux-accessibility#3": "RAF-UI-001",
+    "ux-accessibility#4": "RAF-A11Y-002",
+    "ux-accessibility#5": "RAF-A11Y-001",
+    "ux-accessibility#6": "RAF-A11Y-003",
+    "ux-architect#1": "RAF-UX-003",
+    "ux-architect#2": "RAF-UX-001",
+    "ux-architect#3": "RAF-PROD-003",
+    "ux-architect#4": "RAF-UX-002",
+    "ux-architect#5": "RAF-UI-001",
+    "ux-architect#6": "RAF-A11Y-001"
+  },
+  "unmerged_tensions": [
+    {
+      "topic": "Login abuse severity",
+      "sources": [
+        "application-security#5",
+        "iam-specialist#3"
+      ],
+      "tension": "P1 versus P2.",
+      "preservation": "Merged under RAF-IAM-003; stronger P1 retained and both rationales remain verbatim."
+    },
+    {
+      "topic": "Historical attribution severity",
+      "sources": [
+        "data-bi-analyst#3",
+        "database-data-engineer#5"
+      ],
+      "tension": "P2 versus P1.",
+      "preservation": "Merged under RAF-DATA-004; stronger P1 retained and both scope/risk formulations remain verbatim."
+    },
+    {
+      "topic": "DEMO restore severity",
+      "sources": [
+        "operations-release#4",
+        "software-architect#5"
+      ],
+      "tension": "P1 versus P2.",
+      "preservation": "Kept separate as RAF-OPS-002 (production backup/DR, P1) and RAF-OPS-005 (safe DEMO restore, P2); neither severity was collapsed."
+    },
+    {
+      "topic": "Truthful DEMO language severity",
+      "sources": [
+        "devils-advocate#2",
+        "product-manager#5",
+        "ux-architect#3"
+      ],
+      "tension": "P1, P2 and P2.",
+      "preservation": "Merged under RAF-PROD-003; stronger P1 retained, while the BusinessClock and truthful labelling requirements remain in the shared acceptance contract."
+    },
+    {
+      "topic": "Pilot qualification severity",
+      "sources": [
+        "devils-advocate#1",
+        "product-manager#6"
+      ],
+      "tension": "P1 versus P2.",
+      "preservation": "Merged under RAF-PROD-005; stronger P1 retained."
+    },
+    {
+      "topic": "E2E coverage severity",
+      "sources": [
+        "frontend-engineer#6",
+        "qa-experience-performance#2",
+        "qa-lead#4"
+      ],
+      "tension": "P2, P1 and P2.",
+      "preservation": "Merged under RAF-QA-004; stronger P1 retained."
+    },
+    {
+      "topic": "33/34 baseline diagnosis",
+      "sources": [
+        "qa-experience-performance#1",
+        "qa-lead#1"
+      ],
+      "tension": "The baseline reviewer leaves seed/contract/test ownership open; the QA lead provides concrete clock-coupling evidence.",
+      "preservation": "Merged under RAF-QA-001 without choosing the product contract; both claims and the requirement to confirm ownership before changing the assertion remain verbatim."
+    },
+    {
+      "topic": "Release gate severity",
+      "sources": [
+        "operations-release#1",
+        "qa-lead#5"
+      ],
+      "tension": "P1 versus P2.",
+      "preservation": "Merged under RAF-REL-001; stronger P1 retained."
+    },
+    {
+      "topic": "Client monolith performance claim",
+      "sources": [
+        "frontend-engineer#3",
+        "qa-experience-performance#4",
+        "simplicity-advocate#4"
+      ],
+      "tension": "Structural complexity is evidenced; actual latency regression is not measured.",
+      "preservation": "Kept separate: RAF-FE-001 retains structural maintainability evidence; RAF-PERF-001 retains the unmeasured bundle, latency and load-budget risk."
+    },
+    {
+      "topic": "Typography and accessibility severity",
+      "sources": [
+        "frontend-engineer#4",
+        "ui-design-system#1",
+        "ux-accessibility#3",
+        "ux-architect#5"
+      ],
+      "tension": "One P1 and three P2 assessments.",
+      "preservation": "Merged under RAF-UI-001; stronger P1 retained."
+    },
+    {
+      "topic": "Async-state severity",
+      "sources": [
+        "ui-design-system#4",
+        "ux-accessibility#2",
+        "ux-architect#2"
+      ],
+      "tension": "P2, P1 and P1.",
+      "preservation": "Merged under RAF-UX-001; stronger P1 retained."
+    },
+    {
+      "topic": "Critical-action severity",
+      "sources": [
+        "ui-design-system#2",
+        "ux-accessibility#1"
+      ],
+      "tension": "P2 versus P1.",
+      "preservation": "Merged under RAF-UI-002; stronger P1 retained."
+    },
+    {
+      "topic": "Runtime seam versus physical pilot separation",
+      "sources": [
+        "application-security#3",
+        "frontend-engineer#2",
+        "operations-release#3",
+        "privacy-specialist#6",
+        "software-architect#3"
+      ],
+      "tension": "A runtime APP_MODE seam is useful but several sources require separate artifacts, projects, credentials and data planes.",
+      "preservation": "RAF-ARCH-002 retains every recommendation; normalization does not reduce physical isolation to configuration alone."
+    },
+    {
+      "topic": "No-offline decision versus manual continuity fallback",
+      "sources": [
+        "devils-advocate#3",
+        "product-manager#2",
+        "qa-experience-performance#3"
+      ],
+      "tension": "Current DEC forbids offline authorization; a controlled manual fallback is proposed only as a future decision alternative.",
+      "preservation": "RAF-OPS-001 retains the controlling no-offline rule and the conditional nature of any new fallback."
+    },
+    {
+      "topic": "Composite pilot data-plane risk",
+      "sources": [
+        "devils-advocate#4"
+      ],
+      "tension": "Its unique migration-chain claim overlaps RAF-DATA-001; its DEMO-boundary clauses duplicate RAF-ARCH-002.",
+      "preservation": "Mapped to RAF-DATA-001 for the migration claim; boundary clauses are duplicate corroboration only and are not double-counted."
+    },
+    {
+      "topic": "Corporate identity versus environment separation",
+      "sources": [
+        "iam-specialist#1"
+      ],
+      "tension": "It touches DEMO/pilot separation, but its core risk is identity lifecycle and deprovisioning.",
+      "preservation": "Kept as singleton RAF-IAM-001."
+    },
+    {
+      "topic": "Official timekeeping status versus source-of-truth governance",
+      "sources": [
+        "legal-compliance#2"
+      ],
+      "tension": "It touches workforce authority but has distinct legal representation, correction and dispute controls.",
+      "preservation": "Kept as singleton RAF-LEG-001."
+    },
+    {
+      "topic": "Incident ownership versus point-of-service continuity",
+      "sources": [
+        "operations-release#6"
+      ],
+      "tension": "It touches meal-point continuity but covers organization-wide incident ownership and out-of-band support.",
+      "preservation": "Kept as singleton RAF-OPS-004."
+    },
+    {
+      "topic": "Accessibility evidence gate versus UI defects",
+      "sources": [
+        "qa-experience-performance#6"
+      ],
+      "tension": "It overlaps UI/accessibility findings but concerns whether accessibility was executed and evidenced, not a single underlying UI defect.",
+      "preservation": "Kept as singleton RAF-QA-007."
+    },
+    {
+      "topic": "Hidden mobile drawer versus mobile information architecture",
+      "sources": [
+        "ux-accessibility#4"
+      ],
+      "tension": "It touches mobile navigation but the invisible duplicate tab order has a separate direct remediation.",
+      "preservation": "Kept as singleton RAF-A11Y-002."
+    },
+    {
+      "topic": "Operator work session versus authentication logout",
+      "sources": [
+        "ux-architect#1"
+      ],
+      "tension": "It touches session lifecycle but concerns a distinct server-side operator-work-session state machine.",
+      "preservation": "Kept as singleton RAF-UX-003."
+    }
+  ],
+  "missed_opportunities": [
+    {
+      "agent": "application-security",
+      "index": 1,
+      "text": "Закрепить trust boundaries и DEMO/pilot deployment invariants в машиночитаемом ADR/CI policy: какие routes, bindings, identities, seed и restore допустимы в каждом artifact."
+    },
+    {
+      "agent": "application-security",
+      "index": 2,
+      "text": "Заменить часть статических regex-проверок security-кода на attack-oriented integration tests: tests/v17-account-security-server.test.mjs:18-50 проверяет наличие строк в файлах, но не доказывает concurrency, session elevation и audit atomicity."
+    },
+    {
+      "agent": "application-security",
+      "index": 3,
+      "text": "До изменения SameSite/embedding для corporate SSO добавить единый guard для state-changing routes: exact Origin/Host, JSON Content-Type, request-size limits и CSRF strategy. Текущий SameSite=Strict снижает CSRF, но эта гарантия может измениться в пилотном embedding-контракте (lib/demo-auth.ts:67-74)."
+    },
+    {
+      "agent": "data-bi-analyst",
+      "index": 1,
+      "text": "Единый каталог данных и KPI с зерном, владельцем, бизнес-описанием, источником, timezone, числителем/знаменателем, исключениями и примерами для сотрудника, НС, руководителя и оператора."
+    },
+    {
+      "agent": "data-bi-analyst",
+      "index": 2,
+      "text": "Report manifest и экран «Как посчитано»: reportId, источник/версия, момент среза, полнота, формула и drill-down из показателя до строк, которые его образуют."
+    },
+    {
+      "agent": "data-bi-analyst",
+      "index": 3,
+      "text": "Автоматический reconciliation suite: totals = detail, plan = base + overtime + manual additional, cancelled не входит в issued, перенос делит историю по effective date, пустые знаменатели не дают ложные 100%."
+    },
+    {
+      "agent": "data-bi-analyst",
+      "index": 4,
+      "text": "Ролевые exception queues вместо одних агрегатов: сотруднику — спорные часы/питание, НС — неподтверждённые и несходящиеся записи команды, руководителю — межсменные/системные отклонения, оператору — незакрытые выдачи и отмены."
+    },
+    {
+      "agent": "data-bi-analyst",
+      "index": 5,
+      "text": "Явное сравнение с внешними источниками пилота: HR headcount, официальный табель и счёт/акт поставщика питания с показателями расхождения и владельцем устранения."
+    },
+    {
+      "agent": "database-data-engineer",
+      "index": 1,
+      "text": "Нет формального каталога DB-инвариантов с CHECK/partial UNIQUE/composite FK: runtime DDL хранит статусы, enum, минуты и периоды как обычные TEXT/INTEGER, а связи employee↔entitlement↔QR↔event дублируют employee_id без составной проверки соответствия."
+    },
+    {
+      "agent": "database-data-engineer",
+      "index": 2,
+      "text": "Защита от duplicate active role и pending substitute построена как SELECT-then-INSERT (app/api/demo/roles/route.ts:172-214 и 239-261), а db/schema.ts:59-73 и 133-147 содержит только неуникальные индексы; нужен storage-level idempotency/uniqueness contract."
+    },
+    {
+      "agent": "database-data-engineer",
+      "index": 3,
+      "text": "Integrity status проверяет seed, минимальные counts и часть orphan references, но не сверяет допустимые статусы, интервалы, duplicate assignments, meal graph consistency, reversal pairs и расхождение агрегатов отчётов."
+    },
+    {
+      "agent": "devils-advocate",
+      "index": 1,
+      "text": "Использовать leadership demo как pre-mortem: после happy path показать потерю сети, уволенного сотрудника, duplicate scan, конфликт approval и честно измерить, где требуется человек или внешний system owner."
+    },
+    {
+      "agent": "devils-advocate",
+      "index": 2,
+      "text": "Ввести две независимые оценки на каждый блок: DEMO evidence score и pilot qualification score, чтобы визуальная законченность не повышала автоматически production readiness."
+    },
+    {
+      "agent": "devils-advocate",
+      "index": 3,
+      "text": "Сделать первый пилот deliberately narrow: одна точка, одна смена, минимальный HR feed, operational schedule без payroll authority и заранее сформулированные stop/exit criteria."
+    },
+    {
+      "agent": "devils-advocate",
+      "index": 4,
+      "text": "Сохранить проверенную доменную логику QR/permissions, но окружить её environment interlocks, source-of-truth adapters и observability вместо полного rewrite или опасного прямого подключения данных."
+    },
+    {
+      "agent": "frontend-engineer",
+      "index": 1,
+      "text": "Сохранить безопасную PWA-основу public/sw.js: она уже исключает /api из кеширования и показывает отдельный offline screen; в пилоте её можно усилить session-aware lock, versioned cache и проверкой обновления клиента, не добавляя offline-операции."
+    },
+    {
+      "agent": "frontend-engineer",
+      "index": 2,
+      "text": "Использовать существующие roleNavigation и typed domain shapes как точки извлечения feature modules, а не переписывать UI с нуля; это позволит Совету улучшать блоки независимо и сохранять доказанное серверное поведение."
+    },
+    {
+      "agent": "frontend-engineer",
+      "index": 3,
+      "text": "Добавить обезличенную client observability для pilot: Web Vitals, тип экрана/роль без employeeId, коды frontend ошибок и release version. Это даст измеримый ответ, какие экраны ниже 9/10 в реальной складской среде."
+    },
+    {
+      "agent": "frontend-engineer",
+      "index": 4,
+      "text": "Создать из текущих panel/button/form/dialog patterns небольшой component harness для визуальной и accessibility-проверки всех состояний loading/empty/error/disabled/focus до интеграции в большие экраны."
+    },
+    {
+      "agent": "iam-specialist",
+      "index": 1,
+      "text": "Session model можно подготовить к pilot заранее: добавить external subject/issuer, auth_time, acr/amr, credential_version и authorization_version, чтобы step-up и массовый revoke были проверяемыми серверными инвариантами."
+    },
+    {
+      "agent": "iam-specialist",
+      "index": 2,
+      "text": "Нет reconciliation-метрик IAM: orphan local accounts, HR-disabled users с активными sessions/grants, privileged-session age, время от HR-события до deprovision и ошибки внешнего уведомления."
+    },
+    {
+      "agent": "iam-specialist",
+      "index": 3,
+      "text": "Не формализованы zone-scoped manager roles и индивидуальный versus shared/kiosk operator режим; текущие team/all области дают хорошую DEMO-базу, но не выражают будущую организационную модель склада."
+    },
+    {
+      "agent": "iam-specialist",
+      "index": 4,
+      "text": "Позитивные security-свойства createSession/currentDemoSession заслуживают поведенческих regression tests, а не только source-pattern assertions: fixation, expiry boundary, role/HR revoke on next request и storage failure paths."
+    },
+    {
+      "agent": "legal-compliance",
+      "index": 1,
+      "text": "Сделать переход DEMO → pilot машинно проверяемым release-gate: идентификатор контура, запрет real-data import по умолчанию, версия реестра обработки и обязательные электронные approvals Product/HR/Legal/ПДн/ИБ в артефакте релиза."
+    },
+    {
+      "agent": "legal-compliance",
+      "index": 2,
+      "text": "Показывать контекстное уведомление об обработке не только при входе, но и перед активацией, выпуском QR, отправкой заявки и выгрузкой; связывать его версию с записью аудита без сохранения лишнего содержимого."
+    },
+    {
+      "agent": "legal-compliance",
+      "index": 3,
+      "text": "Добавлять в каждый CSV/XLSX происхождение и ограничения: DEMO/pilot, синтетические/реальные данные, официальный статус, область доступа, автор и время формирования, версия, класс хранения и контакт для исправления."
+    },
+    {
+      "agent": "legal-compliance",
+      "index": 4,
+      "text": "Дать сотруднику self-service обзор собственной истории графика, питания, заявок и существенных аудиторских событий с понятной кнопкой исправления/оспаривания и отслеживанием результата."
+    },
+    {
+      "agent": "operations-release",
+      "index": 1,
+      "text": "Формировать для каждого релиза machine-readable manifest: commit, artifact hash, dependency lock digest, environment/project/binding identifiers, migration versions, approvals, test evidence, deploy time, smoke result и rollback target."
+    },
+    {
+      "agent": "operations-release",
+      "index": 2,
+      "text": "Поддерживать постоянно изолированный restore-canary environment, куда автоматически восстанавливается последняя резервная копия и запускаются integrity checks без ожидания квартального drill."
+    },
+    {
+      "agent": "operations-release",
+      "index": 3,
+      "text": "Добавить release markers на dashboards и автоматическое сравнение latency/error/scan success до и после deploy с возможностью остановить progressive rollout."
+    },
+    {
+      "agent": "operations-release",
+      "index": 4,
+      "text": "Хранить runbooks рядом с эксплуатационной системой в versioned форме и проверять команды безопасным dry-run/chaos exercise, чтобы документация не расходилась с реальным доступом и tooling."
+    },
+    {
+      "agent": "privacy-specialist",
+      "index": 1,
+      "text": "Перенести уже хороший паттерн QR-минимизации (docs/DECISIONS.md:32-39) на analytics/reports: агрегаты по умолчанию, псевдонимные identifiers и раскрытие имени только для обоснованного case."
+    },
+    {
+      "agent": "privacy-specialist",
+      "index": 2,
+      "text": "Зафиксировать privacy budget до добавления pilot telemetry: текущий код не подключает стороннюю analytics и не хранит raw IP в профиле; это легче сохранить как заданный contract, чем восстанавливать после внедрения tracking SDK."
+    },
+    {
+      "agent": "privacy-specialist",
+      "index": 3,
+      "text": "Добавить privacy regression suite: запрет реального phone/ПДн в DEMO, field-by-role snapshots, export-purpose enforcement, retention expiry, deprovisioning, DSAR completeness и проверку, что audit/notifications не дублируют чувствительные payloads."
+    },
+    {
+      "agent": "product-manager",
+      "index": 1,
+      "text": "Shadow mode перед фактической выдачей: 1–2 недели рассчитывать права/заказ параллельно текущему процессу, не влияя на питание, и измерить расхождения, нагрузку НС и причины исключений."
+    },
+    {
+      "agent": "product-manager",
+      "index": 2,
+      "text": "Service blueprint со swimlanes Employee → НС → Operator → Manager → Supplier → IT support, где видны ручные шаги, cutoff, handoff, failure cost и владелец каждой очереди."
+    },
+    {
+      "agent": "product-manager",
+      "index": 3,
+      "text": "Одна лидерская DEMO-история с измеримым before/after: изменение графика создаёт право, сотрудник предъявляет QR, оператор выдаёт, НС разрешает исключение, руководитель видит reconciliation и audit."
+    },
+    {
+      "agent": "product-manager",
+      "index": 4,
+      "text": "Явный список non-goals первого пилота, чтобы уже готовые CMS/эвакуация/транспорт/advanced role features не стали скрытыми зависимостями запуска точки питания."
+    },
+    {
+      "agent": "product-manager",
+      "index": 5,
+      "text": "Простой unit economics пилота: стоимость оборудования/поддержки и ручной сверки против экономии времени, предотвращённых повторов и отклонения заказа."
+    },
+    {
+      "agent": "qa-experience-performance",
+      "index": 1,
+      "text": "Публиковать единый PR quality artifact: test matrix, browser/device coverage, accessibility violations, visual diffs, bundle sizes, Web Vitals и API/load percentiles с сравнением против предыдущей контрольной точки."
+    },
+    {
+      "agent": "qa-experience-performance",
+      "index": 2,
+      "text": "Добавить синтетический production-like monitor для login, employee QR и operator scan/readback без реальных данных, чтобы видеть latency и ошибки между релизами, а не только в CI."
+    },
+    {
+      "agent": "qa-experience-performance",
+      "index": 3,
+      "text": "Создать переиспользуемый network-chaos fixture Playwright для offline, timeout, 429, 5xx, delayed/aborted response и reconnect и применять его к каждому критическому workflow."
+    },
+    {
+      "agent": "qa-experience-performance",
+      "index": 4,
+      "text": "Сделать состояния loading/empty/error/partial/recovery визуальными контрактами компонентов и автоматически снимать их на поддерживаемых ширинах и media preferences."
+    },
+    {
+      "agent": "qa-lead",
+      "index": 1,
+      "text": "Вынести единый TestClock и versioned fixture factory для unit, Worker integration и E2E, чтобы даты, expiry, idle timeout и scheduled content проверялись одинаковыми boundary tables."
+    },
+    {
+      "agent": "qa-lead",
+      "index": 2,
+      "text": "Добавить line/branch coverage только как навигационный сигнал и mutation testing для permissions, schedule rules, QR state machine и recovery: важен тест, который падает при изменении инварианта, а не высокий процент сам по себе."
+    },
+    {
+      "agent": "qa-lead",
+      "index": 3,
+      "text": "Ввести executable API schemas/contract tests для 37 Route Handlers, включая единый error envelope и backward compatibility между DEMO UI и Worker artifact."
+    },
+    {
+      "agent": "qa-lead",
+      "index": 4,
+      "text": "Собирать trend по duration, retry-pass/flaky, quarantined tests и самым частым failure signatures; CI retries сейчас могут скрыть нестабильность без отдельного отчёта."
+    },
+    {
+      "agent": "qa-lead",
+      "index": 5,
+      "text": "Разделить быстрый PR gate, расширенный nightly и pilot preflight, сохраняя JUnit/HTML/trace, screenshot, artifact digest и environment manifest как один release evidence bundle."
+    },
+    {
+      "agent": "simplicity-advocate",
+      "index": 1,
+      "text": "Единый DemoClock/DemoContext мог бы выводить год, месяц, reference date и допустимый import range из db/demo-seed.ts:66 вместо литералов в lib/demo-meals.ts:96, app/api/demo/meals/team/route.ts:32, app/api/demo/reports/*/route.ts и app/page.tsx; это сократит pilot-switch surface без изменения текущего DEMO."
+    },
+    {
+      "agent": "simplicity-advocate",
+      "index": 2,
+      "text": "Повторяемые currentDemoSession → permission → parse body → error mapping → audit patterns в app/api/demo можно упростить двумя-тремя узкими route helpers, но только после выделения доменных команд, чтобы не спрятать бизнес-логику в универсальную абстракцию."
+    },
+    {
+      "agent": "simplicity-advocate",
+      "index": 3,
+      "text": "package.json:32 и package.json:34 дважды объявляет @playwright/test; это небольшой, безопасный cleanup, подходящий для отдельного housekeeping PR."
+    },
+    {
+      "agent": "simplicity-advocate",
+      "index": 4,
+      "text": "Сильные части — permission scopes, атомарная meal claim, DEMO restore, русские отчёты и role flows — следует сохранить и обнести контрактными тестами; данных за удаление этих блоков или смену технологического стека нет."
+    },
+    {
+      "agent": "software-architect",
+      "index": 1,
+      "text": "Нет формального pilot-readiness manifest, который машинно подтверждает mode, identity provider, migration version, audit sink, backup readiness и отсутствие DEMO accounts/routes перед публикацией."
+    },
+    {
+      "agent": "software-architect",
+      "index": 2,
+      "text": "Нет общего idempotency contract для критичных POST/decision/bulk операций и operation status endpoint для безопасного повтора после сетевого таймаута."
+    },
+    {
+      "agent": "software-architect",
+      "index": 3,
+      "text": "Нет наблюдаемой эксплуатационной модели: correlation/request id, структурированных метрик по ошибкам D1, latency, outbox lag и alerts, позволяющих отличить частичный отказ от успешной операции."
+    },
+    {
+      "agent": "ui-design-system",
+      "index": 1,
+      "text": "Нет автоматизированного visual-regression контура: в e2e отсутствуют toHaveScreenshot проверки ключевых состояний, поэтому каскадные переопределения app/globals.css могут меняться незаметно."
+    },
+    {
+      "agent": "ui-design-system",
+      "index": 2,
+      "text": "Нет автоматического accessibility-gate с axe/контрастом, keyboard traversal и проверкой 200% zoom; текущие тесты проверяют главным образом наличие элементов и функциональные цепочки."
+    },
+    {
+      "agent": "ui-design-system",
+      "index": 3,
+      "text": "Можно сохранить сильную Lucide-иконографику app/page.tsx:306-349 как 9/10 и построить вокруг неё единый IconButton contract вместо создания новой графической системы."
+    },
+    {
+      "agent": "ui-design-system",
+      "index": 4,
+      "text": "Стоит провести короткие task-based проверки на реальных условиях склада: телефон одной рукой, блики, перчатки, USB-сканер, 125–200% масштаб и медленная сеть."
+    },
+    {
+      "agent": "ux-accessibility",
+      "index": 1,
+      "text": "Зафиксировать accessibility evidence matrix как release artifact: axe по всем ролям, keyboard-only маршруты, NVDA/Windows smoke, 200% и 400% zoom, forced-colors, reduced-motion, portrait/landscape и failure states; текущие шесть стартовых screenshots/DOM этого не доказывают."
+    },
+    {
+      "agent": "ux-accessibility",
+      "index": 2,
+      "text": "Провести наблюдение в реальном складском контексте с синтетическими данными: блики, шум, перчатки, сканер, общий терминал, одна рука и срочное согласование."
+    },
+    {
+      "agent": "ux-accessibility",
+      "index": 3,
+      "text": "Добавить skip-link и управляемый focus при смене SPA-view, чтобы пользователь мог миновать повторную навигацию и сразу услышать новый h1."
+    },
+    {
+      "agent": "ux-accessibility",
+      "index": 4,
+      "text": "Предусмотреть пользовательский режим повышенной читаемости и мультимодальную обратную связь сканера без изменения бизнес-правил."
+    },
+    {
+      "agent": "ux-architect",
+      "index": 1,
+      "text": "Сделать основные представления адресуемыми URL-состояниями: сейчас локальный view сбрасывается на home/scanner при восстановлении сессии, поэтому невозможно сохранить фильтр, использовать browser Back или передать безопасную ссылку на раздел."
+    },
+    {
+      "agent": "ux-architect",
+      "index": 2,
+      "text": "Превратить уведомления в вход в задачу: app/page.tsx:759 по клику лишь отмечает событие прочитанным; заявка, изменение графика или важное объявление могли бы открываться сразу в нужном контексте."
+    },
+    {
+      "agent": "ux-architect",
+      "index": 3,
+      "text": "Добавить режим повышенной читаемости для складского контекста: крупные подписи, усиленный контраст и упрощённые панели для терминалов, перчаток и плохого освещения."
+    },
+    {
+      "agent": "ux-architect",
+      "index": 4,
+      "text": "Измерять task success: время до QR, время решения заявки, число возвратов/ошибок в табеле и долю незавершённых мобильных сценариев."
+    }
+  ],
+  "questions": [
+    {
+      "agent": "application-security",
+      "index": 1,
+      "text": "Пилот должен переиспользовать тот же Worker/D1 и /api/demo namespace или допустим отдельный pilot artifact и контур? Без этого нельзя закрепить техническую границу DEMO/pilot."
+    },
+    {
+      "agent": "application-security",
+      "index": 2,
+      "text": "Какой corporate IdP/MFA планируется, каков максимальный SLA для HR-deprovisioning и какие действия должны требовать phishing-resistant step-up?"
+    },
+    {
+      "agent": "application-security",
+      "index": 3,
+      "text": "Будет ли operator-терминал общим kiosk и считается ли meal event финансово/трудовым доказательством? Ответ определяет idle timeout, привязку оператора, срок retention и требования к append-only аудиту."
+    },
+    {
+      "agent": "data-bi-analyst",
+      "index": 1,
+      "text": "Что является каноническим зерном «Заказать порций»: рабочая смена, активное entitlement или заявка поставщику, и как в него входят manual additional, revoked, cancelled и уже issued?"
+    },
+    {
+      "agent": "data-bi-analyst",
+      "index": 2,
+      "text": "Должен ли отчёт за прошлый период отражать состояние «как было на дату» или текущее исправленное состояние; кто утверждает и хранит версию, использованную для решения/заказа?"
+    },
+    {
+      "agent": "data-bi-analyst",
+      "index": 3,
+      "text": "Какая timezone и граница service day обязательны для ночной смены и операций 00:00–03:00, и должна ли дата питания следовать work_date либо локальному occurredAt?"
+    },
+    {
+      "agent": "data-bi-analyst",
+      "index": 4,
+      "text": "Каковы ожидаемые максимумы строк за 92 дня по сменам, meal events и audit events, а также допустимое время формирования/размер файла в пилоте?"
+    },
+    {
+      "agent": "data-bi-analyst",
+      "index": 5,
+      "text": "С какими системами и документами должны сходиться headcount, часы и питание в пилоте, каковы допустимые расхождения и кто владелец ежедневной сверки?"
+    },
+    {
+      "agent": "database-data-engineer",
+      "index": 1,
+      "text": "Какова точная семантика cancel-issue: отмена бухгалтерского факта, разрешение повторной физической выдачи или только запрос на разбор; должна ли исходная выдача оставаться активной в статистике?"
+    },
+    {
+      "agent": "database-data-engineer",
+      "index": 2,
+      "text": "Какие поля HR являются effective-dated и какой корпоративный идентификатор сотрудника/назначения станет стабильным ключом при переводах, увольнении и повторном найме?"
+    },
+    {
+      "agent": "database-data-engineer",
+      "index": 3,
+      "text": "Какие RPO, RTO и сроки retention согласованы отдельно для графика, питания, QR/session данных, заявок, уведомлений и неизменяемого аудита?"
+    },
+    {
+      "agent": "database-data-engineer",
+      "index": 4,
+      "text": "Будет ли оперативный график пилота официальным источником табеля/заказа питания или только вспомогательным представлением; какие периоды после закрытия должны становиться неизменяемыми?"
+    },
+    {
+      "agent": "devils-advocate",
+      "index": 1,
+      "text": "Какое конкретное решение должно принять руководство после демонстрации: продолжить discovery, профинансировать pilot design или разрешить загрузку реальных данных?"
+    },
+    {
+      "agent": "devils-advocate",
+      "index": 2,
+      "text": "Какой срок сейчас подразумевается под «быстро перейти в пилот» и какие из этапов identity/data/legal/operations/recovery команда ошибочно считает простой конфигурацией?"
+    },
+    {
+      "agent": "devils-advocate",
+      "index": 3,
+      "text": "Какие функции пилота будут официальным source of truth, а какие обязаны оставаться advisory/read-only относительно HR, payroll и питания?"
+    },
+    {
+      "agent": "devils-advocate",
+      "index": 4,
+      "text": "Какова фактическая zone/manager/operator структура склада и допускаются ли shared terminals с персональной ответственностью за каждую выдачу?"
+    },
+    {
+      "agent": "devils-advocate",
+      "index": 5,
+      "text": "Какой network SLA и утверждённый physical continuity process действуют на точке питания при недоступности Worker/D1, если offline authorization запрещена?"
+    },
+    {
+      "agent": "devils-advocate",
+      "index": 6,
+      "text": "Какие измеримые go/no-go и stop criteria позволят завершить пилот без sunk-cost escalation, если identity integration, data quality или warehouse throughput не подтвердятся?"
+    },
+    {
+      "agent": "frontend-engineer",
+      "index": 1,
+      "text": "Какой identity provider и URL/API namespace предполагаются в пилоте, и кто имеет право включать APP_MODE=pilot в deployment environment?"
+    },
+    {
+      "agent": "frontend-engineer",
+      "index": 2,
+      "text": "Будут ли supervisor/operator работать на общих терминалах; какой idle timeout, kiosk policy и обязательный сценарий физической передачи смены нужны?"
+    },
+    {
+      "agent": "frontend-engineer",
+      "index": 3,
+      "text": "Какие минимальные устройства и браузеры являются целевыми: разрешение терминала, модели телефонов, использование в перчатках, расстояние до экрана и требования к 200% zoom?"
+    },
+    {
+      "agent": "frontend-engineer",
+      "index": 4,
+      "text": "Какой измеримый frontend performance budget принять до декомпозиции: JS transfer, LCP, INP и время открытия QR/табеля на целевом устройстве?"
+    },
+    {
+      "agent": "frontend-engineer",
+      "index": 5,
+      "text": "Должна ли контрольная DEMO-дата оставаться строго 10.08.2026 для показов или нужен переключаемый сценарный день при сохранении детерминированных fixtures?"
+    },
+    {
+      "agent": "iam-specialist",
+      "index": 1,
+      "text": "Какой корпоративный IdP и какой HR-источник будут авторитетными, какие стабильные issuer/subject/employee identifiers доступны и каков SLA увольнения/перевода?"
+    },
+    {
+      "agent": "iam-specialist",
+      "index": 2,
+      "text": "Какие действия требуют step-up или dual approval и какой допустимый возраст auth_time для reset, role grant/revoke, restore и экспорта?"
+    },
+    {
+      "agent": "iam-specialist",
+      "index": 3,
+      "text": "Как именно служба поддержки или начальник смены проверяет личность перед recovery и какой независимый корпоративный канал разрешён для одноразовой выдачи?"
+    },
+    {
+      "agent": "iam-specialist",
+      "index": 4,
+      "text": "Операторские учётные записи в пилоте будут индивидуальными или общими kiosk accounts; если общими, как обеспечиваются attribution, короткий idle, смена оператора и emergency revoke?"
+    },
+    {
+      "agent": "iam-specialist",
+      "index": 5,
+      "text": "Нужна ли manager-иерархия по зонам/объектам/сменам, и кто утверждает mapping корпоративных групп в эти scopes?"
+    },
+    {
+      "agent": "legal-compliance",
+      "index": 1,
+      "text": "Какая юрисдикция, юридическое лицо-работодатель, локальные политики и коллективные/отраслевые соглашения будут применяться к пилоту?"
+    },
+    {
+      "agent": "legal-compliance",
+      "index": 2,
+      "text": "Оперативный график останется только инструментом планирования или должен стать официальным учётом рабочего времени/источником payroll; какая система является источником истины и кто утверждает расхождения?"
+    },
+    {
+      "agent": "legal-compliance",
+      "index": 3,
+      "text": "Какова конкретная цель именного журнала питания, может ли он влиять на льготы, компенсации, дисциплинарные или иные кадровые решения, и кому действительно нужен доступ к точному времени и причине?"
+    },
+    {
+      "agent": "legal-compliance",
+      "index": 4,
+      "text": "Какие компании, корпоративные системы, подрядчики, места хранения и каналы экспорта будут получать данные; есть ли требования локализации или ограничения трансграничной передачи?"
+    },
+    {
+      "agent": "legal-compliance",
+      "index": 5,
+      "text": "Какие уведомления, консультации с представителями работников и формальные approvals обязательны до ограниченного пилота?"
+    },
+    {
+      "agent": "legal-compliance",
+      "index": 6,
+      "text": "Какие сроки хранения и legal-hold правила утверждены для профилей/HR-статусов, графика, заявок, QR/питания, сессий, аудита, экспортов и резервных копий?"
+    },
+    {
+      "agent": "operations-release",
+      "index": 1,
+      "text": "Кто владеет Cloudflare/Sites account, D1, GitHub Environments, deploy approval, on-call и окончательным pilot go/no-go?"
+    },
+    {
+      "agent": "operations-release",
+      "index": 2,
+      "text": "Будут ли DEMO, staging и pilot физически отдельными Cloudflare projects/databases и какие правила запрещают cross-environment binding?"
+    },
+    {
+      "agent": "operations-release",
+      "index": 3,
+      "text": "Какие RPO, RTO, availability и latency SLO требуются для графика, входа и особенно выдачи питания в часы пикового потока?"
+    },
+    {
+      "agent": "operations-release",
+      "index": 4,
+      "text": "Какой утверждённый механизм backup/export/point-in-time recovery доступен в корпоративном Cloudflare-контуре и где разрешено хранить зашифрованные копии?"
+    },
+    {
+      "agent": "operations-release",
+      "index": 5,
+      "text": "После schema change предпочтителен database rollback или forward-fix; какие изменения считаются backward-compatible с предыдущим Worker artifact?"
+    },
+    {
+      "agent": "operations-release",
+      "index": 6,
+      "text": "Какой заранее утверждённый складской процесс действует при полной недоступности сервера/сети, если офлайн-проверка QR по DEC-004 запрещена?"
+    },
+    {
+      "agent": "privacy-specialist",
+      "index": 1,
+      "text": "Какая юрисдикция, employer/privacy policy и правовое основание будут действовать; кто controller/processor и кто подписывает DPIA/employee-monitoring assessment?"
+    },
+    {
+      "agent": "privacy-specialist",
+      "index": 2,
+      "text": "Кому и для какой доказуемой цели нужны точные коды sick/maternity/parental leave, meal-block reason, поимённая история «кто питался и когда» и 92-дневный поимённый табель?"
+    },
+    {
+      "agent": "privacy-specialist",
+      "index": 3,
+      "text": "Какие сроки хранения, legal holds, SLA депровижининга и права субъекта должны действовать для employee, schedule, meal, audit, notification, session и exported-file datasets?"
+    },
+    {
+      "agent": "product-manager",
+      "index": 1,
+      "text": "Кто сегодня фактически рассчитывает, отправляет и подтверждает заказ питания; каковы cutoff, канал поставщику, правила изменений, приёмки, недостачи/излишка и закрытия дня?"
+    },
+    {
+      "agent": "product-manager",
+      "index": 2,
+      "text": "Какая система является источником истины для статуса сотрудника, команды, должности, графика и итоговых часов; разрешён ли write-back из портала и кто разрешает конфликт?"
+    },
+    {
+      "agent": "product-manager",
+      "index": 3,
+      "text": "При потере связи точка обязана остановить выдачу или допускается контролируемый ручной fallback; кто может его включить и как потом исключается двойная выдача?"
+    },
+    {
+      "agent": "product-manager",
+      "index": 4,
+      "text": "Кто персонально accountable за pilot go/no-go, какие baseline/targets/stop criteria он подпишет и на какую дату назначено решение?"
+    },
+    {
+      "agent": "product-manager",
+      "index": 5,
+      "text": "Какие роли, смены и функции входят в первый food-point pilot, а какие явно остаются только DEMO/backlog?"
+    },
+    {
+      "agent": "product-manager",
+      "index": 6,
+      "text": "Будет ли оператор входить индивидуально или работать на утверждённом kiosk account; как выполняются открытие, передача и закрытие операторской смены?"
+    },
+    {
+      "agent": "qa-experience-performance",
+      "index": 1,
+      "text": "Какие точные браузеры, версии ОС, телефоны, kiosk/terminal configurations, принтеры и USB/HID-сканеры являются поддерживаемой корпоративной матрицей?"
+    },
+    {
+      "agent": "qa-experience-performance",
+      "index": 2,
+      "text": "Каковы ожидаемые максимумы сотрудников, смен, строк табеля, meal/audit events, одновременных пользователей и сканов в минуту, и какие p75/p95/p99 SLO операция считает приемлемыми?"
+    },
+    {
+      "agent": "qa-experience-performance",
+      "index": 3,
+      "text": "Как оператор должен действовать при timeout или потере ответа после scan POST: ждать, сверять последнюю операцию, повторять с idempotency key или переходить на утверждённый ручной процесс?"
+    },
+    {
+      "agent": "qa-experience-performance",
+      "index": 4,
+      "text": "Какой accessibility стандарт и какие assistive-technology/browser сочетания обязательны для DEMO approval и корпоративного пилота?"
+    },
+    {
+      "agent": "qa-experience-performance",
+      "index": 5,
+      "text": "Каков утверждённый состав справочника в baseline — 12 или 13 элементов — и кто является владельцем этого контракта?"
+    },
+    {
+      "agent": "qa-experience-performance",
+      "index": 6,
+      "text": "Допустим ли официально Chrome-only DEMO, или демонстрация руководству также должна быть подтверждена в Edge/Safari/Firefox и на реальном мобильном устройстве?"
+    },
+    {
+      "agent": "qa-lead",
+      "index": 1,
+      "text": "Какой runtime является эталоном release evidence: baseline Node 26.7.0, CI Node 22.13.1 или Cloudflare Worker runtime, и нужен ли совместимый matrix?"
+    },
+    {
+      "agent": "qa-lead",
+      "index": 2,
+      "text": "Является ли build-sites artifact фактическим deployable кандидатом или только внутренним preview; кто имеет право запустить workflow_dispatch и утвердить его выпуск?"
+    },
+    {
+      "agent": "qa-lead",
+      "index": 3,
+      "text": "Какие корпоративные браузеры, модели телефонов, сканеры/камеры и сетевые ограничения войдут в обязательную pilot device matrix?"
+    },
+    {
+      "agent": "qa-lead",
+      "index": 4,
+      "text": "Кто подписывает DEMO exit и pilot entry со стороны Product, склада, IT, ИБ, HR/ПДн, и какие измеримые stop/go thresholds они принимают?"
+    },
+    {
+      "agent": "qa-lead",
+      "index": 5,
+      "text": "Какие DEC/бизнес-инварианты владелец считает release-blocking, чтобы первым этапом превратить их static checks в независимые behavioral tests?"
+    },
+    {
+      "agent": "simplicity-advocate",
+      "index": 1,
+      "text": "Какой механизм формально должен стать единственным источником эволюции схемы: Drizzle-generated SQL или вручную утверждаемые SQL migrations, и какие предыдущие состояния D1 обязаны поддерживать upgrade?"
+    },
+    {
+      "agent": "simplicity-advocate",
+      "index": 2,
+      "text": "Материализация generated shifts является обязательной частью бизнес-инварианта или это DEMO-оптимизация, которую можно заменить вычисляемым read-model/bootstrap command?"
+    },
+    {
+      "agent": "simplicity-advocate",
+      "index": 3,
+      "text": "Должны ли supervisor print/reissue/temporary операции намеренно отличаться от employee self-service, или они обязаны использовать одни доменные правила срока, revoke и audit?"
+    },
+    {
+      "agent": "simplicity-advocate",
+      "index": 4,
+      "text": "Какой измеримый performance/bundle budget считается достаточным для DEMO и будущего пилота по каждой роли?"
+    },
+    {
+      "agent": "simplicity-advocate",
+      "index": 5,
+      "text": "Допускается ли в следующем блоке ввести небольшой runtime contract dependency, либо предпочтительны стандартная библиотека и ручные type guards?"
+    },
+    {
+      "agent": "software-architect",
+      "index": 1,
+      "text": "Пилот будет отдельным Cloudflare deployment/binding или тем же deployment с переключением режима; кто утверждает необратимую границу между DEMO и ПДн-контуром?"
+    },
+    {
+      "agent": "software-architect",
+      "index": 2,
+      "text": "Какой механизм становится единственным источником истины для production migrations и кто имеет право запускать migration/rollback в D1?"
+    },
+    {
+      "agent": "software-architect",
+      "index": 3,
+      "text": "Какие RPO, RTO, retention и срок хранения неизменяемого аудита согласованы с ИБ, HR и владельцем процесса?"
+    },
+    {
+      "agent": "software-architect",
+      "index": 4,
+      "text": "Какие корпоративные системы выбраны для SSO/deprovisioning, кадрового источника, object storage, внешних уведомлений и SIEM, и доступны ли их тестовые контуры до начала доработок?"
+    },
+    {
+      "agent": "ui-design-system",
+      "index": 1,
+      "text": "Является ли WCAG 2.2 AA обязательным критерием готовности пилота, включая contrast, focus appearance, keyboard и 200% zoom?"
+    },
+    {
+      "agent": "ui-design-system",
+      "index": 2,
+      "text": "Какие конкретные устройства и минимальные viewport должны поддерживать начальник смены, руководитель и оператор: личный телефон, общий планшет, стационарный терминал или все варианты?"
+    },
+    {
+      "agent": "ui-design-system",
+      "index": 3,
+      "text": "Нужен ли полный управленческий функционал на телефоне либо мобильный пилот можно ограничить просмотром, согласованием и экстренными действиями?"
+    },
+    {
+      "agent": "ui-design-system",
+      "index": 4,
+      "text": "Для каких операций владелец допускает undo вместо предварительного подтверждения, а какие всегда требуют отдельного danger-dialog?"
+    },
+    {
+      "agent": "ui-design-system",
+      "index": 5,
+      "text": "Есть ли утверждённый корпоративный шрифт и брендовые требования, или текущую зелёно-бирюзовую визуальную идентичность можно закрепить как основу пилота?"
+    },
+    {
+      "agent": "ux-accessibility",
+      "index": 1,
+      "text": "Какой измеримый accessibility gate обязателен для пилота: WCAG 2.2 AA, внутренний стандарт компании или оба?"
+    },
+    {
+      "agent": "ux-accessibility",
+      "index": 2,
+      "text": "Какие реальные устройства, разрешения, браузеры и assistive technologies используются каждой ролью, включая общий терминал и USB-сканер?"
+    },
+    {
+      "agent": "ux-accessibility",
+      "index": 3,
+      "text": "Допустимо ли подтверждение/отклонение заявки одним нажатием без undo, или продуктовый контракт требует подробного review перед каждой мутацией?"
+    },
+    {
+      "agent": "ux-accessibility",
+      "index": 4,
+      "text": "Как долго оператор должен видеть результат скана и нужны ли утверждённые звуковые/вибро-сигналы для success, duplicate и denied?"
+    },
+    {
+      "agent": "ux-accessibility",
+      "index": 5,
+      "text": "Должны ли НС и руководитель выполнять критичные решения на телефоне в перчатках, либо эти действия официально ограничиваются планшетом/desktop?"
+    },
+    {
+      "agent": "ux-accessibility",
+      "index": 6,
+      "text": "Какой экран и какие controls должны оставаться доступными при частичной потере сети, а какие обязаны блокироваться до подтверждённого восстановления данных?"
+    },
+    {
+      "agent": "ux-architect",
+      "index": 1,
+      "text": "«Завершить операторскую сессию» должно отзывать текущий вход полностью или закрывать отдельную серверную сессию конкретной точки питания?"
+    },
+    {
+      "agent": "ux-architect",
+      "index": 2,
+      "text": "На каких реальных устройствах и в каких условиях будут работать сотрудник, оператор, НС и руководитель: телефон, защищённый терминал, планшет, desktop, перчатки, шум и слабое освещение?"
+    },
+    {
+      "agent": "ux-architect",
+      "index": 3,
+      "text": "Должны ли НС и руководитель выполнять полный набор задач с телефона или mobile для них является только обзорным и аварийным каналом?"
+    },
+    {
+      "agent": "ux-architect",
+      "index": 4,
+      "text": "Каков официальный контракт DEMO-времени: стенд всегда воспроизводит 10.08.2026 или должен следовать текущей дате с синтетическими данными?"
+    },
+    {
+      "agent": "ux-architect",
+      "index": 5,
+      "text": "Какой уровень доступности обязателен для пилота: WCAG 2.2 AA, внутренний корпоративный стандарт или иной измеримый профиль?"
+    },
+    {
+      "agent": "ux-architect",
+      "index": 6,
+      "text": "Какие экраны должны сохранять последний подтверждённый снимок при потере связи, а какие обязаны полностью блокировать действия до восстановления сервера?"
+    }
+  ],
+  "area_normalization_note": "Canonical area uses an exact agents/catalog.toml domain so DecisionEngine can validate veto authority deterministically; subarea preserves the detailed label."
+}

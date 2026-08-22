@@ -1,0 +1,22 @@
+{
+  "responses": [
+    {
+      "finding_id": "RAF-PROD-001",
+      "response": "PARTIAL",
+      "argument": "Возражения усиливают предпочтительную реализацию, но не опровергают finding: UI всё ещё называет рекомендацию заказом. При отсутствии supplier contract/manual channel evidence цифровой lifecycle был бы спекулятивным; однако P1 остаётся корректным именно как pilot gate физической услуги, а не как требование расширить DEMO.",
+      "revised_recommendation": "В Block 1 переименовать карточку и exports в «Рекомендация к заказу», убрать ложный статус «Актуально», показать cutoff, formula/source version, ответственного и следующий ручной шаг. До первого пилота письменно утвердить channel, acknowledgement, delivery/acceptance и ежедневную reconciliation ручного handoff. Digital draft→sent→confirmed→delivered создавать только после owner decision и наблюдаемого supplier acknowledgement."
+    },
+    {
+      "finding_id": "RAF-PROD-004",
+      "response": "PARTIAL",
+      "argument": "Критика справедлива: подписанная authority matrix без исполняемого conflict/reconciliation поведения может стать формальностью. Матрица всё же остаётся необходимым product contract до интеграции, поэтому finding и P1 pilot gate сохраняются, но одного документа для acceptance недостаточно.",
+      "revised_recommendation": "Сначала подписать field-authority matrix для критичных HR/warehouse/meal/role полей; затем реализовать только утверждённые adapters с effective-date semantics, quarantine конфликтов, owner resolution workflow, audit и регулярным drift report. До прохождения reconciliation маркировать график/отчёты как оперативные и запрещённые для payroll или дисциплинарных решений. Acceptance включает fixture-конфликты и доказательство, что authority rules реально применяются."
+    },
+    {
+      "finding_id": "RAF-PROD-005",
+      "response": "ACCEPT",
+      "argument": "Возражение о двойном учёте убедительно: отсутствие dependency map создаёт значимую задержку и распыление с рабочим обходным путём, что соответствует P2, тогда как прямой P1-вред уже закреплён за конкретными identity/privacy/data/operations/release gates.",
+      "revised_recommendation": "Понизить RAF-PROD-005 до P2 program-governance и использовать его как индекс, не дополнительный blocker: thin pilot scope, non-goals, assumptions, owner/due date и ссылки на каждый конкретный RAF gate. Порядок остаётся DEMO truth→Pilot Charter/decisions→service flows→technical P1 gates→shadow/limited pilot; go/no-go запрещён, пока любой индексированный P1 не закрыт доказательством или явным owner decision там, где это допустимо."
+    }
+  ]
+}

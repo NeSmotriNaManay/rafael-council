@@ -1,0 +1,10 @@
+{
+  "responses": [
+    {
+      "finding_id": "RAF-IAM-005",
+      "response": "ACCEPT",
+      "argument": "Обе критики обоснованно отделяют доказанный technical gap от ещё не принятой policy. db/schema.ts:85-100 не хранит auth_time/acr/amr, а lib/demo-auth.ts:168-193 не фиксирует authorization snapshot/version; поэтому fresh step-up и stale-session prevention остаются P1. Но универсальные пять минут и dual approval для всех high-risk действий не следуют из evidence и могут повредить доступности складской операции.",
+      "revised_recommendation": "Сохранить P1 pilot gate. Ввести auth_time, acr/amr, credential_version и authorization_version; reset, grant, revoke, restore и security/identifiable export обязаны server-side требовать recent step-up с approved strength и отклонять pre-grant/stale bearer sessions. До реализации owner утверждает action-policy matrix: допустимый auth age по действию, required acr/amr, где нужен dual approval, break-glass и post-event review. Не передавать новую credential через сессию инициатора. Acceptance отдельно доказывает stale-session denial, successful approved step-up, replay rejection и выбранные dual-approval/break-glass paths."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "responses": [
+    {
+      "finding_id": "RAF-DATA-003",
+      "response": "ACCEPT",
+      "argument": "Критика усиливает, а не отменяет finding. db/schema.ts:194-207 связывает uniqueness с issued event, тогда как tests/v07-operations.test.mjs:32-37 доказывает cancel лишь source-pattern проверкой. Разделение immutable фактов и текущего active claim делает семантику reversal и повторной выдачи явной и лучше проверяемой, чем изменение исторической event-row.",
+      "revised_recommendation": "В block-2 утвердить state machine issue→active→reversed и реализовать отдельный meal_claims (или эквивалентный current-state record) с entitlement_id, active/reversed, version и storage-level uniqueness только для active claim; meal_events оставить append-only, связав reversal_event_id с исходной выдачей. Cancel атомарно закрывает active claim, создаёт reversal event и освобождает entitlement по утверждённому правилу. Acceptance: issue→cancel→reissue succeeds exactly once; two cancels, two reissues и scan/cancel race дают один детерминированный итог; historical totals сохраняют исходную выдачу и её reversal."
+    }
+  ]
+}

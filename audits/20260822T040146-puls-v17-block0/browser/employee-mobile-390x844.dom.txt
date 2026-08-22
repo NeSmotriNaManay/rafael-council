@@ -1,0 +1,94 @@
+- complementary:
+  - strong: Пульс
+  - generic: Логистика
+  - navigation "Основная навигация":
+    - button "Главная":
+      - generic: Главная
+    - button "Справочник":
+      - generic: Справочник
+    - button "Мой график":
+      - generic: Мой график
+    - button "Питание и QR":
+      - generic: Питание и QR
+    - button "Мой профиль":
+      - generic: Мой профиль
+  - strong: Без реальных данных
+  - generic: Безопасный демо-контур
+- banner:
+  - button "Открыть меню":
+  - button "Уведомления":
+    - generic: "2"
+  - button "Открыть мой профиль":
+    - generic: СД
+  - button "Выйти из демо-сессии":
+- main:
+  - paragraph: Понедельник, 10 августа
+  - heading "Добрый день, Сотрудник Демо 08" [level=1]
+  - paragraph: Здесь собраны ваша ближайшая смена, питание и изменения графика.
+  - paragraph: Питание на текущую смену
+  - heading "Порция доступна" [level=2]
+  - paragraph: 10.08.2026 · 09:00–21:00
+  - button "Открыть динамический QR":
+    - text: Открыть динамический QR
+  - article:
+    - generic: Часы в августе
+    - strong: 65,5 / 176
+    - generic: Итоговые и плановые часы с сервера
+  - article:
+    - generic: Следующая смена
+    - strong: 13 августа
+    - generic: 09:00–21:00 · 1-я дневная смена
+  - article:
+    - generic: Заявки
+    - strong: 1 ожидает
+    - generic: Изменения графика, профиля и подработки
+  - article:
+    - paragraph: Ближайшие дни
+    - heading "Мой график" [level=2]
+    - button "Весь месяц":
+      - text: Весь месяц
+    - generic: пн
+    - strong: "10"
+    - generic: Я
+    - generic: 11 ч
+    - generic: вт
+    - strong: "11"
+    - generic: В
+    - generic: Выходной
+    - generic: ср
+    - strong: "12"
+    - generic: В
+    - generic: Выходной
+    - generic: чт
+    - strong: "13"
+    - generic: Я
+    - generic: 11 ч
+    - generic: пт
+    - strong: "14"
+    - generic: Я
+    - generic: 11 ч
+    - generic: сб
+    - strong: "15"
+    - generic: В
+    - generic: Выходной
+  - article:
+    - paragraph: Последние события
+    - heading "Уведомления" [level=2]
+    - generic: С сервера
+    - paragraph:
+      - strong: Постоянный QR готов
+      - generic: Резервный код можно открыть и распечатать в разделе питания.
+    - paragraph:
+      - strong: Демо-аккаунт активен
+      - generic: График, QR и история питания доступны в личном кабинете.
+- navigation "Мобильная навигация":
+  - button "Главная":
+    - generic: Главная
+  - button "Справочник":
+    - generic: Справочник
+  - button "График":
+    - generic: График
+  - button "QR-код":
+    - generic: QR-код
+  - button "Профиль":
+    - generic: Профиль

@@ -1,0 +1,144 @@
+{
+  "responses": [
+    {
+      "finding_id": "RAF-ARCH-002",
+      "position": "AGREE",
+      "argument": "P1 pilot blocker: real employee data must never share DEMO seed, restore, credentials or data plane. APP_MODE alone cannot enforce purpose/environment separation.",
+      "evidence": [
+        "worker/index.ts:29-45 — один Env используется без mode gate.",
+        "db/runtime.ts:529-537 — DEMO initialization находится в общем runtime path."
+      ],
+      "proposed_change": "Pilot entry требует отдельные artifact/project/database/credentials, route absence и signed data-class marker; startup и import fail closed при несоответствии."
+    },
+    {
+      "finding_id": "RAF-PRIV-001",
+      "position": "AGREE",
+      "argument": "Это текущий P1, потому что нарушает Accepted DEC-001 даже до пилота: arbitrary phone/free text позволяет внести реальные ПДн в synthetic contour.",
+      "evidence": [
+        "docs/DECISIONS.md:5-12 — DEMO запрещено принимать реальные ФИО/телефоны/журналы.",
+        "app/page.tsx:2447-2461 — phone редактируется обычным правдоподобным input."
+      ],
+      "proposed_change": "Immediate block: synthetic allowlist/server validator, structured reason codes, visible notice и scan всех D1/log/export/backup copies. Найденные real-like данные запускают privacy incident review."
+    },
+    {
+      "finding_id": "RAF-PRIV-002",
+      "position": "EXTEND",
+      "argument": "Data map должен предшествовать схеме pilot integration, иначе minimization/legal basis будут подгоняться под уже загруженные поля. Юрисдикция и employee-monitoring assessment остаются research dependencies.",
+      "evidence": [
+        "docs/SECURITY.md:70-75 — classification/legal basis отложены.",
+        "docs/ROADMAP.md:39-49 — Product/IT/ИБ/HR/ПДн owners не утверждены."
+      ],
+      "proposed_change": "До real data утвердить field-by-field purpose/basis/source/recipient/retention/rights и DPIA/monitoring assessment; любой unknown field блокирует ingestion, а не получает default purpose."
+    },
+    {
+      "finding_id": "RAF-PRIV-003",
+      "position": "AGREE",
+      "argument": "Broad schedule-reader DTO нарушает minimization/need-to-know; UI hiding не снижает exposure. P1 pilot scope корректен.",
+      "evidence": [
+        "app/api/demo/employees/route.ts:68-91 — schedule-reader получает phone, HR и meal-related fields.",
+        "docs/CONTRADICTIONS.md:12 — manager zone scope не определён."
+      ],
+      "proposed_change": "Server-side field projections и separate permissions для schedule/contact/HR/meal/security; snapshots доказывают absence по каждой роли/scope, включая transferred/deprovisioned user."
+    },
+    {
+      "finding_id": "RAF-PRIV-004",
+      "position": "EXTEND",
+      "argument": "Purpose prompt, watermark и DLP полезны, но не создают lawful purpose. До owner/legal decision по named meal monitoring агрегаты должны быть единственным default output.",
+      "evidence": [
+        "lib/demo-reports.ts:299-375 — export включает идентификаторы, ФИО, команду и meal events.",
+        "docs/ROADMAP.md:60-65 — правовой статус питания остаётся open gate."
+      ],
+      "proposed_change": "Identifiable export требует approved purpose, separate permission, minimum period/scope, recipient, expiry и audit; регулярный use-case проходит DPIA/employee-monitoring review."
+    },
+    {
+      "finding_id": "RAF-PRIV-005",
+      "position": "EXTEND",
+      "argument": "Deletion не может быть универсальным hard delete: legal hold, dispute и audit могут требовать сохранения, но payload должен быть минимизирован/псевдонимизирован. Backups и exports входят в lifecycle.",
+      "evidence": [
+        "docs/API.md:8-75 — rights/deletion endpoints отсутствуют.",
+        "docs/SECURITY.md:94-98 — retention и production backup unresolved."
+      ],
+      "proposed_change": "Dataset matrix выбирает delete/anonymize/hold/crypto-erase; DSAR fixture проверяет primary, history, notifications, audit, exports и restored backup, сохраняя только доказанно нужные records."
+    },
+    {
+      "finding_id": "RAF-AUDIT-001",
+      "position": "CHALLENGE",
+      "argument": "External append-only sink без заранее утверждённых payload и retention способен закрепить избыточные employee/HR values. Immutability — не основание бессрочного хранения.",
+      "evidence": [
+        "db/runtime.ts:540-558 — local audit удаляем, следовательно текущая immutable claim неверна.",
+        "RAF-PRIV-005 фиксирует отсутствие retention/rights lifecycle."
+      ],
+      "proposed_change": "Сохранить P1 integrity finding, но сделать privacy design prerequisite: event minimization, pseudonymous subject reference, separated access, dataset retention и legal-hold path до WORM ingestion."
+    },
+    {
+      "finding_id": "RAF-IAM-001",
+      "position": "EXTEND",
+      "argument": "Deprovisioning закрывает доступ, но не автоматически удаляет историю: identity lifecycle должен выпускать privacy lifecycle event с purpose/retention-aware actions.",
+      "evidence": [
+        "docs/ROADMAP.md:39-45 — provisioning/deprovisioning не реализованы.",
+        "RAF-PRIV-005 показывает отсутствующий deletion/retention flow."
+      ],
+      "proposed_change": "HR disable немедленно отзывает sessions/grants и запускает dataset-specific retention workflow; reconciliation показывает orphan access и orphan personal data отдельно."
+    },
+    {
+      "finding_id": "RAF-LEG-001",
+      "position": "EXTEND",
+      "argument": "Ложное обозначение «табель» также меняет ожидаемую цель обработки: пользователь может начать использовать оперативные данные для payroll/discipline без уведомления и прав на исправление.",
+      "evidence": [
+        "app/page.tsx:288-301 — навигация использует «График и табель».",
+        "app/page.tsx:3189-3193 — доступна выгрузка «Табель за период»."
+      ],
+      "proposed_change": "Немедленно обозначить non-official/synthetic status; до official use определить purpose, source, correction/dispute, recipients и retention и обновить notices/DPIA."
+    },
+    {
+      "finding_id": "RAF-OPS-003",
+      "position": "EXTEND",
+      "argument": "Pilot telemetry нужна, но может создать новый tracking dataset. Redaction должна быть allowlist-by-design, а не последующей очисткой; raw identifiers/IP не нужны для большинства SLI.",
+      "evidence": [
+        "docs/ROADMAP.md:51-64 — observability ещё не реализована.",
+        "docs/SECURITY.md:85-96 — SIEM/external notification остаются P1."
+      ],
+      "proposed_change": "Перед instrumentation утвердить privacy budget: allowed fields, pseudonymous correlation, no payload/free text, access/retention. Synthetic monitors не используют реальные employee identities."
+    },
+    {
+      "finding_id": "RAF-PROD-004",
+      "position": "EXTEND",
+      "argument": "Source-of-truth matrix должна включать purpose limitation и correction path; authoritative source не означает право копировать все поля или бессрочно принимать его обновления.",
+      "evidence": [
+        "docs/PRODUCT.md:12 — нет единой версии schedule/data.",
+        "RAF-PRIV-002 требует field inventory и purpose."
+      ],
+      "proposed_change": "Для каждого field зафиксировать authority, minimum representation, effective date, recipients, correction/dispute и retention; write-back разрешать только при отдельном purpose/owner."
+    },
+    {
+      "finding_id": "RAF-DATA-005",
+      "position": "EXTEND",
+      "argument": "Полнота export и минимизация не противоречат: разрешённая выборка должна быть полной, но scope/fields обязаны быть минимальными. Silent truncation нельзя заменять unrestricted full dump.",
+      "evidence": [
+        "lib/demo-reports.ts:299-310 — LIMIT 300 скрывает строки.",
+        "RAF-PRIV-004 фиксирует excessive identifiable export risk."
+      ],
+      "proposed_change": "Export pipeline сначала authorizes purpose/fields/scope/cutoff, затем гарантирует полноту внутри этого scope и маркирует recipient/expiry; aggregate остаётся default."
+    },
+    {
+      "finding_id": "RAF-OPS-002",
+      "position": "EXTEND",
+      "argument": "Backup/restore gate должен соблюдать data residency, access separation, retention и rights; successful restore не оправдывает бессрочную дополнительную копию.",
+      "evidence": [
+        "docs/ROADMAP.md:39-49 — encrypted backup/restore не реализованы.",
+        "RAF-PRIV-005 охватывает backups в lifecycle risk."
+      ],
+      "proposed_change": "Утвердить location, encryption keys, access, retention/crypto-erase и legal hold. Restore drill выполняется в изолированном approved contour с synthetic/pseudonymized validation where possible."
+    },
+    {
+      "finding_id": "RAF-REL-001",
+      "position": "EXTEND",
+      "argument": "Release provenance должна доказывать privacy gate без помещения ПДн в manifest: environment class, approvals, processing-register version и real-data prohibition status.",
+      "evidence": [
+        ".openai/hosting.json:1-5 — environment separation не описана.",
+        "RAF-ARCH-002 требует отдельный pilot contour."
+      ],
+      "proposed_change": "Manifest содержит hashes/IDs policy and approvals, no personal payload. Promotion блокируется без HR/Legal/Privacy/ИБ approval и data-class/binding match."
+    }
+  ]
+}

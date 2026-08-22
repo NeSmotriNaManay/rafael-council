@@ -1,0 +1,16 @@
+{
+  "responses": [
+    {
+      "finding_id": "RAF-PERF-001",
+      "response": "ACCEPT",
+      "argument": "Возражения верны: произвольные Lighthouse/p95 числа до определения устройств, сети, объёма и пикового потока создадут формальный gate без операционного смысла. Finding сохраняется, но порядок должен быть baseline-first и различать честный DEMO evidence от owner-approved pilot budgets.",
+      "revised_recommendation": "Сначала зафиксировать support device/network и peak workload, затем снять cold/warm baseline для login/home, QR open, scan round-trip, schedule matrix и export, публикуя bundle, p50/p95/p99 и error rate. Для DEMO gate достаточно baseline и owned gaps; до pilot Operations утверждает thresholds и concurrency/data profile, после чего staged scan/report load обязан их пройти."
+    },
+    {
+      "finding_id": "RAF-QA-006",
+      "response": "ACCEPT",
+      "argument": "Полная browser/device matrix непропорциональна ближайшему синтетическому DEMO. Допустим честно объявленный Chrome-only DEMO, но это не переносится на corporate pilot: поддерживаемые браузеры и реальная scanner/printer/mobile hardware должны быть утверждены владельцем и проверены до эксплуатации.",
+      "revised_recommendation": "Для DEMO явно указать поддерживаемые browser/device и проверить на них critical states. До pilot утвердить корпоративную support matrix и добавить только входящие в неё desktop/mobile targets; выполнить reviewable visual diffs на ключевых widths/zoom и реальные проверки phone/kiosk, HID scanner, focus/retry и print/export. Не расширять матрицу за пределы утверждённой поддержки."
+    }
+  ]
+}

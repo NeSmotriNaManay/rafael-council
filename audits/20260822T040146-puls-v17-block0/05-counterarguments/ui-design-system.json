@@ -1,0 +1,16 @@
+{
+  "responses": [
+    {
+      "finding_id": "RAF-UI-001",
+      "response": "PARTIAL",
+      "argument": "Критика верно отделяет conformance, warehouse ergonomics и severity: глобальный минимум font-size не является достаточным критерием, а единый P1 для каждого microtext завышает риск. При этом подтверждённые critical controls, невидимый focus или недоступный status могут создать P1 user harm в пилоте.",
+      "revised_recommendation": "Убрать жёсткий глобальный минимум шрифта и разделить remediation inventory: (A) P1 — подтверждённые нарушения в login, approval/revoke, QR/scanner и иных критичных journeys; (B) P2 — системная типографика/плотность без blocker. Для каждой записи измерять text contrast ≥4.5:1, non-text/focus ≥3:1, 200% zoom/reflow и forced colors; внутренний warehouse target 44×44 сохранять для ключевых controls, с документированными исключениями и альтернативным detail view для плотных матриц."
+    },
+    {
+      "finding_id": "RAF-UI-003",
+      "response": "ACCEPT",
+      "argument": "Альтернатива правильно ограничивает решение: существующая visual identity и root tokens дают достаточную основу, а evidence доказывает cascade/governance defect, но не необходимость отдельной component-library платформы или редизайна.",
+      "revised_recommendation": "После требуемого Council Decision сначала механически устранить undefined tokens и точные дубли, затем консолидировать реально повторяемые Button/IconButton, Field, Status, Modal/Popover, AsyncState, Panel и DataTable styles в текущей системе. Разносить CSS по feature layers только при затронутом изменении, не менять visual identity; acceptance — zero undefined variables, style lint и reviewed key-state screenshots без незапланированного visual delta."
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "responses": [
+    {
+      "finding_id": "RAF-A11Y-001",
+      "response": "ACCEPT",
+      "argument": "Возражения верно показывают, что один focus-trap contract для всех overlays способен создать новый барьер. Finding сохраняется, но modal dialog и non-modal popover должны иметь разные семантику и keyboard behavior при общей визуальной основе.",
+      "revised_recommendation": "Инвентаризировать overlays по типу. ModalDialog: aria-labelledby/aria-describedby, deterministic initial focus, containment/inert background, Escape с busy guard и возврат trigger. Popover/MenuSurface: связь с trigger, предсказуемый reading/tab order, Escape/outside close и return focus без обязательного trap. Keyboard E2E для каждого экземпляра проверяет open, task-appropriate focus, traversal, submit/cancel/error и return."
+    },
+    {
+      "finding_id": "RAF-A11Y-003",
+      "response": "ACCEPT",
+      "argument": "Альтернатива лучше учитывает HID/scanner throughput: принудительный перевод focus на result heading после каждого scan может нарушить непрерывную работу. Доступность требует однократного объявления и сохранения результата, но не обязательной потери input focus.",
+      "revised_recommendation": "Сохранить scanner/input focus contract; success/duplicate объявлять один раз через polite status, denial/error — через assertive alert. Последний результат оставлять доступным в журнале и по явной команде открывать детали; автоочистку приостанавливать при focus/hover/AT interaction и дать pause/continue control. Acceptance совместно проверяет HID scanning, keyboard и screen reader: нет повторного announcement, focus loss или недоступного результата."
+    }
+  ]
+}
