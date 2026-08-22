@@ -1,0 +1,138 @@
+{
+  "summary": "Оценка простоты и управляемости: 5/10. Продукт уже демонстрирует широкий рабочий сценарий и проходит lint, build, artifact validation и 7/7 E2E, поэтому доказательств в пользу полного переписывания или удаления функциональных блоков нет. Оценку ниже 9/10 определяют не объём возможностей сам по себе, а несколько локализуемых источников случайной сложности: три параллельных механизма эволюции БД, записи внутри GET/read-path, дублирование meal/QR-команд, клиентский монолит, неподтверждаемые TypeScript-приведения API и append-only CSS. Рекомендуется поэтапное упрощение с сохранением текущих DEC, маршрутов и сильных пользовательских сценариев; полный rewrite прямо отклоняется как более дорогой и рискованный, чем инкрементальная консолидация.",
+  "findings": [
+    {
+      "area": "RAF-SIM-001 — жизненный цикл схемы и DEMO-данных",
+      "problem": "Схема БД и её эволюция поддерживаются одновременно в трёх формах: Drizzle-модель, SQL-миграции и большой ручной bootstrap с CREATE/PRAGMA/ALTER/backfill/seed. Это один доменный факт в нескольких источниках истины.",
+      "evidence": [
+        "db/runtime.ts:16-280 содержит отдельный массив ручных CREATE TABLE/INDEX для всей схемы, а db/runtime.ts:288-370 применяет его при инициализации и затем выполняет набор PRAGMA/ALTER/backfill совместимостей.",
+        "db/schema.ts:1-45 отдельно описывает те же таблицы и поля через Drizzle; package.json:19 объявляет генерацию миграций из этой модели.",
+        "drizzle/0000_safe_thunderbird.sql:1 и последующие 0001/0002 SQL-файлы образуют третью историю схемы, тогда как db/runtime.ts:529-564 ещё и связывает schema bootstrap, seed и reset в одном runtime-модуле.",
+        "baseline-evidence.md:19-21 фиксирует воспроизводимое расхождение 13/12 элементов справочника; причина не установлена, но такой симптом повышает цену нескольких независимых источников состояния и требует отдельной диагностики, а не предположения о конкретной причине."
+      ],
+      "impact": "Любое изменение таблицы приходится синхронно отражать в нескольких местах; cold start выполняет лишнюю совместимость, а переход DEMO→pilot получает трудно проверяемый порядок миграций и seed/backfill.",
+      "risk": "Дрейф схемы или порядка seed может проявляться только на конкретном состоянии D1, усложнять восстановление и создавать различие между чистой и обновлённой базой.",
+      "severity": "P1",
+      "recommendation": "Инкрементально назначить одну историю миграций источником истины: Drizzle schema + versioned SQL migrations; перенести текущие PRAGMA/ALTER в явные одноразовые миграции, отделить bootstrap/seed/reset от schema migration и оставить ensureDemoDatabase только координатором. Сначала зафиксировать тесты clean install, upgrade с предыдущей схемы и restore; не переписывать доменные запросы.",
+      "estimated_effort": "4–7 рабочих дней с миграционными фикстурами и проверкой D1 upgrade/restore",
+      "confidence": 0.99,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 3,
+      "complexity_score": 4
+    },
+    {
+      "area": "RAF-SIM-002 — чистота read-path и предсказуемость состояния",
+      "problem": "Операции чтения материализуют график, права на питание и даже демонстрационные meal events. GET перестаёт быть наблюдением состояния и становится скрытой командой, причём одна ошибка записи намеренно подавляется.",
+      "evidence": [
+        "lib/demo-schedule.ts:97-135 выполняет INSERT/UPDATE shift_entries, а экспортированный getDemoSchedule в lib/demo-schedule.ts:158-163 всегда вызывает эту материализацию до SELECT.",
+        "app/api/demo/employees/route.ts:31-36 вызывает getDemoSchedule внутри GET и подавляет ошибку через catch(() => undefined), поэтому ответ может быть построен на частично материализованном состоянии без явного сигнала.",
+        "lib/demo-reports.ts:93-99 материализует каждый месяц диапазона через getDemoSchedule перед построением отчёта, то есть чтение отчёта также пишет в БД.",
+        "app/api/demo/meals/team/route.ts:31-80 создаёт entitlements и при отсутствии событий вставляет sample meal_events; этот helper вызывается из GET в app/api/demo/meals/team/route.ts:160-163."
+      ],
+      "impact": "Повторное открытие экрана или отчёта меняет состояние и стоимость запроса; тесты, кэширование, ретраи, диагностика и объяснение данных пользователю становятся сложнее, чем требует предметная модель.",
+      "risk": "Сбой в середине скрытой материализации оставляет неочевидное частичное состояние, а безопасный на вид GET может создавать операционные события и влиять на последующие отчёты.",
+      "severity": "P1",
+      "recommendation": "Выделить явный идемпотентный DEMO bootstrap/materialize command, запускаемый при restore или подготовке сценария, а GET-сервисы сделать чистыми SELECT/compute. Если on-demand persistence действительно обязательна, оформить её отдельной командой/задачей с транзакцией, наблюдаемой ошибкой и тестом идемпотентности; не менять существующие пользовательские экраны.",
+      "estimated_effort": "3–5 рабочих дней, включая миграцию seed-сценариев и регрессионные тесты GET без записи",
+      "confidence": 1.0,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 3,
+      "complexity_score": 3
+    },
+    {
+      "area": "RAF-SIM-003 — единый meal/QR domain service",
+      "problem": "Выдача entitlements, постоянных и временных QR реализована как минимум в двух самостоятельных наборах команд: централизованном lib/demo-meals.ts и большой ветвящейся POST-логике team route. Одинаковые понятия получают разные окна, audit-пути и правила повторной выдачи.",
+      "evidence": [
+        "lib/demo-meals.ts:178-227 реализует createStoredToken/permanentToken, а lib/demo-meals.ts:348-365 — temporary token и его audit event.",
+        "app/api/demo/meals/team/route.ts:246-300 заново реализует permanent reissue и temporary issuance прямыми UPDATE/INSERT, не вызывая эти доменные операции.",
+        "app/api/demo/meals/team/route.ts:303-333 содержит третий локальный путь: отменяет выдачу и вручную создаёт новый temporary token.",
+        "lib/demo-meals.ts:94-142 материализует entitlement относительно текущего времени, тогда как app/api/demo/meals/team/route.ts:31-80 использует фиксированные окна DEMO_REFERENCE_DATE и дополнительно seed-ит события."
+      ],
+      "impact": "Правило QR или питания приходится менять в нескольких местах; supervisor и self-service сценарии могут незаметно расходиться, а route handler одновременно валидирует HTTP, исполняет бизнес-команду, пишет аудит и формирует печать.",
+      "risk": "При следующем изменении срока, отзыва, блокировки, audit или replay-защиты один путь может остаться старым и создать операционно разные результаты для одной сущности.",
+      "severity": "P1",
+      "recommendation": "Сохранить текущие API и UI, но выделить небольшой набор доменных команд issuePermanent, reissuePermanent, issueTemporary, addEntitlement, blockMeal, cancelIssue. Команды должны владеть проверками, транзакцией и audit, а route handlers — scope, HTTP validation и представлением ответа. Затем удалить дублирующий SQL по одному действию с contract/integration тестом на каждую роль.",
+      "estimated_effort": "5–8 рабочих дней поэтапно, начиная с permanent/temporary issuance",
+      "confidence": 0.99,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 3,
+      "complexity_score": 4
+    },
+    {
+      "area": "RAF-SIM-004 — клиентские границы и загрузка по ролям",
+      "problem": "app/page.tsx превратился в 3535-строчный client-only модуль, который содержит shell, контракты, десятки fetch-операций и почти все экраны четырёх ролей. Это не требует rewrite, но уже превышает разумную единицу изменения и тестирования.",
+      "evidence": [
+        "app/page.tsx:1 помечает весь модуль use client; app/page.tsx:3-53 импортирует общий React/UI-набор и лишь два вынесенных feature-компонента.",
+        "app/page.tsx:55-220 хранит базовые клиентские типы и API-модели рядом с UI, после чего в том же файле находятся ScheduleView на app/page.tsx:1046, OperatorScanner на app/page.tsx:1636, TeamView на app/page.tsx:2072, SupervisorMeals на app/page.tsx:2539 и ReportsView на app/page.tsx:3180.",
+        "app/page.tsx:3446-3535 держит глобальное состояние и длинную role/view dispatch-цепочку; статический подсчёт по этому файлу даёт 55 top-level functions, 22 local types и 62 fetch-вызова.",
+        "docs/ROADMAP.md:35 уже отмечает отсутствие performance budget и bundle analysis, поэтому стоимость доставки всех role-screen зависимостей сейчас не измеряется."
+      ],
+      "impact": "Локальная правка экрана затрагивает общий модуль, увеличивает merge-конфликты и когнитивную нагрузку; роль загружает код экранов, к которым не обращается, а component-level тесты сложнее изолировать.",
+      "risk": "Финальные параллельные доработки дизайна, UX и безопасности будут чаще пересекаться в одном файле и повышать регрессионный радиус.",
+      "severity": "P2",
+      "recommendation": "Без смены фреймворка и без переписывания UI вынести существующие экраны по доменам/ролям, оставить App как небольшой router/shell, добавить lazy/dynamic import для тяжёлых редко используемых views и перенести локальные fetch-функции рядом с feature. Делать по одному экрану с неизменными DOM/e2e-сценариями и зафиксировать bundle budget до/после.",
+      "estimated_effort": "6–10 рабочих дней по небольшим PR; первый безопасный срез — reports/audit/system",
+      "confidence": 0.99,
+      "impact_score": 4,
+      "risk_score": 4,
+      "cost_score": 3,
+      "complexity_score": 3
+    },
+    {
+      "area": "RAF-SIM-005 — проверяемые API-контракты без тяжёлого фреймворка",
+      "problem": "Клиентские ответы принимаются множеством TypeScript assertion `json() as ...`, а формы ответа описаны локально и отдельно от route implementation. TypeScript не проверяет runtime JSON, поэтому это видимость типобезопасности с высокой ценой ручной синхронизации.",
+      "evidence": [
+        "app/page.tsx:55-220 и app/page.tsx:1955-2030 объявляют локальные SessionUser, ScheduleResponse, meal/request/profile модели; новые локальные модели повторяются на app/page.tsx:2510-2530, app/page.tsx:2716-2735 и app/page.tsx:3310-3390.",
+        "app/page.tsx:478-508, app/page.tsx:871-882, app/page.tsx:2554-2600 и app/page.tsx:2819-2829 приводят response.json() к ожидаемым типам без runtime-проверки; статический подсчёт показывает 60 таких JSON assertions в одном файле.",
+        "docs/ROADMAP.md:33 прямо оставляет API contract schemas невыполненным quality gate.",
+        "tests/v16-directory-server.test.mjs:6-28 и tests/v10-interface.test.mjs:6-17 проверяют часть интеграции регулярными выражениями по исходному коду; такие проверки полезны как smoke, но не подтверждают форму реального JSON-контракта."
+      ],
+      "impact": "Переименование или изменение nullable/enum поля может скомпилироваться и проявиться только в конкретном экране; разработчик вынужден искать и править несколько локальных описаний.",
+      "risk": "DEMO→pilot добавит SSO/HR данные и больше вариантов ошибок, что увеличит вероятность тихого contract drift и ошибочных fallback-состояний.",
+      "severity": "P2",
+      "recommendation": "Ввести минимальный shared contract слой только на HTTP-границе: одна схема запроса/ответа и runtime parser для критичных auth, schedule и meal endpoints, из которой выводятся TypeScript-типы. Не вводить крупную платформу или тотальную codegen-миграцию; переносить endpoint за endpoint и заменить source-regex assertions поведенческими contract tests.",
+      "estimated_effort": "5–9 рабочих дней по критичным endpoint-группам",
+      "confidence": 0.98,
+      "impact_score": 4,
+      "risk_score": 4,
+      "cost_score": 3,
+      "complexity_score": 3
+    },
+    {
+      "area": "RAF-SIM-006 — CSS-архитектура и token governance",
+      "problem": "Единый globals.css рос добавлением последовательных feature/theme-срезов и повторных overrides. Существующая token-база хорошая, но 1467 строк, повторные селекторы и разбросанные breakpoint/print/reduced-motion блоки делают визуальное изменение сложнее и рискованнее необходимого.",
+      "evidence": [
+        "app/globals.css:3-37 задаёт полезную базу токенов, но последующие feature-срезы продолжают использовать локальные цвета и overrides; например role theme на app/globals.css:933-942 частично обходит исходные токены.",
+        "app/globals.css:504, app/globals.css:515, app/globals.css:546, app/globals.css:607, app/globals.css:669, app/globals.css:676, app/globals.css:817, app/globals.css:822, app/globals.css:1225, app/globals.css:1231, app/globals.css:1432 и app/globals.css:1442 распределяют адаптивные правила по нескольким историческим блокам; всего статически найдено 17 @media-блоков.",
+        "Селектор .visually-hidden определён повторно в app/globals.css:667 и app/globals.css:815; mobile-nav меняется в app/globals.css:589-592, app/globals.css:686, app/globals.css:1216-1223 и app/globals.css:1432-1434.",
+        "app/globals.css:848 начинает отдельный слой v1.2 theme поверх уже существующих компонентов, а файл заканчивается только на app/globals.css:1467; статический подсчёт даёт 468 hex-literal occurrences при уже имеющихся семантических tokens."
+      ],
+      "impact": "Новый дизайн-фикс требует понимать порядок каскада и несколько удалённых overrides; одинаковые mobile/print/focus изменения легко внести лишь для части компонентов.",
+      "risk": "Параллельная полировка каждой кнопки, формы и состояния может породить ещё один override-слой, визуальные расхождения и трудные для удаления регрессии.",
+      "severity": "P2",
+      "recommendation": "Сохранить текущий визуальный результат, но разделить CSS на foundation/tokens, shell, shared components и feature-модули; объединить одинаковые breakpoint/print/reduced-motion правила внутри этих слоёв, удалить точные дубли и заменить повторяемые literal-цвета семантическими tokens. Добавить лёгкую stylelint-проверку duplicate selectors/unknown tokens после механической миграции, без редизайна в этом PR.",
+      "estimated_effort": "4–7 рабочих дней механическими PR с visual regression desktop/mobile",
+      "confidence": 0.99,
+      "impact_score": 4,
+      "risk_score": 3,
+      "cost_score": 3,
+      "complexity_score": 3
+    }
+  ],
+  "missed_opportunities": [
+    "Единый DemoClock/DemoContext мог бы выводить год, месяц, reference date и допустимый import range из db/demo-seed.ts:66 вместо литералов в lib/demo-meals.ts:96, app/api/demo/meals/team/route.ts:32, app/api/demo/reports/*/route.ts и app/page.tsx; это сократит pilot-switch surface без изменения текущего DEMO.",
+    "Повторяемые currentDemoSession → permission → parse body → error mapping → audit patterns в app/api/demo можно упростить двумя-тремя узкими route helpers, но только после выделения доменных команд, чтобы не спрятать бизнес-логику в универсальную абстракцию.",
+    "package.json:32 и package.json:34 дважды объявляет @playwright/test; это небольшой, безопасный cleanup, подходящий для отдельного housekeeping PR.",
+    "Сильные части — permission scopes, атомарная meal claim, DEMO restore, русские отчёты и role flows — следует сохранить и обнести контрактными тестами; данных за удаление этих блоков или смену технологического стека нет."
+  ],
+  "questions": [
+    "Какой механизм формально должен стать единственным источником эволюции схемы: Drizzle-generated SQL или вручную утверждаемые SQL migrations, и какие предыдущие состояния D1 обязаны поддерживать upgrade?",
+    "Материализация generated shifts является обязательной частью бизнес-инварианта или это DEMO-оптимизация, которую можно заменить вычисляемым read-model/bootstrap command?",
+    "Должны ли supervisor print/reissue/temporary операции намеренно отличаться от employee self-service, или они обязаны использовать одни доменные правила срока, revoke и audit?",
+    "Какой измеримый performance/bundle budget считается достаточным для DEMO и будущего пилота по каждой роли?",
+    "Допускается ли в следующем блоке ввести небольшой runtime contract dependency, либо предпочтительны стандартная библиотека и ручные type guards?"
+  ]
+}

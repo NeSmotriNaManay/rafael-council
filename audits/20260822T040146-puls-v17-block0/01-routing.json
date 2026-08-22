@@ -1,0 +1,275 @@
+{
+  "selected_agents": [
+    "devils-advocate",
+    "simplicity-advocate",
+    "software-architect",
+    "application-security",
+    "iam-specialist",
+    "database-data-engineer",
+    "privacy-specialist",
+    "legal-compliance",
+    "product-manager",
+    "ui-design-system",
+    "frontend-engineer",
+    "ux-accessibility",
+    "ux-architect",
+    "qa-lead",
+    "operations-release",
+    "data-bi-analyst",
+    "qa-experience-performance"
+  ],
+  "considered": [
+    {
+      "agent_id": "ai-llm-architect",
+      "selected": false,
+      "score": 49.4,
+      "reason": "matched architecture, data; not selected within panel budget"
+    },
+    {
+      "agent_id": "ai-safety-specialist",
+      "selected": false,
+      "score": 29.5,
+      "reason": "matched security; not selected within panel budget"
+    },
+    {
+      "agent_id": "application-security",
+      "selected": true,
+      "score": 3109.9,
+      "reason": "matched authentication, authorization, backend, frontend, security; required gate for authentication; required gate for authorization; required gate for security"
+    },
+    {
+      "agent_id": "backend-integration-engineer",
+      "selected": false,
+      "score": 28.6,
+      "reason": "matched backend; not selected within panel budget"
+    },
+    {
+      "agent_id": "brand-visual",
+      "selected": false,
+      "score": 26.2,
+      "reason": "matched ui; not selected within panel budget"
+    },
+    {
+      "agent_id": "business-economics",
+      "selected": false,
+      "score": 28.8,
+      "reason": "matched business; not selected within panel budget"
+    },
+    {
+      "agent_id": "competitor-analyst",
+      "selected": false,
+      "score": 47.1,
+      "reason": "matched business, product; not selected within panel budget"
+    },
+    {
+      "agent_id": "cost-controller",
+      "selected": false,
+      "score": 67.5,
+      "reason": "matched architecture, business, operations; not selected within panel budget"
+    },
+    {
+      "agent_id": "data-bi-analyst",
+      "selected": true,
+      "score": 1048.4,
+      "reason": "matched analytics, data; coverage required for requested area analytics"
+    },
+    {
+      "agent_id": "data-quality",
+      "selected": false,
+      "score": 68.2,
+      "reason": "matched analytics, data, database; not selected within panel budget"
+    },
+    {
+      "agent_id": "database-data-engineer",
+      "selected": true,
+      "score": 1068.2,
+      "reason": "matched data, database, performance; required gate for database"
+    },
+    {
+      "agent_id": "devils-advocate",
+      "selected": true,
+      "score": 1018.0,
+      "reason": "cross-cutting mandate; always-included adversarial role"
+    },
+    {
+      "agent_id": "devops-sre",
+      "selected": false,
+      "score": 28.0,
+      "reason": "matched operations; not selected within panel budget"
+    },
+    {
+      "agent_id": "enterprise-sales",
+      "selected": false,
+      "score": 27.0,
+      "reason": "matched business; not selected within panel budget"
+    },
+    {
+      "agent_id": "frontend-engineer",
+      "selected": true,
+      "score": 1068.2,
+      "reason": "matched accessibility, frontend, ui; explicitly required by request"
+    },
+    {
+      "agent_id": "growth-behavioral-expert",
+      "selected": false,
+      "score": 27.2,
+      "reason": "matched product; not selected within panel budget"
+    },
+    {
+      "agent_id": "iam-specialist",
+      "selected": true,
+      "score": 3089.6,
+      "reason": "matched authentication, authorization, privacy, security; required gate for authentication; required gate for authorization; required gate for security"
+    },
+    {
+      "agent_id": "innovation-scout",
+      "selected": false,
+      "score": 67.3,
+      "reason": "matched business, data, product; not selected within panel budget"
+    },
+    {
+      "agent_id": "legal-compliance",
+      "selected": true,
+      "score": 2049.6,
+      "reason": "matched personal-data, privacy; required gate for personal-data; required gate for privacy"
+    },
+    {
+      "agent_id": "nontechnical-user",
+      "selected": false,
+      "score": 67.4,
+      "reason": "matched accessibility, ui, ux; not selected within panel budget"
+    },
+    {
+      "agent_id": "operations-release",
+      "selected": true,
+      "score": 1047.8,
+      "reason": "matched operations, support; explicitly required by request"
+    },
+    {
+      "agent_id": "pricing-expert",
+      "selected": false,
+      "score": 27.0,
+      "reason": "matched business; not selected within panel budget"
+    },
+    {
+      "agent_id": "privacy-specialist",
+      "selected": true,
+      "score": 2089.7,
+      "reason": "matched data, personal-data, privacy, security; required gate for personal-data; required gate for privacy"
+    },
+    {
+      "agent_id": "product-manager",
+      "selected": true,
+      "score": 1029.2,
+      "reason": "matched product; explicitly required by request"
+    },
+    {
+      "agent_id": "product-researcher",
+      "selected": false,
+      "score": 48.6,
+      "reason": "matched product, ux; not selected within panel budget"
+    },
+    {
+      "agent_id": "product-strategist",
+      "selected": false,
+      "score": 29.0,
+      "reason": "matched product; not selected within panel budget"
+    },
+    {
+      "agent_id": "prompt-agent-engineer",
+      "selected": false,
+      "score": 8.8,
+      "reason": "no direct area match; lower routing score"
+    },
+    {
+      "agent_id": "qa-experience-performance",
+      "selected": true,
+      "score": 1088.3,
+      "reason": "matched performance, qa, testing, ux; coverage required for requested area performance"
+    },
+    {
+      "agent_id": "qa-lead",
+      "selected": true,
+      "score": 1048.7,
+      "reason": "matched qa, testing; explicitly required by request"
+    },
+    {
+      "agent_id": "simplicity-advocate",
+      "selected": true,
+      "score": 1017.8,
+      "reason": "cross-cutting mandate; always-included adversarial role"
+    },
+    {
+      "agent_id": "skeptical-customer",
+      "selected": false,
+      "score": 47.6,
+      "reason": "matched business, product; not selected within panel budget"
+    },
+    {
+      "agent_id": "software-architect",
+      "selected": true,
+      "score": 2049.7,
+      "reason": "matched architecture, database; required gate for architecture; required gate for database"
+    },
+    {
+      "agent_id": "support-documentation",
+      "selected": false,
+      "score": 66.8,
+      "reason": "matched operations, support, ux; not selected within panel budget"
+    },
+    {
+      "agent_id": "telegram-bot-architect",
+      "selected": false,
+      "score": 49.3,
+      "reason": "matched backend, ux; not selected within panel budget"
+    },
+    {
+      "agent_id": "telegram-miniapps-specialist",
+      "selected": false,
+      "score": 69.3,
+      "reason": "matched authentication, frontend, ux; not selected within panel budget"
+    },
+    {
+      "agent_id": "ui-design-system",
+      "selected": true,
+      "score": 1048.2,
+      "reason": "matched frontend, ui; explicitly required by request"
+    },
+    {
+      "agent_id": "ux-accessibility",
+      "selected": true,
+      "score": 1068.4,
+      "reason": "matched accessibility, frontend, ux; explicitly required by request"
+    },
+    {
+      "agent_id": "ux-architect",
+      "selected": true,
+      "score": 1028.8,
+      "reason": "matched ux; explicitly required by request"
+    }
+  ],
+  "panel_size": 17,
+  "request_areas": [
+    "product",
+    "business",
+    "ux",
+    "ui",
+    "accessibility",
+    "frontend",
+    "architecture",
+    "backend",
+    "database",
+    "data",
+    "analytics",
+    "security",
+    "authentication",
+    "authorization",
+    "privacy",
+    "personal-data",
+    "qa",
+    "testing",
+    "performance",
+    "operations",
+    "support"
+  ]
+}

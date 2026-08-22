@@ -1,0 +1,15 @@
+{
+  "run_id": "20260822T040146-puls-v17-block0",
+  "date": "2026-08-22",
+  "mode": "full-manual-native-fallback",
+  "council_validation": "OK: 38 specialists, 1 chairman, 9 councils",
+  "requested_provider": "codex-cli",
+  "provider_preflight": "FAILED",
+  "provider_error": "Codex CLI exists but cannot be started: [WinError 5] Отказано в доступе",
+  "fallback": "Native isolated subagents following the same eight-stage protocol",
+  "source_repository": "NeSmotriNaManay/puls-logistika-v0.1",
+  "source_branch": "council/project-handover-v1.7",
+  "source_commit": "7480163f30cfc39f13921cf435d81731191ae5b2",
+  "workspace_mode": "read-only for Council specialists",
+  "website_changes": false
+}

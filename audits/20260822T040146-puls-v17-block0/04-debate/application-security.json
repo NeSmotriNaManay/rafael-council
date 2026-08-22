@@ -1,0 +1,154 @@
+{
+  "responses": [
+    {
+      "finding_id": "RAF-ARCH-001",
+      "position": "EXTEND",
+      "argument": "P1 подтверждён: разрыв между доменным commit и аудитом создаёт не только reliability, но и repudiation/tampering gap. Внешний sink не помогает, если исходное событие не создано атомарно.",
+      "evidence": [
+        "app/api/demo/requests/[id]/route.ts:99-104 — решение и эффекты разделены.",
+        "lib/demo-meals.ts:474-523 — meal claim и meal.issued audit разделены."
+      ],
+      "proposed_change": "В block-2 добавить security acceptance: fault injection после каждого statement, один correlation/idempotency key и невозможность успешной мутации без outbox event."
+    },
+    {
+      "finding_id": "RAF-ARCH-002",
+      "position": "AGREE",
+      "argument": "P1 pilot blocker. APP_MODE — только defense-in-depth; одна ошибка binding/config не должна подключить реальные данные к DEMO routes, seed или restore.",
+      "evidence": [
+        "worker/index.ts:29-45 — один Env используется без mode gate.",
+        "app/api/demo/meals/scan/route.ts:26-39 — обычный operator request принимает demoScenario."
+      ],
+      "proposed_change": "Требовать отдельный pilot artifact/project/database/credentials и negative route inventory. Deployment должен fail closed при лишнем route, DEMO binding или несовпадении signed environment marker."
+    },
+    {
+      "finding_id": "RAF-IAM-002",
+      "position": "AGREE",
+      "argument": "Это эксплуатируемая race-модель одноразового proof: read/check до write допускает несколько успешных ceremonies.",
+      "evidence": [
+        "lib/demo-auth.ts:261-280 — used_at и hash проверяются до записи.",
+        "Два независимых security/IAM submission указали один и тот же TOCTOU."
+      ],
+      "proposed_change": "Оставить P1. Acceptance дополнить 50–100 synchronized requests, exactly-one changed row, одинаковым внешним ответом loser и отсутствием его password/session side effects."
+    },
+    {
+      "finding_id": "RAF-IAM-003",
+      "position": "EXTEND",
+      "argument": "Атомарный D1 counter закрывает race, но не distributed abuse: account-only limiter позволяет source rotation и распределённое истощение сервиса.",
+      "evidence": [
+        "lib/demo-auth.ts:205-216 — failedLoginCount вычисляется из ранее прочитанного snapshot.",
+        "docs/SECURITY.md:92 — отсутствие gateway/WAF и D1-only rate limit отмечены как P1."
+      ],
+      "proposed_change": "Разделить acceptance на current DEMO atomicity и pilot edge policy: account+source+route+global budgets, generic errors, Retry-After и alert без user enumeration."
+    },
+    {
+      "finding_id": "RAF-IAM-005",
+      "position": "CHALLENGE",
+      "argument": "Recent strong step-up для reset/grant/revoke/restore обоснован; обязательный dual approval для всех высоких ролей пока не доказан и может сорвать складскую операцию. Это policy choice, не универсальная remediation.",
+      "evidence": [
+        "db/schema.ts:85-100 — sessions не хранят auth_time/acr/amr.",
+        "lib/demo-auth.ts:168-193 — session не фиксирует authorization snapshot/version."
+      ],
+      "proposed_change": "Сохранить P1 и обязательный step-up/authorization version. Dual approval вынести в owner decision по конкретным действиям и emergency path; отдельно запретить передачу новой credential через сессию инициатора."
+    },
+    {
+      "finding_id": "RAF-SEC-001",
+      "position": "AGREE",
+      "argument": "P2 для текущего DEMO корректен: непосредственный injection не доказан, но defense-in-depth становится обязательным до недоверенного контента/корпоративного embedding.",
+      "evidence": [
+        "next.config.ts:1-7 — нет environment-specific CSP headers/nonce.",
+        "docs/SECURITY.md:97 — CSP nonce и security regression suite остаются открыты."
+      ],
+      "proposed_change": "Оставить block-3 pilot gate: report-only inventory, затем enforced nonce/hash policy, frame-ancestors и negative header/DAST tests; не ослаблять policy ради неподтверждённого embedding."
+    },
+    {
+      "finding_id": "RAF-IAM-001",
+      "position": "EXTEND",
+      "argument": "Corporate SSO без HR-authoritative deprovisioning оставит orphan access. Identity proofing, issuer+subject uniqueness и disablement SLA должны быть одним gate.",
+      "evidence": [
+        "docs/ROADMAP.md:39-45 — SSO, provisioning/deprovisioning и MFA не завершены.",
+        "docs/CONTRADICTIONS.md:18-24 — IdP/HR source остаются нерешёнными."
+      ],
+      "proposed_change": "До pilot запретить local DEMO auth, доказать issuer+subject mapping, HR-disabled→session/grant revoke within SLA и reconciliation alert на orphan accounts."
+    },
+    {
+      "finding_id": "RAF-IAM-004",
+      "position": "EXTEND",
+      "argument": "Очистка cookie полезна локально, но не является revocation. При storage failure сервер обязан сохранить видимость риска и иметь fail-closed epoch/deny mechanism.",
+      "evidence": [
+        "lib/demo-auth.ts:382-388 — logout зависит от успешного UPDATE.",
+        "app/page.tsx:3454-3466 — session проверяется только при mount."
+      ],
+      "proposed_change": "API возвращает explicit incomplete logout/503, клиент очищает protected shell, а security path отзывает account/session epoch. Проверить stolen token после DB failure и remote revoke во вкладке."
+    },
+    {
+      "finding_id": "RAF-IAM-006",
+      "position": "AGREE",
+      "argument": "Duplicate active grant — прямой authorization bypass после видимого revoke; route-level SELECT не заменяет storage invariant.",
+      "evidence": [
+        "db/schema.ts:59-73 — active grant uniqueness отсутствует.",
+        "app/api/demo/roles/route.ts:268-307 — revoke закрывает один assignmentId."
+      ],
+      "proposed_change": "Добавить канонический grant key/partial uniqueness, idempotent grant, revoke-all-equivalents и authorization_version invalidation; проверить concurrent retry и next-request denial."
+    },
+    {
+      "finding_id": "RAF-AUDIT-001",
+      "position": "EXTEND",
+      "argument": "Append-only/WORM защищает последующее хранение, но не полноту исходных событий, доступ к sink или утечку чувствительных payloads.",
+      "evidence": [
+        "db/runtime.ts:540-558 — audit_events удаляются reset.",
+        "docs/API.md:68-75 — export/read contract не содержит integrity proof."
+      ],
+      "proposed_change": "Связать с RAF-ARCH-001: atomic outbox, sequenced delivery, least-privilege sink, gap alert и tamper test. Payload schema/retention согласовать до immutability claim."
+    },
+    {
+      "finding_id": "RAF-PRIV-003",
+      "position": "EXTEND",
+      "argument": "Field minimization должна быть enforced server-side; скрытие колонок UI не является authorization control, а broad schedule-reader увеличивает blast radius compromised account.",
+      "evidence": [
+        "app/api/demo/employees/route.ts:68-91 — один response возвращает phone/HR/meal fields schedule-reader.",
+        "docs/CONTRADICTIONS.md:12 — warehouse/zone scope ещё не решён."
+      ],
+      "proposed_change": "Разделить permissions и DTO на schedule/contact/HR/meal/security; добавить wrong-role/wrong-scope response snapshots и запрет over-fetching до клиента."
+    },
+    {
+      "finding_id": "RAF-UX-003",
+      "position": "ALTERNATIVE",
+      "argument": "Полный auth logout после «Finish session» безопасен, но не единственный корректный контракт. Для индивидуального пользователя и kiosk нужны разные work-session semantics; главное — server-side gate для scan.",
+      "evidence": [
+        "app/page.tsx:1796 — finish меняет только local active state.",
+        "app/page.tsx:279 — scanner остаётся доступен в навигации."
+      ],
+      "proposed_change": "Owner выбирает individual logout либо separate work_session_id. В обоих вариантах finish атомарно закрывает server state, инвалидирует scan authorization и требует явную re-entry ceremony."
+    },
+    {
+      "finding_id": "RAF-QA-003",
+      "position": "EXTEND",
+      "argument": "Source regex не доказывает эксплуатационные свойства auth/authz. Security acceptance требует негативных и конкурентных запросов, а не наличия SQL-слов.",
+      "evidence": [
+        "tests/v14-transfers.test.mjs:5-25 — проверки основаны на source patterns.",
+        "tests/v13-profiles-roles-exports.test.mjs:5-33 — grant/revoke assertions также статические."
+      ],
+      "proposed_change": "Приоритизировать mutation tests для activation race, duplicate grants, session revoke, wrong-team scope, replay и storage failure; любое отключение runtime guard должно красить CI."
+    },
+    {
+      "finding_id": "RAF-REL-001",
+      "position": "EXTEND",
+      "argument": "Artifact provenance должна включать security-relevant environment policy; один и тот же код с неверным binding может нарушить DEMO/pilot boundary.",
+      "evidence": [
+        ".openai/hosting.json:1-5 — один project_id и DB binding.",
+        "Нормализованный RAF-ARCH-002 требует физической изоляции environments."
+      ],
+      "proposed_change": "Release manifest включает route inventory, binding allowlist, CSP hash/policy, migration hash и security approvals; promotion блокируется при mismatch."
+    },
+    {
+      "finding_id": "RAF-PRIV-004",
+      "position": "EXTEND",
+      "argument": "Отдельный export permission необходим как authorization boundary; purpose prompt без server enforcement не предотвращает массовую выгрузку.",
+      "evidence": [
+        "lib/demo-reports.ts:299-375 — идентифицируемые meal fields формируются в export.",
+        "docs/ROADMAP.md:60-65 — правовой статус питания не закрыт."
+      ],
+      "proposed_change": "Server проверяет отдельное permission+scope+period, связывает purpose/case с audit и rate/volume controls; агрегат остаётся default, DLP — дополнительный слой."
+    }
+  ]
+}

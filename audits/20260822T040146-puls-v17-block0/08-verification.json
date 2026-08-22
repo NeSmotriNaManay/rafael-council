@@ -1,0 +1,430 @@
+{
+  "run_id": "20260822T040146-puls-v17-block0",
+  "source_commit": "7480163f30cfc39f13921cf435d81731191ae5b2",
+  "status": "PENDING_IMPLEMENTATION",
+  "checks": [
+    {
+      "finding_id": "RAF-PRIV-001",
+      "decision": "APPROVED",
+      "required_reviewers": [
+        "privacy-specialist"
+      ],
+      "required_evidence": "Real-like fixtures are rejected and absent from database, exports, logs and backups; D1 privacy scan passes.",
+      "implementation_status": "PENDING"
+    },
+    {
+      "finding_id": "RAF-PROD-002",
+      "decision": "APPROVED",
+      "required_reviewers": [
+        "product-manager"
+      ],
+      "required_evidence": "Signed charter names cohort, 5–8 metrics, thresholds and owners and yields a dated evidence-backed go/no-go.",
+      "implementation_status": "PENDING"
+    },
+    {
+      "finding_id": "RAF-QA-005",
+      "decision": "APPROVED",
+      "required_reviewers": [
+        "qa-lead"
+      ],
+      "required_evidence": "Every mandatory decision maps to positive/negative evidence or an owned GAP; DEMO/pilot gates are signed against release SHA.",
+      "implementation_status": "PENDING"
+    },
+    {
+      "finding_id": "RAF-OPS-005",
+      "decision": "APPROVED",
+      "required_reviewers": [
+        "software-architect"
+      ],
+      "required_evidence": "The route is unreachable outside DEMO; fault/concurrency tests never expose partially deleted or seeded state.",
+      "implementation_status": "PENDING"
+    },
+    {
+      "finding_id": "RAF-PROD-005",
+      "decision": "APPROVED",
+      "required_reviewers": [
+        "product-manager"
+      ],
+      "required_evidence": "A signed dependency map and thin pilot scope name owners, non-goals, blocking assumptions and go/no-go evidence.",
+      "implementation_status": "PENDING"
+    },
+    {
+      "finding_id": "RAF-UI-002",
+      "decision": "APPROVED",
+      "required_reviewers": [
+        "ux-accessibility"
+      ],
+      "required_evidence": "Accessible names are unique, targets 44×44, duplicate submit is blocked, and consequence-aware confirmation/undo is tested.",
+      "implementation_status": "PENDING"
+    },
+    {
+      "finding_id": "RAF-A11Y-003",
+      "decision": "APPROVED",
+      "required_reviewers": [
+        "ux-accessibility"
+      ],
+      "required_evidence": "Success, duplicate, denial and error are announced once; focus lands correctly; timeout pause/continue is tested.",
+      "implementation_status": "PENDING"
+    },
+    {
+      "finding_id": "RAF-A11Y-002",
+      "decision": "APPROVED",
+      "required_reviewers": [
+        "ux-accessibility"
+      ],
+      "required_evidence": "Closed drawer has no tab stops/landmark exposure; aria-expanded and focus lifecycle pass keyboard tests.",
+      "implementation_status": "PENDING"
+    },
+    {
+      "finding_id": "RAF-PROD-003",
+      "decision": "APPROVED",
+      "required_reviewers": [
+        "product-manager"
+      ],
+      "required_evidence": "All screens/exports show scenario date and synthetic status; one BusinessClock drives date logic; false current/immutable labels are absent.",
+      "implementation_status": "PENDING"
+    },
+    {
+      "finding_id": "RAF-UX-001",
+      "decision": "APPROVED",
+      "required_reviewers": [
+        "ux-architect"
+      ],
+      "required_evidence": "Every endpoint failure shows unavailable/partial, last-updated and retry; unknown never becomes a valid zero/online state.",
+      "implementation_status": "PENDING"
+    },
+    {
+      "finding_id": "RAF-A11Y-001",
+      "decision": "APPROVED",
+      "required_reviewers": [
+        "ux-accessibility"
+      ],
+      "required_evidence": "Keyboard E2E covers open, initial focus, traversal, submit, cancel, Escape and return for every overlay.",
+      "implementation_status": "PENDING"
+    },
+    {
+      "finding_id": "RAF-UX-002",
+      "decision": "EXPERIMENT",
+      "required_reviewers": [
+        "ux-architect"
+      ],
+      "required_evidence": "Role journeys pass at 360/390/768 px with no required horizontal scroll or keyboard-only range action.",
+      "implementation_status": "PENDING"
+    },
+    {
+      "finding_id": "RAF-UI-001",
+      "decision": "APPROVED",
+      "required_reviewers": [
+        "ui-design-system"
+      ],
+      "required_evidence": "Text contrast ≥4.5:1, UI/focus ≥3:1, targets 44×44 CSS px; 200% zoom and forced-colors pass.",
+      "implementation_status": "PENDING"
+    },
+    {
+      "finding_id": "RAF-QA-007",
+      "decision": "APPROVED",
+      "required_reviewers": [
+        "qa-experience-performance"
+      ],
+      "required_evidence": "Zero critical/serious automated violations and keyboard blockers; reviewed manual AT/zoom report covers all roles.",
+      "implementation_status": "PENDING"
+    },
+    {
+      "finding_id": "RAF-UI-003",
+      "decision": "APPROVED",
+      "required_reviewers": [
+        "ui-design-system"
+      ],
+      "required_evidence": "Recorded Council Decision defines tokens/primitives; no undefined vars remain; lint and key-state visual regressions pass.",
+      "implementation_status": "PENDING"
+    },
+    {
+      "finding_id": "RAF-BI-003",
+      "decision": "APPROVED",
+      "required_reviewers": [
+        "data-bi-analyst"
+      ],
+      "required_evidence": "Tests prove distinct-person counting, approved critical classification and explicit null/empty behavior.",
+      "implementation_status": "PENDING"
+    },
+    {
+      "finding_id": "RAF-DATA-002",
+      "decision": "APPROVED",
+      "required_reviewers": [
+        "database-data-engineer"
+      ],
+      "required_evidence": "Repeated GET produces zero writes and preserves overrides; explicit materialization is idempotent under retry/concurrency.",
+      "implementation_status": "PENDING"
+    },
+    {
+      "finding_id": "RAF-BI-001",
+      "decision": "APPROVED",
+      "required_reviewers": [
+        "data-bi-analyst"
+      ],
+      "required_evidence": "Base, overtime and additional-right fixtures reconcile to the displayed order total; variance remains signed.",
+      "implementation_status": "PENDING"
+    },
+    {
+      "finding_id": "RAF-DATA-005",
+      "decision": "APPROVED",
+      "required_reviewers": [
+        "data-bi-analyst"
+      ],
+      "required_evidence": "301/501-row fixtures export fully; preview reports total, returned, truncated and cursor values.",
+      "implementation_status": "PENDING"
+    },
+    {
+      "finding_id": "RAF-SIM-001",
+      "decision": "APPROVED",
+      "required_reviewers": [
+        "simplicity-advocate"
+      ],
+      "required_evidence": "All role/API entry points use the same commands and pass identical success, retry, conflict and denial contracts.",
+      "implementation_status": "PENDING"
+    },
+    {
+      "finding_id": "RAF-BI-004",
+      "decision": "APPROVED",
+      "required_reviewers": [
+        "data-bi-analyst"
+      ],
+      "required_evidence": "Visible details sum exactly to totals for boundary fixtures in JSON, CSV and XLSX.",
+      "implementation_status": "PENDING"
+    },
+    {
+      "finding_id": "RAF-ARCH-001",
+      "decision": "APPROVED",
+      "required_reviewers": [
+        "software-architect"
+      ],
+      "required_evidence": "Fault injection at each step gives complete rollback or a resumable operation with a complete correlated audit/outbox.",
+      "implementation_status": "PENDING"
+    },
+    {
+      "finding_id": "RAF-DATA-004",
+      "decision": "APPROVED",
+      "required_reviewers": [
+        "database-data-engineer"
+      ],
+      "required_evidence": "Transfer/profile-change fixtures do not change closed-period team totals or access scope.",
+      "implementation_status": "PENDING"
+    },
+    {
+      "finding_id": "RAF-DATA-003",
+      "decision": "APPROVED",
+      "required_reviewers": [
+        "database-data-engineer"
+      ],
+      "required_evidence": "Issue→cancel→reissue succeeds exactly once under policy; repeated/concurrent cancel and scan stay consistent.",
+      "implementation_status": "PENDING"
+    },
+    {
+      "finding_id": "RAF-DATA-001",
+      "decision": "APPROVED",
+      "required_reviewers": [
+        "database-data-engineer"
+      ],
+      "required_evidence": "CI proves empty→latest, N-1→latest, interrupted/retried migration, schema diff and roll-forward rehearsal.",
+      "implementation_status": "PENDING"
+    },
+    {
+      "finding_id": "RAF-BI-002",
+      "decision": "APPROVED",
+      "required_reviewers": [
+        "data-bi-analyst"
+      ],
+      "required_evidence": "A prior export remains uniquely identifiable and reproducible after later mutations, or records an explicit approved revision.",
+      "implementation_status": "PENDING"
+    },
+    {
+      "finding_id": "RAF-IAM-004",
+      "decision": "APPROVED",
+      "required_reviewers": [
+        "iam-specialist"
+      ],
+      "required_evidence": "Storage/network failure never shows success; the old token is unusable or logout is explicitly incomplete; remote revoke clears the shell.",
+      "implementation_status": "PENDING"
+    },
+    {
+      "finding_id": "RAF-IAM-002",
+      "decision": "APPROVED",
+      "required_reviewers": [
+        "iam-specialist"
+      ],
+      "required_evidence": "Two simultaneous activation requests yield exactly one success, one final password and one valid session; the loser changes no state.",
+      "implementation_status": "PENDING"
+    },
+    {
+      "finding_id": "RAF-IAM-003",
+      "decision": "APPROVED",
+      "required_reviewers": [
+        "iam-specialist"
+      ],
+      "required_evidence": "One hundred parallel failures throttle at the threshold; gateway tests cover route, account, source and global limits.",
+      "implementation_status": "PENDING"
+    },
+    {
+      "finding_id": "RAF-PRIV-003",
+      "decision": "APPROVED",
+      "required_reviewers": [
+        "privacy-specialist"
+      ],
+      "required_evidence": "Role DTO snapshots prove sensitive fields absent without explicit permission and recorded purpose.",
+      "implementation_status": "PENDING"
+    },
+    {
+      "finding_id": "RAF-IAM-006",
+      "decision": "APPROVED",
+      "required_reviewers": [
+        "iam-specialist"
+      ],
+      "required_evidence": "Concurrent identical grants leave one active record; one revoke removes permission from all sessions.",
+      "implementation_status": "PENDING"
+    },
+    {
+      "finding_id": "RAF-SEC-001",
+      "decision": "APPROVED",
+      "required_reviewers": [
+        "application-security"
+      ],
+      "required_evidence": "A reviewed report-only inventory precedes enforced CSP; negative header/DAST tests reject unsafe script, frame and connection sources.",
+      "implementation_status": "PENDING"
+    },
+    {
+      "finding_id": "RAF-AUDIT-001",
+      "decision": "APPROVED",
+      "required_reviewers": [
+        "software-architect"
+      ],
+      "required_evidence": "Copy is truthful; an external append-only sink detects gaps/mutation, applies retention and computes event classification.",
+      "implementation_status": "PENDING"
+    },
+    {
+      "finding_id": "RAF-IAM-005",
+      "decision": "APPROVED",
+      "required_reviewers": [
+        "iam-specialist"
+      ],
+      "required_evidence": "A pre-grant or stolen session cannot elevate; reset, grant, revoke and restore reject requests without fresh step-up.",
+      "implementation_status": "PENDING"
+    },
+    {
+      "finding_id": "RAF-ARCH-002",
+      "decision": "APPROVED",
+      "required_reviewers": [
+        "software-architect"
+      ],
+      "required_evidence": "Pilot uses separate artifact/project/database/credentials, returns 404 for DEMO routes, contains no seed accounts, and fails startup on mode-marker mismatch.",
+      "implementation_status": "PENDING"
+    },
+    {
+      "finding_id": "RAF-IAM-001",
+      "decision": "APPROVED",
+      "required_reviewers": [
+        "iam-specialist"
+      ],
+      "required_evidence": "IdP+HR mapping is tested; disablement revokes within SLA, reconciliation reports drift, and pilot blocks local DEMO authentication.",
+      "implementation_status": "PENDING"
+    },
+    {
+      "finding_id": "RAF-OPS-001",
+      "decision": "APPROVED",
+      "required_reviewers": [
+        "product-manager"
+      ],
+      "required_evidence": "Network/5xx/lost-response game day causes no double issue and records bounded result/lookup, escalation and reconciliation.",
+      "implementation_status": "PENDING"
+    },
+    {
+      "finding_id": "RAF-ARCH-003",
+      "decision": "APPROVED",
+      "required_reviewers": [
+        "software-architect"
+      ],
+      "required_evidence": "Spoofed/malicious uploads are rejected or quarantined; D1 stores metadata only and list responses exclude image bodies.",
+      "implementation_status": "PENDING"
+    },
+    {
+      "finding_id": "RAF-OPS-004",
+      "decision": "APPROVED",
+      "required_reviewers": [
+        "operations-release"
+      ],
+      "required_evidence": "Signed RACI and reachable escalation exist; a timed exercise demonstrates detection through recovery and communication.",
+      "implementation_status": "PENDING"
+    },
+    {
+      "finding_id": "RAF-OPS-002",
+      "decision": "APPROVED",
+      "required_reviewers": [
+        "operations-release"
+      ],
+      "required_evidence": "An encrypted independent backup restores in isolation within RTO/RPO and passes integrity and golden-read checks.",
+      "implementation_status": "PENDING"
+    },
+    {
+      "finding_id": "RAF-OPS-003",
+      "decision": "APPROVED",
+      "required_reviewers": [
+        "operations-release"
+      ],
+      "required_evidence": "Redacted correlated telemetry, dashboards, alerts and synthetic paths measure approved SLO/error budget.",
+      "implementation_status": "PENDING"
+    },
+    {
+      "finding_id": "RAF-REL-001",
+      "decision": "APPROVED",
+      "required_reviewers": [
+        "operations-release"
+      ],
+      "required_evidence": "Manifest ties commit, artifact digest, dependencies, checks, approvals, environment, smoke and rollback to promoted bytes.",
+      "implementation_status": "PENDING"
+    },
+    {
+      "finding_id": "RAF-QA-002",
+      "decision": "APPROVED",
+      "required_reviewers": [
+        "qa-lead"
+      ],
+      "required_evidence": "When one suite is intentionally failed, unrelated auth, authorization, schedule, meal and audit suites still run.",
+      "implementation_status": "PENDING"
+    },
+    {
+      "finding_id": "RAF-QA-004",
+      "decision": "APPROVED",
+      "required_reviewers": [
+        "qa-lead"
+      ],
+      "required_evidence": "Role UI journeys verify rendered state, server effect, denial, retry and recovery for employee, supervisor, manager and operator.",
+      "implementation_status": "PENDING"
+    },
+    {
+      "finding_id": "RAF-QA-003",
+      "decision": "APPROVED",
+      "required_reviewers": [
+        "qa-lead"
+      ],
+      "required_evidence": "Runtime-branch mutations are caught by positive, negative, boundary, replay, concurrency and storage-failure tests.",
+      "implementation_status": "PENDING"
+    },
+    {
+      "finding_id": "RAF-PERF-001",
+      "decision": "EXPERIMENT",
+      "required_reviewers": [
+        "qa-experience-performance"
+      ],
+      "required_evidence": "Release evidence reports bundle and p50/p95/p99/error rates; staged scan/report load meets approved budgets.",
+      "implementation_status": "PENDING"
+    },
+    {
+      "finding_id": "RAF-SIM-002",
+      "decision": "APPROVED",
+      "required_reviewers": [
+        "simplicity-advocate"
+      ],
+      "required_evidence": "Critical auth, schedule and meal request/response schema tests fail on incompatible drift.",
+      "implementation_status": "PENDING"
+    }
+  ]
+}

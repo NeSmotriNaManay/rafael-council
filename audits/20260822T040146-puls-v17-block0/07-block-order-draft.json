@@ -1,0 +1,414 @@
+{
+  "schema_version": "1.0",
+  "audit_id": "20260822T040146-puls-v17-block0",
+  "planning_principle": "One implementation block at a time. A block starts only after the previous block's evidence is accepted. Every change is traceable to a RAF finding, committed to GitHub through a dedicated branch and reviewed pull request.",
+  "blocks": [
+    {
+      "order": 1,
+      "id": "block-1-decisions-and-baseline",
+      "title": "Решения владельца, исследования и правдивый baseline",
+      "objective": "Закрыть обязательные продуктовые и юридические решения, убрать ложноположительный baseline и отделить демонстрационные допущения от готовности пилота.",
+      "scope": "Owner decisions, privacy research, pilot boundaries, acceptance contracts, deterministic tests, approved demo/pilot truth contract and restore controls.",
+      "required_perspectives": [
+        "product",
+        "legal",
+        "privacy",
+        "qa",
+        "operations",
+        "ux"
+      ],
+      "dependencies": [
+        "Контрольная точка v1.7 (блок 0) принята как исходный реестр"
+      ],
+      "entry_criteria": [
+        "Реестр 57 RAF и детерминированные решения блока 0 опубликованы в GitHub",
+        "Код продукта остаётся на зафиксированном commit 7480163f30cfc39f13921cf435d81731191ae5b2",
+        "Для каждого owner/research вопроса назначены ответственный и срок"
+      ],
+      "internal_gates": [
+        {
+          "phase": 1,
+          "name": "Решения и исследования до реализации",
+          "finding_ids": [
+            "RAF-LEG-001",
+            "RAF-PRIV-002",
+            "RAF-PRIV-004",
+            "RAF-PRIV-005",
+            "RAF-PROD-001",
+            "RAF-PROD-004",
+            "RAF-QA-001",
+            "RAF-QA-006",
+            "RAF-UX-003"
+          ],
+          "gate": "Ни одна implementation-ветка блока 1 не начинается, пока решения и research artifacts не приняты и не записаны."
+        },
+        {
+          "phase": 2,
+          "name": "Реализация правдивого baseline",
+          "finding_ids": [
+            "RAF-PRIV-001",
+            "RAF-PROD-002",
+            "RAF-PROD-005",
+            "RAF-QA-005",
+            "RAF-OPS-005"
+          ],
+          "gate": "Реализация следует только утверждённым контрактам фазы 1; UI-тексты и визуальная маркировка остаются в Block 2."
+        }
+      ],
+      "finding_ids": [
+        "RAF-LEG-001",
+        "RAF-PRIV-001",
+        "RAF-PRIV-002",
+        "RAF-PRIV-004",
+        "RAF-PRIV-005",
+        "RAF-PROD-001",
+        "RAF-PROD-002",
+        "RAF-PROD-004",
+        "RAF-PROD-005",
+        "RAF-QA-001",
+        "RAF-QA-005",
+        "RAF-QA-006",
+        "RAF-UX-003",
+        "RAF-OPS-005"
+      ],
+      "exit_evidence": [
+        "Шесть решений владельца записаны с обоснованием, владельцем и датой пересмотра",
+        "Три privacy research-gate закрыты проверяемыми артефактами",
+        "Baseline тестов детерминированно зелёный; интеграционные сценарии изолированы",
+        "Утверждены demo/pilot truth contract, матрица происхождения данных и точная терминология; их применение ко всем UI-текстам явно передано в Block 2",
+        "Определены acceptance matrix, browser/device matrix и безопасное восстановление demo-состояния"
+      ],
+      "github_workflow": "Issue на каждый согласованный пакет RAF → ветка codex/block-1-* → draft PR → проверки и доказательства → повторный совет → merge только после принятия."
+    },
+    {
+      "order": 2,
+      "id": "block-2-ux-ui-design",
+      "title": "UX, UI и дизайн",
+      "objective": "Довести пользовательский опыт и визуальное исполнение до согласованного уровня качества без ограничения текущей компоновкой, сохранив только те решения, которые выдерживают оценку совета.",
+      "scope": "Каждый экран, кнопка, форма, иконка, текст, шрифт, состояние, mobile и accessibility",
+      "required_perspectives": [
+        "ux",
+        "ui",
+        "brand",
+        "accessibility",
+        "frontend"
+      ],
+      "dependencies": [
+        "Приняты продуктовые решения, operator-session semantics и acceptance contracts блока 1"
+      ],
+      "entry_criteria": [
+        "Truth contract и терминология блока 1 утверждены",
+        "Составлен полный inventory экранов, компонентов, ролей, состояний и viewport",
+        "Зафиксированы исходные desktop/mobile screenshots и accessibility baseline"
+      ],
+      "internal_gates": [
+        {
+          "phase": 1,
+          "name": "Исследование IA и дизайн-направления",
+          "finding_ids": [
+            "RAF-UX-002",
+            "RAF-QA-007"
+          ],
+          "gate": "Mobile IA experiment, content hierarchy и экранно-состоянийная матрица приняты до масштабного редизайна."
+        },
+        {
+          "phase": 2,
+          "name": "Система и реализация",
+          "finding_ids": [
+            "RAF-A11Y-001",
+            "RAF-A11Y-002",
+            "RAF-A11Y-003",
+            "RAF-PROD-003",
+            "RAF-UI-001",
+            "RAF-UI-002",
+            "RAF-UI-003",
+            "RAF-UX-001"
+          ],
+          "gate": "Изменения вносятся небольшими PR по согласованной системе, с visual regression и accessibility evidence."
+        },
+        {
+          "phase": 3,
+          "name": "Повторная оценка",
+          "finding_ids": [],
+          "gate": "Совет повторно оценивает каждый экран и ключевое состояние; блок закрывается только при оценке ≥9/10 и визуальных доказательствах."
+        }
+      ],
+      "finding_ids": [
+        "RAF-A11Y-001",
+        "RAF-A11Y-002",
+        "RAF-A11Y-003",
+        "RAF-PROD-003",
+        "RAF-QA-007",
+        "RAF-UI-001",
+        "RAF-UI-002",
+        "RAF-UI-003",
+        "RAF-UX-001",
+        "RAF-UX-002"
+      ],
+      "exit_evidence": [
+        "Повторная оценка ≥9 и визуальные доказательства",
+        "Скриншоты всех экранов и ключевых состояний на desktop и mobile до/после",
+        "Проверены default, hover, focus, active, disabled, loading, empty, error, success и permission-denied состояния",
+        "Пройдены keyboard-only, screen reader semantics, contrast, zoom/reflow и reduced-motion проверки",
+        "Нет незакрытых P0/P1 по UX, UI, brand, accessibility или frontend"
+      ],
+      "github_workflow": "Согласованный design brief и матрица экранов → ветка codex/block-2-* → небольшие reviewable PR → visual regression и accessibility evidence → повторный совет с оценкой по каждому экрану → merge при оценке ≥9/10."
+    },
+    {
+      "order": 3,
+      "id": "block-3-domain-data-integrity",
+      "title": "Доменная логика, данные и отчётность",
+      "objective": "Сделать переходы состояний, расчёты и отчёты атомарными, воспроизводимыми и основанными на одном источнике истины.",
+      "scope": "Domain state machine, transactional mutations, time and aggregation semantics, exports and reporting truth.",
+      "required_perspectives": [
+        "architecture",
+        "database",
+        "analytics",
+        "product",
+        "qa"
+      ],
+      "dependencies": [
+        "Приняты правила рабочего времени, смен, питания и authoritative workforce source из блока 1"
+      ],
+      "entry_criteria": [
+        "Domain glossary, owner decisions и temporal rules утверждены",
+        "Контрольные data fixtures и ожидаемые расчёты зафиксированы",
+        "Есть backup текущей схемы и проверяемый rollback plan"
+      ],
+      "internal_gates": [
+        {
+          "phase": 0,
+          "name": "Единый migration ledger",
+          "finding_ids": [
+            "RAF-DATA-001"
+          ],
+          "gate": "Canonical migration ledger и проверки empty→latest/N-1→latest зелёные до любого schema-changing PR блока 3."
+        }
+      ],
+      "finding_ids": [
+        "RAF-ARCH-001",
+        "RAF-BI-001",
+        "RAF-BI-002",
+        "RAF-BI-003",
+        "RAF-BI-004",
+        "RAF-DATA-001",
+        "RAF-DATA-002",
+        "RAF-DATA-003",
+        "RAF-DATA-004",
+        "RAF-DATA-005",
+        "RAF-SIM-001"
+      ],
+      "exit_evidence": [
+        "State-transition contract и инварианты покрыты unit/integration/property tests",
+        "Конкурентные и повторные запросы не создают дубли, частичные записи или расхождения",
+        "UI, API, export и analytics дают одинаковые результаты на контрольных наборах",
+        "Timezone, границы дня/смены и исторические изменения проверены отдельными сценариями"
+      ],
+      "github_workflow": "Контракт и миграционный план в Issue → отдельные schema/domain/API PR → обратная совместимость и data fixtures → совет и merge после проверки инвариантов."
+    },
+    {
+      "order": 4,
+      "id": "block-4-pilot-trust-boundary",
+      "title": "Контур доверия пилота: IAM, безопасность и приватность",
+      "objective": "Заменить демонстрационные механизмы доверия на пригодный для пилота контур идентификации, авторизации, аудита и защиты персональных данных.",
+      "scope": "Authentication, authorization, session lifecycle, identity provisioning, auditability, privacy controls and security boundary.",
+      "required_perspectives": [
+        "security",
+        "iam",
+        "privacy",
+        "architecture",
+        "operations",
+        "qa"
+      ],
+      "dependencies": [
+        "В блоке 1 согласованы legal/privacy basis, retention и authoritative identity source",
+        "Доменная модель и транзакционные границы блока 3 стабильны"
+      ],
+      "entry_criteria": [
+        "Утверждены IdP/HR authority, stable identifiers, deprovisioning SLA и kiosk/individual operating model",
+        "Privacy inventory, purposes, recipients, retention и legal-hold rules приняты",
+        "Threat model и перечень privileged actions согласованы"
+      ],
+      "finding_ids": [
+        "RAF-ARCH-002",
+        "RAF-AUDIT-001",
+        "RAF-IAM-001",
+        "RAF-IAM-002",
+        "RAF-IAM-003",
+        "RAF-IAM-004",
+        "RAF-IAM-005",
+        "RAF-IAM-006",
+        "RAF-PRIV-003",
+        "RAF-SEC-001"
+      ],
+      "exit_evidence": [
+        "Ни один privileged action не доверяет role, user или warehouse из клиента",
+        "Session, MFA/SSO decision, provisioning/deprovisioning и emergency access проверены",
+        "Audit trail защищён от незаметного изменения и связывает действие с подтверждённой личностью",
+        "Threat model, abuse tests, dependency scan и privacy controls не имеют незакрытых P0/P1",
+        "Реальные данные сотрудников запрещены до принятия этого шлюза"
+      ],
+      "github_workflow": "Threat model и ADR → изолированные security PR → security tests и red-team evidence → повторный совет → pilot-data gate только после merge."
+    },
+    {
+      "order": 5,
+      "id": "block-5-warehouse-service-workflow",
+      "title": "Складской сервис и операционный процесс",
+      "objective": "Проверить и довести сквозной рабочий процесс склада, включая исключения, поддержку, ответственность и восстановление обслуживания.",
+      "scope": "Operational service blueprint, warehouse exceptions, support ownership, escalation and continuity of critical workflows.",
+      "required_perspectives": [
+        "operations",
+        "product",
+        "ux",
+        "qa",
+        "support"
+      ],
+      "dependencies": [
+        "Product decisions блока 1 и pilot trust boundary блока 4 приняты"
+      ],
+      "entry_criteria": [
+        "Определены реальные роли, площадка и representative operating scenarios",
+        "Назначены владельцы сервиса, поддержки и эскалации",
+        "Staging безопасно отделён от production data"
+      ],
+      "finding_ids": [
+        "RAF-OPS-001"
+      ],
+      "exit_evidence": [
+        "Service blueprint подтверждён представителями реальных ролей склада",
+        "Happy path, late/missing employee, connectivity loss, correction, cancellation и escalation отработаны",
+        "Назначены SLA/SLO, support owner и runbooks для критических сбоев"
+      ],
+      "github_workflow": "Service-blueprint Issue → workflow PR и runbooks → сценарная приёмка на staging → совет → merge."
+    },
+    {
+      "order": 6,
+      "id": "block-6-platform-release-operations",
+      "title": "Платформа, релиз и эксплуатация",
+      "objective": "Подготовить воспроизводимую, наблюдаемую и обратимо разворачиваемую среду для пилота.",
+      "scope": "Configuration, migrations, observability, backups, deployment, rollback, resilience and operational ownership.",
+      "required_perspectives": [
+        "architecture",
+        "database",
+        "operations",
+        "reliability",
+        "security",
+        "qa"
+      ],
+      "dependencies": [
+        "Стабильные domain/data и trust boundaries блоков 3–4"
+      ],
+      "entry_criteria": [
+        "Canonical migration ledger блока 3 принят",
+        "Определены environments, release owner, SLO и recovery targets",
+        "Доступна изолированная staging-среда без реальных данных сотрудников"
+      ],
+      "finding_ids": [
+        "RAF-ARCH-003",
+        "RAF-OPS-002",
+        "RAF-OPS-003",
+        "RAF-OPS-004",
+        "RAF-REL-001"
+      ],
+      "exit_evidence": [
+        "Environment configuration и secrets не смешаны с кодом или demo defaults",
+        "Миграции, backup/restore, rollback и disaster scenario доказаны на staging",
+        "Определены SLI/SLO, dashboards, alerts и on-call ownership",
+        "Повторный deploy из чистой среды воспроизводим и документирован"
+      ],
+      "github_workflow": "ADR/runbook Issue → infra/config PR → staging deployment evidence → rollback drill → совет → merge/release candidate."
+    },
+    {
+      "order": 7,
+      "id": "block-7-quality-performance-assurance",
+      "title": "Качество, производительность и сквозная проверка",
+      "objective": "Подтвердить критические сценарии, объёмы и нефункциональные свойства до допуска пилота.",
+      "scope": "Test architecture, E2E coverage, data-volume performance experiment, regression, failure injection and acceptance traceability.",
+      "required_perspectives": [
+        "qa",
+        "performance",
+        "reliability",
+        "operations",
+        "product"
+      ],
+      "dependencies": [
+        "Функциональные блоки 2–6 собраны на staging"
+      ],
+      "entry_criteria": [
+        "Release candidate и immutable commit SHA зафиксированы",
+        "Согласованы объём, concurrency, browser/device matrix и performance budgets",
+        "Все acceptance criteria предыдущих блоков трассируются к тестам или явным GAP"
+      ],
+      "finding_ids": [
+        "RAF-PERF-001",
+        "RAF-QA-002",
+        "RAF-QA-003",
+        "RAF-QA-004"
+      ],
+      "exit_evidence": [
+        "Критические роли и workflows покрыты независимыми E2E сценариями",
+        "Performance experiment проведён на согласованном объёме и имеет измеряемый verdict",
+        "Regression, concurrency, network/error и recovery сценарии зелёные",
+        "Каждый принятый RAF имеет ссылку на проверяемое acceptance evidence"
+      ],
+      "github_workflow": "Test-plan Issue → test/performance PR → CI artifacts и benchmark report → совет → merge только при доказанном exit criteria."
+    },
+    {
+      "order": 8,
+      "id": "block-8-code-simplicity-backlog",
+      "title": "Простота кода и управляемый технический долг",
+      "objective": "Снизить стоимость сопровождения точечными рефакторингами после стабилизации поведения, не переписывая продукт заново.",
+      "scope": "Targeted frontend decomposition, duplication removal and maintainability improvements with invariant behavior.",
+      "required_perspectives": [
+        "frontend",
+        "architecture",
+        "simplicity",
+        "qa"
+      ],
+      "dependencies": [
+        "Поведение и визуальные контракты блоков 2–7 зафиксированы тестами"
+      ],
+      "entry_criteria": [
+        "Есть измеримые hotspots сложности или дублирования",
+        "Characterization, visual и accessibility tests защищают текущее принятое поведение",
+        "Каждый refactor имеет ограниченный scope и не является скрытым rewrite"
+      ],
+      "finding_ids": [
+        "RAF-FE-001",
+        "RAF-SIM-002"
+      ],
+      "exit_evidence": [
+        "Рефакторинг ограничен доказанными hotspots и не превращён в полный rewrite",
+        "Поведение, accessibility и visual regression остаются зелёными",
+        "Сложность и дубли измеримо снижены; новые абстракции имеют реальных потребителей"
+      ],
+      "github_workflow": "Backlog Issue с измеримой причиной → малые refactor PR → regression evidence → review и merge без функционального scope creep."
+    },
+    {
+      "order": 9,
+      "id": "block-9-final-council-verification",
+      "title": "Финальная проверка совета и решение о пилоте",
+      "objective": "Повторить независимый полный аудит собранного release candidate и принять детерминированное решение DEMO/PILOT/NO-GO.",
+      "scope": "All mandatory perspectives, regression evidence, residual risk, operating readiness, user acceptance and launch decision.",
+      "required_perspectives": [
+        "all-mandatory-council-perspectives"
+      ],
+      "dependencies": [
+        "Exit criteria блоков 1–8 приняты и доступны в GitHub"
+      ],
+      "entry_criteria": [
+        "Release candidate развёрнут на staging из чистой среды",
+        "Все GitHub Issues/PR/evidence связаны с RAF и exact release SHA",
+        "Назначены владельцы остаточных рисков и участники независимой проверки"
+      ],
+      "finding_ids": [],
+      "exit_evidence": [
+        "Новый независимый аудит не имеет незакрытых P0/P1",
+        "Блок 2 сохраняет оценку ≥9/10 и визуальные доказательства после интеграции",
+        "Pilot checklist, data protection, operations, rollback и user acceptance приняты",
+        "Council Decision фиксирует GO, CONDITIONAL GO или NO-GO, остаточные риски и владельцев"
+      ],
+      "github_workflow": "Release-candidate PR → независимый повторный совет → финальный audit report и Council Decision → merge/tag только при GO или формально принятом CONDITIONAL GO."
+    }
+  ]
+}

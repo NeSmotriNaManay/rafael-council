@@ -1,0 +1,136 @@
+{
+  "summary": "Оценка слоя данных: 5.8/10. Для синтетического DEMO уже есть полезная основа: первичные/внешние ключи, уникальные hash токенов, частичные уникальные индексы для обычного права и успешной выдачи, prepared statements и ограничение диапазона отчётов. Но данные пока нельзя считать надёжной основой корпоративного пилота: чтение графика способно перезаписать подтверждённое значение, модель отмены питания конфликтует с уникальностью выдачи, несколько критичных операций имеют разорванные границы коммита, историческая атрибуция зависит от текущей карточки сотрудника, а migration/recovery и полные экспорты не воспроизводимы. P0 в текущем синтетическом контуре не установлено; пять P1 являются обязательными pilot gates, а P2 требует исправления до финальной приёмки DEMO.",
+  "findings": [
+    {
+      "area": "Миграции / backup / retention",
+      "problem": "RAF-DATA-001 — у базы нет единого воспроизводимого пути schema upgrade→rollback→restore: migration ledger расходится с SQL-файлами, runtime сам изменяет схему, а единственный restore полностью удаляет данные и возвращает DEMO seed.",
+      "evidence": [
+        "drizzle/meta/_journal.json:4-18 регистрирует только 0000_safe_thunderbird и 0001_strange_magus.",
+        "drizzle/0002_operational_timesheet_meals.sql:1-59 и drizzle/0002_shocking_songbird.sql:1-16 используют один ordinal 0002 для разных наборов изменений и отсутствуют в journal.",
+        "db/runtime.ts:288-370 выполняет CREATE, PRAGMA-проверки и последовательные ALTER TABLE во время initialize(), то есть фактическая схема дополнительно поддерживается отдельным runtime-кодом.",
+        "db/runtime.ts:540-564 удаляет содержимое всех таблиц и отдельно запускает reseed; docs/DATABASE.md:66-76 требует rollback для destructive migrations и прямо уточняет, что system/restore не является backup, а production backup, шифрование и retention ещё отсутствуют."
+      ],
+      "impact": "Нельзя доказать, что новая или существующая D1-база будет приведена к одной и той же схеме, а после неудачного pilot-релиза можно вернуть и схему, и пользовательские данные к согласованной точке.",
+      "risk": "Сбой между runtime ALTER-операциями оставит частично обновлённую схему; откат приложения не откатит DDL. Ошибка после полного DELETE оставит пустую/частично засеянную базу, а отсутствие retention/backup policy делает восстановление реальных записей невозможным.",
+      "severity": "P1",
+      "recommendation": "Сформировать один канонический migration ledger, устранить конфликт ordinal 0002 и зафиксировать baseline текущей схемы. Миграции выполнять отдельным release step с CI-сценариями empty→latest, N-1→latest, schema diff и forward/rollback rehearsal; runtime должен только проверять version/readiness. До пилота определить retention matrix по таблицам, encrypted backup, RPO/RTO и restore drill; DEMO reset оставить отдельной mode-gated функцией, не являющейся production recovery.",
+      "estimated_effort": "7–12 рабочих дней плюс инфраструктура backup",
+      "confidence": 0.99,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 4,
+      "complexity_score": 5
+    },
+    {
+      "area": "График / сохранность подтверждённых данных",
+      "problem": "RAF-DATA-002 — GET графика материализует смены записью в БД и при конфликте безусловно восстанавливает day_code и planned_minutes из шаблона даже для уже подтверждённой generated-записи.",
+      "evidence": [
+        "app/api/demo/schedule/route.ts:4-11 обслуживает обычный GET через getDemoSchedule().",
+        "lib/demo-schedule.ts:97-134 строит INSERT/ON CONFLICT для всех дат; строки 118-121 безусловно обновляют day_code и planned_minutes, а confirmed_at учитывают только при выборе actual_minutes.",
+        "lib/demo-schedule.ts:158-162 вызывает materializeGeneratedEntries() перед каждым чтением месяца и перед отчётами, которые используют тот же getDemoSchedule().",
+        "app/api/demo/shifts/[id]/route.ts:30-41 и app/api/demo/shifts/bulk/route.ts:39-48 изменяют day_code непосредственно у выбранной записи, включая source=generated; следующий GET может вернуть шаблонное значение поверх подтверждённого."
+      ],
+      "impact": "Подтверждённый НС/руководителем код дня может исчезнуть после простого обновления страницы или построения отчёта. От этого меняются график, плановые минуты и производные расчёты питания.",
+      "risk": "Пользователь получает 200/audit успешного изменения, но read-path позже молча отменяет результат. Это создаёт недостоверный табель и операционный конфликт без явной ошибки или возможности понять источник изменения.",
+      "severity": "P1",
+      "recommendation": "Сделать read-path чистым. Шаблонные смены либо вычислять как view без записи, либо материализовать отдельной идемпотентной командой с template_version. Все пользовательские изменения хранить как manual override; generated row разрешено обновлять только при confirmed_at IS NULL и совпадении ожидаемой версии. Добавить regression test: PATCH/bulk dayCode → повторный GET → report, подтверждённое значение и audit должны сохраняться.",
+      "estimated_effort": "3–6 рабочих дней",
+      "confidence": 0.99,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 3,
+      "complexity_score": 3
+    },
+    {
+      "area": "Питание / reversal invariant",
+      "problem": "RAF-DATA-003 — отмена выдачи переводит entitlement обратно в available и выдаёт новый временный QR, но неизменённая запись result=issued продолжает занимать уникальный слот entitlement, поэтому повторная выдача невозможна; одна выдача также может быть отменена повторно.",
+      "evidence": [
+        "db/schema.ts:194-207 создаёт partial unique meal_events_issued_entitlement_unique по entitlement_id для каждой строки result='issued'; для related_event_id отмены уникальности нет.",
+        "app/api/demo/meals/team/route.ts:303-323 выбирает последнюю issued-запись без проверки существующей отмены, ставит entitlement status='available', добавляет cancelled event и создаёт temporary token.",
+        "lib/demo-meals.ts:475-517 сначала условно ставит entitlement status='used', затем вставляет новую issued-запись только при NOT EXISTS любого issued для entitlement; исходная отменённая выдача всё ещё удовлетворяет этому условию, вставка даёт 0 строк и результат становится CONCURRENT_SCAN/duplicate.",
+        "tests/v07-operations.test.mjs:32-37 проверяет лишь наличие строки cancel-issue в исходнике; интеграционного сценария issue→cancel→reissue и повторной отмены нет."
+      ],
+      "impact": "После заявленной успешной отмены сотрудник получает талон, которым нельзя восстановить порцию; при сканировании entitlement снова может стать used без новой успешной выдачи. Повторные отмены создают несколько reversal events и токенов для одного исходного события.",
+      "risk": "Оператор и НС видят противоречащие друг другу статусы, журнал и фактическую выдачу. Рабочий обход через дополнительную порцию искажает статистику и не исправляет исходную lineage.",
+      "severity": "P2",
+      "recommendation": "Разделить immutable event log и текущий claim: хранить для успешной выдачи reversed_at/reversal_event_id либо отдельную meal_claims запись со статусом active/reversed. Уникальность должна относиться только к активной выдаче, а cancel, освобождение entitlement, reversal event, новый token и audit должны быть одной транзакцией. Добавить уникальность одной отмены на related_event_id и тесты issue→cancel→reissue, repeated cancel и concurrent cancel/scan.",
+      "estimated_effort": "3–6 рабочих дней",
+      "confidence": 0.98,
+      "impact_score": 4,
+      "risk_score": 4,
+      "cost_score": 3,
+      "complexity_score": 4
+    },
+    {
+      "area": "Транзакции / конкурентная целостность",
+      "problem": "RAF-DATA-004 — границы коммитов не совпадают с бизнес-операциями: решение по заявке фиксируется до её эффектов, а массовый табель коммитится несколькими чанками до единственного audit event.",
+      "evidence": [
+        "app/api/demo/requests/[id]/route.ts:99-104 отдельным run() меняет pending на approved/rejected.",
+        "app/api/demo/requests/[id]/route.ts:106-231 только затем формирует смены, профиль, перевод, роль, уведомления и audit и выполняет их вторым db.batch().",
+        "app/api/demo/shifts/batch/route.ts:96-111 коммитит до четырёх batch по 80 записей для лимита 250, после чего отдельным запросом пишет общий audit event.",
+        "app/api/demo/shifts/bulk/route.ts:47-54 также коммитит чанки по 80 и пишет audit после них."
+      ],
+      "impact": "Заявка может стать approved без применённого перевода/графика/роли, а массовая операция — изменить только часть строк без корректного аудита. Состояние API и фактические данные будут расходиться.",
+      "risk": "D1/Worker error между коммитами не имеет автоматической компенсации. Повтор запроса небезопасен: заявка уже не pending, а часть строк массового изменения уже зафиксирована.",
+      "severity": "P1",
+      "recommendation": "Для каждого критичного use case ввести одну unit-of-work транзакцию: state transition, доменные эффекты, outbox/audit и notification. Если объём нельзя выполнить одним batch, создавать operation record с idempotency key, ожидаемым количеством, состояниями pending/running/completed/failed, resumable chunks и финализацией только после reconciliation. Добавить fault-injection tests после каждого возможного коммита.",
+      "estimated_effort": "6–10 рабочих дней",
+      "confidence": 0.99,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 4,
+      "complexity_score": 4
+    },
+    {
+      "area": "Историческая lineage / согласованность отчётов",
+      "problem": "RAF-DATA-005 — отчёты смешивают исторический факт смены с текущим состоянием employee dimension, поэтому перевод, смена должности или флаг питания задним числом меняют прошлые отчёты и область видимости событий.",
+      "evidence": [
+        "docs/BUSINESS_RULES.md:30-37 требует, чтобы история до даты перевода оставалась связанной с исходной сменой.",
+        "lib/demo-reports.ts:249-280 считает прошлый план по shift_entries, но применяет текущие employees.account_status, timesheet_only, meal_opt_out и meal_blocked.",
+        "lib/demo-reports.ts:282-310 группирует и фильтрует фактические meal_events по текущему e.team_id/t.name, хотя связанный shift_entry уже содержит исторический team_id.",
+        "lib/demo-schedule.ts:164-173 присоединяет текущий e.job_title к прошлым shift_entries, а lib/demo-reports.ts:447-450 использует это значение для фильтра исторического отчёта по должности."
+      ],
+      "impact": "После перевода старые выдачи исчезают из отчёта исходной смены и появляются у новой; planned и issued могут относиться к разным командам. Изменение meal block/opt-out или должности пересчитывает уже прошедший период, поэтому одинаковый отчёт за одну дату не воспроизводим.",
+      "risk": "Team-scoped пользователь может увидеть историю, которую он не обслуживал, а предыдущая команда теряет собственный факт. Заказы питания, разбор инцидентов и сверка пилота будут давать разные результаты в зависимости от момента запуска отчёта.",
+      "severity": "P1",
+      "recommendation": "Ввести effective-dated assignment/status dimension либо снапшоты team_id, job_title/position_id и eligibility_reason на момент смены/entitlement/event. Для фактов использовать event/shift team, а не текущую карточку; разделить отчёты current-state и as-of. Добавить invariant/reconciliation tests: один и тот же закрытый период до/после transfer, profile change, block/unblock должен сохранять исторические totals и scope.",
+      "estimated_effort": "8–15 рабочих дней",
+      "confidence": 0.99,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 4,
+      "complexity_score": 4
+    },
+    {
+      "area": "Масштаб / полнота экспортов",
+      "problem": "RAF-DATA-006 — выгрузки событий молча используют только последние 300 meal events и 500 audit events выбранного периода; лимит не отражён в ответе и не имеет pagination/cursor.",
+      "evidence": [
+        "lib/demo-reports.ts:299-310 ограничивает events query значением LIMIT 300.",
+        "lib/demo-reports.ts:363-394 строит CSV/XLS event report непосредственно из report.events, поэтому экспорт наследует усечение.",
+        "app/api/demo/reports/meals/route.ts:34-43 возвращает этот CSV/XLS как полный файл «Кто питался и когда» без признака truncated или общего count.",
+        "app/api/demo/audit/route.ts:108-136 ограничивает выборку LIMIT 500 и строит CSV из того же массива events; пользователь также не получает continuation token или предупреждение."
+      ],
+      "impact": "При 56 сотрудниках и диапазоне до 92 дней лимит легко достигается; экспорт пропускает более ранние выдачи/отказы и действия, хотя имя файла и метаданные заявляют весь период.",
+      "risk": "Неполный файл может быть принят за полный при сверке питания или расследовании. Для pilot audit это создаёт риск утраты доказательной полноты, даже если строки физически остаются в D1.",
+      "severity": "P1",
+      "recommendation": "Для UI использовать keyset pagination с total/hasMore и явным truncated=false/true. Экспорт выполнять отдельным streaming/chunked query по стабильному ключу (occurred_at,id) до исчерпания периода либо асинхронной export job; фиксировать source row count, generated_at и checksum. Добавить тесты с 301 meal и 501 audit events, проверяющие полное количество и отсутствие дублей/пропусков между страницами.",
+      "estimated_effort": "3–6 рабочих дней",
+      "confidence": 0.99,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 3,
+      "complexity_score": 3
+    }
+  ],
+  "missed_opportunities": [
+    "Нет формального каталога DB-инвариантов с CHECK/partial UNIQUE/composite FK: runtime DDL хранит статусы, enum, минуты и периоды как обычные TEXT/INTEGER, а связи employee↔entitlement↔QR↔event дублируют employee_id без составной проверки соответствия.",
+    "Защита от duplicate active role и pending substitute построена как SELECT-then-INSERT (app/api/demo/roles/route.ts:172-214 и 239-261), а db/schema.ts:59-73 и 133-147 содержит только неуникальные индексы; нужен storage-level idempotency/uniqueness contract.",
+    "Integrity status проверяет seed, минимальные counts и часть orphan references, но не сверяет допустимые статусы, интервалы, duplicate assignments, meal graph consistency, reversal pairs и расхождение агрегатов отчётов."
+  ],
+  "questions": [
+    "Какова точная семантика cancel-issue: отмена бухгалтерского факта, разрешение повторной физической выдачи или только запрос на разбор; должна ли исходная выдача оставаться активной в статистике?",
+    "Какие поля HR являются effective-dated и какой корпоративный идентификатор сотрудника/назначения станет стабильным ключом при переводах, увольнении и повторном найме?",
+    "Какие RPO, RTO и сроки retention согласованы отдельно для графика, питания, QR/session данных, заявок, уведомлений и неизменяемого аудита?",
+    "Будет ли оперативный график пилота официальным источником табеля/заказа питания или только вспомогательным представлением; какие периоды после закрытия должны становиться неизменяемыми?"
+  ]
+}

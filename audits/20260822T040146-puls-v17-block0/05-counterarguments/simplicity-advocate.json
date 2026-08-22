@@ -1,0 +1,10 @@
+{
+  "responses": [
+    {
+      "finding_id": "RAF-SIM-002",
+      "response": "ACCEPT",
+      "argument": "Альтернатива справедливо фиксирует границу решения: runtime contracts нужны для критичных trust boundaries, но массовая схема всех endpoint создаст новый слой случайной сложности. Это уточняет, а не отменяет исходный finding: локальные TypeScript assertions по-прежнему не проверяют фактический JSON, особенно в auth, schedule mutations и meal/QR commands.",
+      "revised_recommendation": "Создать один небольшой shared contract module только для критичных auth, schedule mutation и meal/QR request/response. Для каждой переносимой endpoint-группы схема или узкий hand-written guard выполняет runtime parse, из него выводится TypeScript type, а positive/negative contract tests должны падать при incompatible nullable/enum/error-shape drift. Мигрировать endpoint-by-endpoint; не вводить тотальную codegen, новый API framework или schemas для низкорисковых read routes без отдельного evidence."
+    }
+  ]
+}

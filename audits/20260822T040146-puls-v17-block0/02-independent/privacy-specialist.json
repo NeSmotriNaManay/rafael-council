@@ -1,0 +1,139 @@
+{
+  "summary": "Независимая privacy-оценка: DEMO — 5/10, готовность к пилоту с реальными данными — 1/10 как отдельная оценка. P0 не выявлено, поскольку baseline подтверждает синтетические данные и нет доказательств уже запущенного пилота. Сохранить нужно непрозрачный QR без ФИО/номера (docs/DECISIONS.md:32-39), server-side self/team/all, Cache-Control: no-store и отсутствие в просмотренном коде сторонней analytics/telemetry; сессии не хранят raw IP (docs/SECURITY.md:38-44). Ниже 9/10 держат шесть P1. Один из них уже нарушает synthetic-only контракт: DEMO принимает произвольный телефон и free text, копируя их в request/audit. Остальные — обязательные pilot gates: классификация/цели/правовое основание, field-level least privilege, контроль выгрузок, retention/rights lifecycle и техническое разделение DEMO/pilot. До их закрытия загрузка реальных данных должна оставаться запрещена.",
+  "findings": [
+    {
+      "area": "privacy / synthetic DEMO boundary",
+      "problem": "Synthetic-only инвариант не замкнут на всех input surfaces: форма профиля принимает произвольный телефон, а заявки/операторские действия — свободный текст, который сразу попадает в D1, audit и notifications.",
+      "evidence": [
+        "docs/DECISIONS.md:5-12 запрещает DEMO принимать реальные ФИО, телефоны, номера, фото, графики и журналы питания.",
+        "app/page.tsx:2447-2461 предлагает изменить телефон через обычный input с правдоподобным форматом номера, но без предупреждения «не вводите реальные данные».",
+        "app/api/demo/requests/route.ts:27-32 описывает phone только длиной 30; app/api/demo/requests/route.ts:267-290 проверяет synthetic шаблон только для displayName, но принимает любой непустой phone.",
+        "app/api/demo/requests/route.ts:296-315 до approve дублирует from/to в change_requests.payload_json и audit_events.metadata_json; app/api/demo/requests/[id]/route.ts:152-160 при approve записывает значение в employees.phone.",
+        "lib/demo-integrity.ts:18-45 называет проверку syntheticOnly, но она ищет только не-DEMO code/name и не проверяет phone, payload_json, metadata_json, comments и notifications."
+      ],
+      "impact": "Пользователь DEMO может ненамеренно или намеренно сохранить реальный номер, имя, обстоятельства болезни/питания или иную ПДн вне утверждённого контура. Значение затем размножается по заявке, аудиту, профилю и уведомлениям.",
+      "risk": "Это текущее нарушение Accepted DEC-001, а не лишь будущий pilot gap; integrity status может остаться зелёным при наличии реальных данных.",
+      "severity": "P1",
+      "recommendation": "В DEMO отключить изменение phone или разрешить только явно зарезервированные synthetic fixtures; заменить free-text reason/comment на кодированные варианты там, где текст не обязателен. На оставшихся полях дать явный notice и server-side защиту. Расширить syntheticOnly на все mutable text stores, провести одноразовую privacy-проверку текущей D1 и при обнаружении реальных значений удалить их по incident procedure. Acceptance: API отклоняет реалоподобный phone; отклонённое значение не попадает ни в одну таблицу/лог.",
+      "estimated_effort": "2–4 рабочих дня плюс privacy incident review данных",
+      "confidence": 0.99,
+      "impact_score": 4,
+      "risk_score": 5,
+      "cost_score": 2,
+      "complexity_score": 2
+    },
+    {
+      "area": "privacy governance / data inventory and purpose",
+      "problem": "Для пилота нет утверждённого data inventory/classification с purpose, source, legal basis, owner, recipients, retention и subject-rights по каждому полю/потоку.",
+      "evidence": [
+        "db/schema.ts:15-30 собирает identity, phone, job/team/area, точные HR states (sick, maternity, parental leave), tracking start и food decisions/reasons в одной employee entity.",
+        "db/schema.ts:114-147 связывает поминутный план/факт смен и change-request payloads с employee/account; db/schema.ts:149-208 связывает права/факты питания с employee и operator.",
+        "docs/SECURITY.md:70-75 описывает лишь общий запрет и прямо откладывает классификацию, правовое основание, минимизацию, сроки и права субъектов до пилота.",
+        "docs/ROADMAP.md:39-49 оставляет неназначенными product/IT/security/HR/privacy owners и нерешёнными ключевые data flows; docs/ROADMAP.md:64-65 откладывает retention и правовой статус графика/питания до production."
+      ],
+      "impact": "Нельзя обосновать, какие точные employee/absence/meal/timekeeping поля нужны, кто их владелец, кому они передаются и когда удаляются; нельзя доказать минимизацию или выполнить DPIA/аналогичную оценку.",
+      "risk": "Точные коды болезни, maternity/parental leave, явки и питания могут получить повышенную правовую/трудовую чувствительность в зависимости от юрисдикции; запуск без классификации и основания создаст неприемлемый compliance и employee-trust risk.",
+      "severity": "P1",
+      "recommendation": "До пилота утвердить data map/record of processing: поле и производные данные, категория/чувствительность, цель, основание, source of truth, controller/processor, роли/получатели, exports, срок, deletion/legal hold и rights path. Провести DPIA и employee-monitoring assessment с HR/юристом/ИБ; удалить или агрегировать каждое поле без утверждённой необходимости. Acceptance: каждое поле схемы и каждая выгрузка имеют owner, purpose, access и retention, а открытые решения блокируют pilot go-live.",
+      "estimated_effort": "1–2 недели межфункциональной работы",
+      "confidence": 0.99,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 3,
+      "complexity_score": 4
+    },
+    {
+      "area": "privacy / least privilege and field minimization",
+      "problem": "Разрешение на чтение графика одновременно раскрывает phone, точный HR status, trackedFrom, meal-block status/reason и account state; API не разделяет график, HR, contact и meal privacy domains на уровне полей.",
+      "evidence": [
+        "app/api/demo/employees/route.ts:31-65 авторизует единый SELECT через schedule:read:self/team/all, а сам SELECT на строках 37-42 забирает phone, hr_status, meal_opt_out, meal_blocked и meal_block_reason.",
+        "app/api/demo/employees/route.ts:68-91 возвращает все эти поля любому допущенному schedule-reader, без role-specific response DTO.",
+        "db/schema.ts:15-30 кодирует в hr_status не только доступность к работе, но точные sick_leave, maternity и parental_leave, а также свободный meal_block_reason.",
+        "app/api/demo/profile/route.ts:84-89 разрешает team/all просмотр; app/api/demo/profile/route.ts:154-181 возвращает full profile, login, role history и change-request history тем же ответом.",
+        "docs/CONTRADICTIONS.md:12 признаёт, что manager видит весь склад, а модель зон ещё не создана и обязательна до пилота."
+      ],
+      "impact": "Начальник смены, которому нужен график команды, получает также телефон, детальную категорию отсутствия и причину food restriction; manager получает эти данные по всему складу.",
+      "risk": "После подключения HR такой response нарушит purpose limitation/need-to-know и увеличит масштаб insider и account-compromise exposure, особенно для данных о здоровье/семейных обстоятельствах и meal decisions.",
+      "severity": "P1",
+      "recommendation": "Разделить API DTO и permissions на schedule, contact, HR eligibility, meal administration и security; по умолчанию возвращать минимум. Для руководителя линии заменить точный hrStatus на целевой eligibility/absence code, если более детальный код не доказанно необходим; свободные meal/security reasons отдать только отдельной роли. Ввести manager-zone scope. Acceptance: contract tests доказывают отсутствие phone/exact HR/meal reason в schedule response для employee, supervisor и manager без специальной permission.",
+      "estimated_effort": "1–2 спринта с пересмотром role model",
+      "confidence": 0.99,
+      "impact_score": 5,
+      "risk_score": 4,
+      "cost_score": 3,
+      "complexity_score": 3
+    },
+    {
+      "area": "privacy / exports and employee monitoring",
+      "problem": "Отчёты создают неконтролируемые offline-копии детальных поимённых сведений «кто питался и когда», явок/неявок, подработок и фактических часов; audit download фиксирует факт, но не минимизирует и не контролирует дальнейшую судьбу файла.",
+      "evidence": [
+        "lib/demo-reports.ts:299-375 выбирает и экспортирует по каждому meal event табельный код, ФИО, команду, точное время, результат и reason.",
+        "lib/demo-reports.ts:532-570 создаёт CSV/XLS с именем, номером, командой, должностью, кодами каждого дня, планом/фактом часов и подработками.",
+        "lib/demo-reports.ts:86-124 разрешает период до 92 дней и область team/all без отдельной permission для aggregated и identifiable вариантов.",
+        "app/api/demo/reports/meals/route.ts:18-44 и app/api/demo/reports/schedule/route.ts:22-48 сразу отдают downloadable CSV/XLS и записывают в audit только actor, range, scope, filters и format; нет purpose/justification, expiry, classification label, recipient или DLP control.",
+        "docs/CONTRADICTIONS.md:14 запрещает считать оперативный график официальным табелем; docs/ROADMAP.md:65 оставляет правовой статус графика и питания нерешённым."
+      ],
+      "impact": "После скачивания файл выходит из контролируемого контура и может храниться на личном/общем устройстве, пересылаться и использоваться для несогласованного контроля поведения/труда.",
+      "risk": "Детальные attendance/meal patterns позволяют профилировать сотрудника. Один компрометированный supervisor/manager или незащищённый endpoint дает массовую выгрузку идентифицируемых трудовых данных.",
+      "severity": "P1",
+      "recommendation": "Сделать aggregated reports по умолчанию; выделить identifiable meal/timekeeping export в отдельные permissions и утверждённые purposes. Перед скачиванием требовать purpose/case reference, накладывать классификацию/получателя/дату на файл, ограничить period/scope, подключить corporate DLP/managed device и алерты массовых выгрузок. Критерий: supervisor без отдельной export permission получает только агрегат; каждый identifiable file однозначно привязан к actor/purpose/scope.",
+      "estimated_effort": "1–2 спринта плюс corporate DLP workstream",
+      "confidence": 0.99,
+      "impact_score": 5,
+      "risk_score": 4,
+      "cost_score": 3,
+      "complexity_score": 3
+    },
+    {
+      "area": "privacy / retention, deletion and subject rights",
+      "problem": "Данные не имеют retention/deletion lifecycle, а старые и новые значения профиля дублируются в operational history и audit. Самообслуживание даёт просмотр профиля и заявку на исправление, но нет полного access/export, restriction/objection, erasure/anonymization и legal-hold workflow.",
+      "evidence": [
+        "app/api/demo/requests/route.ts:284-315 копирует old/new значения профиля в change_requests.payload_json и audit metadata; app/api/demo/requests/[id]/route.ts:226-230 ещё раз копирует changes в decision audit.",
+        "db/schema.ts:133-147,210-218,238-251 хранит change requests, notifications и audit с createdAt/occurredAt, но без retention class, expiresAt, deletedAt, anonymizedAt и legalHold.",
+        "app/api/demo/audit/route.ts:98-127 возвращает manager сырой metadata_json; так прошлые телефоны/тексты остаются доступными после изменения основного поля.",
+        "docs/SECURITY.md:74 прямо относит сроки хранения и права субъектов к нереализованным pilot prerequisites; docs/DATABASE.md:74-76 и docs/ROADMAP.md:64 также оставляют production retention открытым.",
+        "docs/API.md:8-75 описывает auth, profile, schedule, meal, directory, report и audit endpoints, но не содержит privacy-request/data-subject lifecycle."
+      ],
+      "impact": "Исправленное или более ненужное значение остаётся в history/audit/notifications бессрочно. После увольнения или privacy-запроса нельзя предсказуемо найти, выдать, ограничить, анонимизировать или удалить все связанные копии.",
+      "risk": "Бессрочное накопление трудовой истории увеличивает масштаб любой утечки и может нарушить принципы accuracy, storage limitation и rights handling; конкретный состав прав зависит от юрисдикции и цели обработки.",
+      "severity": "P1",
+      "recommendation": "Утвердить табличную retention policy по dataset/purpose и юрисдикции; добавить expiry/anonymization/purge jobs, legal hold и доказуемые deletion runs. Не копировать old/new contact в общий audit: хранить field name, request ID и контрольную сумму/статус, а чувствительную history — в контуре с отдельным сроком/доступом. Ввести authenticated privacy-request workflow для access/correction/restriction/erasure там, где это применимо, с SLA, identity verification, HR/legal approval и audit без копирования самих данных. Acceptance: fixture employee purge/DSAR test детерминированно покрывает все связанные таблицы и уважает legal hold.",
+      "estimated_effort": "2–4 спринта после утверждения политики",
+      "confidence": 0.99,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 4,
+      "complexity_score": 4
+    },
+    {
+      "area": "privacy architecture / DEMO-to-pilot segregation",
+      "problem": "Запрет реальных ПДн задан документами и частичными validators, но runtime/hosting не кодирует data-environment classification и не разделяет DEMO и pilot по artifact, identity, database binding и ingestion path.",
+      "evidence": [
+        "lib/runtime-env.ts:1-14 описывает только один DB binding и не имеет deployment/data mode, классификации или fail-closed проверки.",
+        ".openai/hosting.json:1-5 привязывает приложение к одному D1; манифест не выражает synthetic/real границу.",
+        "lib/demo-integrity.ts:18-45 проверяет seed version, минимальные counts, demo code/name и references, но не доказывает, что binding указывает на разрешённый data environment или что в текстовых payloads нет ПДн.",
+        "docs/ROADMAP.md:68-75 прямо запрещает загружать ПДн в текущий DEMO и хранить production files в D1, а docs/SECURITY.md:89-90 требует corporate identity/deprovisioning и отдельный контур/DPIA до пилота."
+      ],
+      "impact": "При «быстром» переходе достаточно заменить seed/import/identity или DB binding, чтобы тот же артефакт начал хранить реальные employee/meal/timekeeping data без вышеуказанных privacy controls.",
+      "risk": "Это не дефект одобренной synthetic DEMO сам по себе, но жёсткий P1 pilot gate: ошибка deployment/binding может незаметно перевести ПДн в неутверждённый контур.",
+      "severity": "P1",
+      "recommendation": "Создать физически отдельные DEMO и pilot artifacts/projects/accounts/DB bindings с разными credentials и запретом сетевого/случайного cross-access. В артефакте и DB закрепить immutable environment/data-classification marker; Worker должен fail closed при mismatch. Pilot получает данные только из утверждённого HR source через минимальный схемный contract; DEMO не имеет этого connector. CI должен блокировать pilot deploy без approved DPIA/data map/retention/access evidence. Acceptance: ни DEMO artifact, ни его credentials технически не могут подключиться к pilot DB/HR; mismatch прерывает startup.",
+      "estimated_effort": "1–2 спринта плюс infrastructure/privacy approval",
+      "confidence": 0.99,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 4,
+      "complexity_score": 4
+    }
+  ],
+  "missed_opportunities": [
+    "Перенести уже хороший паттерн QR-минимизации (docs/DECISIONS.md:32-39) на analytics/reports: агрегаты по умолчанию, псевдонимные identifiers и раскрытие имени только для обоснованного case.",
+    "Зафиксировать privacy budget до добавления pilot telemetry: текущий код не подключает стороннюю analytics и не хранит raw IP в профиле; это легче сохранить как заданный contract, чем восстанавливать после внедрения tracking SDK.",
+    "Добавить privacy regression suite: запрет реального phone/ПДн в DEMO, field-by-role snapshots, export-purpose enforcement, retention expiry, deprovisioning, DSAR completeness и проверку, что audit/notifications не дублируют чувствительные payloads."
+  ],
+  "questions": [
+    "Какая юрисдикция, employer/privacy policy и правовое основание будут действовать; кто controller/processor и кто подписывает DPIA/employee-monitoring assessment?",
+    "Кому и для какой доказуемой цели нужны точные коды sick/maternity/parental leave, meal-block reason, поимённая история «кто питался и когда» и 92-дневный поимённый табель?",
+    "Какие сроки хранения, legal holds, SLA депровижининга и права субъекта должны действовать для employee, schedule, meal, audit, notification, session и exported-file datasets?"
+  ]
+}

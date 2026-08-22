@@ -1,0 +1,103 @@
+{
+  "responses": [
+    {
+      "finding_id": "RAF-QA-001",
+      "position": "EXTEND",
+      "argument": "Корень baseline failure подтверждён, но исправление нельзя сводить к замене 13 на 12: сначала владелец контракта должен разделить total seed и visible-at-now. Trade-off TestClock — небольшая дополнительная абстракция, зато продуктовая фильтрация не подгоняется под календарь машины.",
+      "evidence": [
+        "app/api/demo/directory/route.ts:17-27 использует new Date() и фильтрует valid_from/valid_until.",
+        "db/demo-seed.ts:203-214 содержит публикацию с validUntil=2026-08-18.",
+        "tests/v08-worker.integration.test.mjs:155-161 жёстко ожидает 13 видимых items."
+      ],
+      "proposed_change": "Дополнить acceptance: owner утверждает контракт visible/total; единый TestClock применяется в route, integration и E2E; boundary fixtures проверяют до/ровно/после validUntil и дают одинаковый результат при разных host dates."
+    },
+    {
+      "finding_id": "RAF-QA-002",
+      "position": "AGREE",
+      "argument": "Один ранний assert действительно лишает свежего evidence все последующие независимые контроли. Дробление увеличит setup-код, но локальная D1 fixture и общие helpers дешевле ложного отчёта 33/34.",
+      "evidence": [
+        "tests/v08-worker.integration.test.mjs:69 открывает единственный top-level test, завершающийся около строки 686.",
+        "tests/v08-worker.integration.test.mjs:159 падает до transfer, QR concurrency, session и restore сценариев.",
+        "docs/TESTING.md:18-25 описывает этот файл как весь Worker integration layer."
+      ],
+      "proposed_change": "Разбить на изолированные suites directory, auth/scope, roles/transfer, meals/QR, reports/import, sessions и restore; добавить контрольный CI-тест, доказывающий, что намеренный failure одной suite не скрывает результаты остальных."
+    },
+    {
+      "finding_id": "RAF-QA-003",
+      "position": "AGREE",
+      "argument": "Regex по исходникам полезен как дешёвый contract lint, но не доказывает authorization, rollback или replay behavior. Удалять static checks не нужно; их следует понизить до вспомогательного слоя.",
+      "evidence": [
+        "docs/TESTING.md:20-24 отдельно называет v10/v12/v13/v16 Static contract.",
+        "tests/v14-transfers.test.mjs:5-25 проверяет строки DELETE/UPDATE/canDecide вместо исполняемого transfer.",
+        "tests/v17-account-security-server.test.mjs:18-50 проверяет исходный текст для lock/reset/session revoke."
+      ],
+      "proposed_change": "Для каждого P1 DEC/инварианта добавить observable positive, forbidden-scope, boundary, replay/concurrency и storage-failure tests; acceptance считать выполненным только если mutation защищаемой runtime-ветки ломает соответствующий behavioral test."
+    },
+    {
+      "finding_id": "RAF-QA-004",
+      "position": "CHALLENGE",
+      "argument": "Недостаточная глубина E2E — P1 pilot gate, но для явно ограниченного синтетического DEMO это P2 при условии честного disclosure и зелёного критического smoke. Требование покрыть весь Product Map до ближайшей демонстрации даст дорогую задержку без пропорционального снижения риска.",
+      "evidence": [
+        "e2e/critical-flows.spec.ts:26-83 содержит четыре role smoke, один 403 и success/duplicate API checks.",
+        "e2e/mobile.spec.ts:3-10 проверяет только employee login, mobile navigation и открытие QR.",
+        "docs/ROADMAP.md:27-36 оставляет expanded negative paths, accessibility, visual и performance gates открытыми."
+      ],
+      "proposed_change": "Зафиксировать dual gate: DEMO — критический smoke плюс явный список непокрытых рисков; pilot — P1 и требует UI happy/denial/retry/recovery по каждой роли. Сначала покрыть scan, transfer, reset/revoke и timesheet mutation, затем расширять матрицу."
+    },
+    {
+      "finding_id": "RAF-QA-005",
+      "position": "EXTEND",
+      "argument": "Traceability нужна не как таблица ради таблицы, а как доказательство конкретного release SHA. Она должна также разделять DEMO exit и pilot entry и явно хранить несовпадающие runtime contexts.",
+      "evidence": [
+        "tests/v11-pilot-readiness.test.mjs:5-18 проверяет наличие строк, а не pilot environment или exit criteria.",
+        ".github/workflows/quality.yml:23-43 использует Node 22.13.1, тогда как baseline request зафиксирован на Node 26.7.0.",
+        "docs/TESTING.md:94-101 требует зелёные lint, npm test, E2E и валидный artifact."
+      ],
+      "proposed_change": "В matrix хранить BR/DEC ID, risk, test ID, runtime/environment, fixture, result, evidence URL, commit/artifact digest, owner, expiry и GAP. Никакой readiness label без подписанного набора для точного SHA."
+    },
+    {
+      "finding_id": "RAF-REL-001",
+      "position": "AGREE",
+      "argument": "Текущие workflow дают два разных определения зелёного состояния; artifact нельзя считать release evidence, если он собран и проверен не тем же dependency graph и не тем же набором jobs.",
+      "evidence": [
+        ".github/workflows/quality.yml:25-43 фиксирует Node 22.13.1, npm ci и отдельный Chromium E2E job.",
+        ".github/workflows/build-sites.yml:23-28 использует плавающий Node 22 и npm install.",
+        ".github/workflows/build-sites.yml:46-55 загружает artifact и публикует status без test:e2e."
+      ],
+      "proposed_change": "Один reusable pipeline должен собрать artifact один раз через npm ci, прогнать все required checks на этих байтах, подписать manifest SHA/digest/runtime и только затем разрешить promotion; branch protection блокирует обход."
+    },
+    {
+      "finding_id": "RAF-DATA-001",
+      "position": "EXTEND",
+      "argument": "Перенос DDL в release job должен иметь собственный QA fault model. Happy-path empty→latest недостаточен: риск находится в N-1, повторном запуске и прерывании между версиями.",
+      "evidence": [
+        "db/runtime.ts:292-364 выполняет PRAGMA и ALTER TABLE на runtime initialization path.",
+        "db/runtime.ts:372-523 смешивает seed_version и seed mutations с инициализацией.",
+        "drizzle/meta/_journal.json:4-18 перечисляет только 0000 и 0001 при наличии конфликтующего migration контекста, зафиксированного finding."
+      ],
+      "proposed_change": "Acceptance дополнить isolated production-like clone, interrupted/retried migration, idempotency, schema/data integrity diff и совместимостью нового Worker с N-1 schema; pilot request path должен fail closed, а не выполнять DDL."
+    },
+    {
+      "finding_id": "RAF-OPS-001",
+      "position": "EXTEND",
+      "argument": "Обычные offline/5xx tests не покрывают опаснейший случай: сервер закоммитил выдачу, но клиент потерял ответ. При DEC-004 нельзя добавлять локальную авторизацию; нужен readback по operation id и доказанная duplicate-safe retry.",
+      "evidence": [
+        "docs/DECISIONS.md:32-38 запрещает offline выдачу и требует сервер для каждого скана.",
+        "app/page.tsx:1689-1707 выполняет scan fetch без bounded timeout и устойчивого unknown-outcome state.",
+        "public/sw.js:23-45 сознательно не обслуживает /api."
+      ],
+      "proposed_change": "Game day должен инъецировать lost response after commit, timeout, 5xx и reconnect; UI блокирует новый scan до readback/reconciliation, а повтор с тем же operation id не создаёт вторую выдачу."
+    },
+    {
+      "finding_id": "RAF-PERF-001",
+      "position": "ALTERNATIVE",
+      "argument": "Не следует превращать произвольные p95/p99 числа в gate до определения устройств, сети, объёма и пикового потока. Для DEMO достаточно публиковать измеренный baseline и gaps; для пилота нужны owner-approved budgets на реальном профиле.",
+      "evidence": [
+        "package.json:8-20 не содержит performance, bundle analysis, Lighthouse или load-test scripts.",
+        "docs/ROADMAP.md:27-36 оставляет performance budget и bundle analysis незавершёнными.",
+        "playwright.config.ts:18-28 покрывает только Chromium Desktop и эмулированный Pixel 7."
+      ],
+      "proposed_change": "Сначала снять cold/warm baseline login, QR open, scan, schedule и export на минимальном целевом устройстве; затем Operations утверждает нагрузку и SLO. DEMO gate публикует baseline, pilot gate требует прохождения утверждённых thresholds."
+    }
+  ]
+}

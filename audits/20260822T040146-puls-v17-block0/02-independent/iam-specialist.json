@@ -1,0 +1,142 @@
+{
+  "summary": "Независимая IAM-оценка: 5.8/10. В DEMO уже есть сильная базовая механика: непрозрачные случайные session tokens хешируются перед хранением, cookie имеет HttpOnly/SameSite, действуют absolute/idle timeouts, forced-password сессия ограничена, а локальные account/role/HR-флаги перепроверяются на каждом запросе. Материального обхода self/team/all scope в просмотренном контуре не найдено. Однако до оценки 9/10 не хватает шести обязательных исправлений: пять P1-гейтов и один P2-дефект. P0 для текущего состояния не заявлен, потому что репозиторий и опубликованный DEMO явно ограничены синтетическими данными; использование реальных данных или запуск пилота до закрытия RAF-IAM-001 и RAF-IAM-005 изменит эту оценку. Корпоративный пилот сейчас не готов по IAM.",
+  "findings": [
+    {
+      "area": "IAM / DEMO-to-pilot identity lifecycle",
+      "problem": "RAF-IAM-001 — Корпоративная идентичность, HR-provisioning и гарантированное deprovisioning отсутствуют как исполняемая граница: локальный demoLogin, password_hash и локальные role_assignments остаются единственным источником доступа.",
+      "evidence": [
+        "docs/SECURITY.md:3-17 прямо ограничивает реализованную аутентификацию DEMO и описывает локальные cookie, D1-сессии и пароли; docs/SECURITY.md:70-75 запрещает реальные ПДн до отдельного корпоративного контура.",
+        "docs/CONTRADICTIONS.md:7 и docs/CONTRADICTIONS.md:18-24 оставляют выбор корпоративного SSO, кадрового источника, операторской модели и MFA нерешёнными критичными решениями.",
+        "docs/ROADMAP.md:39-45 оставляет SSO, provisioning/deprovisioning, MFA и kiosk/individual operator policy невыполненными задачами Corporate pilot design.",
+        "lib/demo-auth.ts:116-165 и lib/demo-auth.ts:329-361 разрешают вход и текущую сессию только по локальным accounts/employees/role_assignments; в модели нет issuer/subject или подтверждённого внешнего HR identity.",
+        "app/chatgpt-auth.ts:19-45 умеет прочитать внешний email-заголовок, но поиск ссылок на chatgpt-auth/getChatGPTUser/requireChatGPTUser в app, lib и tests нашёл только эти определения, поэтому внешний principal не связан с API-сессией и локальными правами."
+      ],
+      "impact": "Нельзя доказуемо связать пользователя с корпоративным сотрудником, автоматически закрыть доступ при увольнении/переводе или согласованно выдать полномочия; перенос DEMO в пилот создаст orphan accounts и неуправляемые привилегии.",
+      "risk": "В текущем синтетическом DEMO это P1-гейт, а не активный P0. Если подключить реальные данные до внедрения lifecycle, уволенный или ошибочно сопоставленный сотрудник сможет сохранять доступ до ручного изменения локальных записей.",
+      "severity": "P1",
+      "recommendation": "До пилота ввести provider-independent IdentityProvider/WorkforceDirectory boundary: уникальный ключ issuer+subject и стабильный HR employee ID, утверждённый mapping групп в роли/зоны, event-driven и периодическое reconciliation provisioning/deprovisioning, fail-closed при disabled/terminated, немедленный отзыв всех sessions и grants, SLA/алерт на рассинхронизацию. Отдельно утвердить индивидуальные operator accounts либо kiosk policy. Оставить demo-auth только за явным DEMO feature flag и запретить его в pilot configuration тестом запуска.",
+      "estimated_effort": "15-25 инженерных дней плюс согласование и настройка корпоративного IdP/HR/ИБ",
+      "confidence": 0.99,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 5,
+      "complexity_score": 5
+    },
+    {
+      "area": "IAM / activation and recovery",
+      "problem": "RAF-IAM-002 — Одноразовый activation/recovery code потребляется неатомарно: условный UPDATE used_at выполняется внутри batch, но его результат не проверяется, поэтому две параллельные проверки одного кода могут обе сменить пароль и создать сессию.",
+      "evidence": [
+        "lib/demo-auth.ts:263-280 сначала читает used_at и отдельно проверяет hash кода до начала записи.",
+        "lib/demo-auth.ts:290-322 сначала меняет password/account state, затем выполняет UPDATE activation_codes ... WHERE used_at IS NULL, но не проверяет число изменённых строк и не связывает остальные операции с успешным claim.",
+        "lib/demo-auth.ts:323-326 создаёт session после batch для каждого прошедшего request, даже если именно его условный claim activation code изменил ноль строк.",
+        "app/api/demo/auth/activate/route.ts:14-21 различает неверный код и уже использованный/просроченный код; в просмотренном activation path нет attempt counter или gateway limiter.",
+        "docs/SECURITY.md:100-107 требует concurrency test для критичной записи и нераскрывающую наличие учётной записи ошибку, но найденные IAM-тесты не покрывают параллельную активацию."
+      ],
+      "impact": "Одноразовое доказательство владения перестаёт быть одноразовым: конкурентные запросы способны вернуть несколько успешных ответов, менять пароль в непредсказуемом порядке и создавать сессии на одной credential ceremony.",
+      "risk": "Злоумышленник, получивший или перебирающий короткий recovery code, может состязаться с легитимным пользователем; различимые ответы дополнительно помогают определить состояние кода.",
+      "severity": "P1",
+      "recommendation": "Сделать claim кода единственным условием всей операции: атомарный UPDATE/transaction должен проверить exactly-one changed row до изменения account и выдачи session. Добавить idempotency/nonce, единообразный внешний ответ, лимиты на code+employee+source/gateway и security alert. Добавить тест с двумя синхронными запросами, доказывающий ровно одну смену credential и одну успешную session ceremony.",
+      "estimated_effort": "2-4 инженерных дня",
+      "confidence": 0.99,
+      "impact_score": 5,
+      "risk_score": 4,
+      "cost_score": 2,
+      "complexity_score": 3
+    },
+    {
+      "area": "IAM / login abuse protection",
+      "problem": "RAF-IAM-003 — Счётчик неудачных входов обновляется read-modify-write из устаревающего AccountRow и не является атомарным, поэтому параллельные попытки могут потерять инкременты и не достичь заявленной блокировки после пяти ошибок.",
+      "evidence": [
+        "lib/demo-auth.ts:205-216 вычисляет failedLoginCount в JavaScript из ранее прочитанного account.failed_login_count и записывает абсолютное значение через UPDATE.",
+        "lib/demo-auth.ts:232-255 получает AccountRow до проверки пароля, а затем передаёт этот snapshot в recordFailedLogin; несколько запросов могут прочитать одинаковое исходное значение.",
+        "docs/SECURITY.md:7-17 обещает ограничение после пяти неверных попыток, а docs/SECURITY.md:91-93 отдельно признаёт отсутствие gateway/WAF-защиты от распределённой атаки.",
+        "tests/v17-account-security-server.test.mjs:34 проверяет лишь наличие текста failed_login_count; найденный набор IAM-тестов не демонстрирует поведение при конкурентных ошибках входа."
+      ],
+      "impact": "Контроль против password guessing работает слабее документированного и может пропускать существенно больше пяти попыток, особенно при параллельной атаке.",
+      "risk": "Для синтетического DEMO риск ограничен, но тот же механизм нельзя переносить в pilot: атакующий может обойти локальную блокировку конкурентными запросами или распределить попытки по источникам.",
+      "severity": "P2",
+      "recommendation": "Заменить snapshot update на атомарный SQL increment/conditional lock с одним серверным временем и проверяемым результатом; определить окно и разблокировку как явный state machine. Перед пилотом добавить IdP/gateway/WAF throttling по account, source и поведенческому сигналу без account-enumeration, а также конкурентный тест N запросов, после которого аккаунт гарантированно locked.",
+      "estimated_effort": "1-3 инженерных дня для D1-механики; 2-5 дней для pilot gateway policy",
+      "confidence": 0.99,
+      "impact_score": 4,
+      "risk_score": 4,
+      "cost_score": 2,
+      "complexity_score": 2
+    },
+    {
+      "area": "IAM / session revocation",
+      "problem": "RAF-IAM-004 — Logout безусловно сообщает успех и удаляет browser cookie даже при ошибке server-side revoke, оставляя украденный session token действующим до idle/absolute expiry.",
+      "evidence": [
+        "app/api/demo/auth/logout/route.ts:3-8 подавляет любую ошибку revokeDemoSession через catch(() => undefined), всегда возвращает ok:true и всегда очищает cookie.",
+        "lib/demo-auth.ts:382-388 показывает, что фактический logout зависит от успешного UPDATE sessions.revoked_at в D1.",
+        "lib/demo-auth.ts:8-13 задаёт обычной сессии максимум 12 часов и idle timeout 60 минут; очищение cookie у владельца не отзывает копию token у атакующего.",
+        "docs/SECURITY.md:38-44 заявляет отзыв сессий как security control, но маршрут не сохраняет это свойство при отказе хранилища."
+      ],
+      "impact": "Пользователь получает ложное подтверждение завершения доступа и теряет локальный token, по которому можно было повторить revoke, тогда как скомпрометированная копия продолжает авторизовывать запросы.",
+      "risk": "Кратковременная ошибка D1 во время выхода превращается в скрытое окно до 60 минут активности или 12 часов абсолютного срока для уже похищенного token.",
+      "severity": "P1",
+      "recommendation": "Cookie на клиенте можно очистить fail-safe, но API должен вернуть явный 503/incomplete logout, записать/поставить в очередь retry и предложить пользователю повторить отзыв всех сессий. Для pilot добавить account/session revocation epoch либо denylist cache, позволяющий fail-closed проверку после logout. Покрыть тестом D1 failure: ответ не ok, а украденный token не остаётся незаметно доверенным.",
+      "estimated_effort": "1-3 инженерных дня; до 5 дней с revocation epoch/retry",
+      "confidence": 1.0,
+      "impact_score": 4,
+      "risk_score": 4,
+      "cost_score": 2,
+      "complexity_score": 3
+    },
+    {
+      "area": "IAM / privileged operations and step-up",
+      "problem": "RAF-IAM-005 — Сброс чужого пароля и выдача/отзыв ролей требуют только обычную текущую сессию; нет re-authentication, MFA/step-up, auth freshness или второго подтверждения, а reset возвращает новый временный пароль в ответ тому же bearer-сеансу.",
+      "evidence": [
+        "app/api/demo/security/accounts/reset/route.ts:24-29 принимает обычную currentDemoSession и reason; повторного ввода пароля, MFA или отдельной проверки личности нет.",
+        "app/api/demo/security/accounts/reset/route.ts:63-105 меняет credential, отзывает target sessions и возвращает plaintext temporaryPassword запросившей сессии.",
+        "app/api/demo/roles/route.ts:239-262 и app/api/demo/roles/route.ts:268-307 выполняет grant/revoke по текущей manager session и permission без step-up или approval.",
+        "db/schema.ts:85-100 хранит session expiry/device/revocation, но не auth_time, acr/amr, credential/session version или признак свежего step-up.",
+        "docs/SECURITY.md:85-96 и docs/CONTRADICTIONS.md:18-24 оставляют MFA, внешний security channel и регламент проверки личности перед reset открытыми рисками/решениями до пилота."
+      ],
+      "impact": "Компрометация одной долгоживущей supervisor/manager session сразу даёт злоумышленнику средство захвата учётных записей команды и изменения полномочий без нового доказательства личности.",
+      "risk": "Особенно опасна связка reset + отображение временного пароля в том же канале: украденная manager session может создать новую credential и закрепиться, а локальное уведомление может быть недоступно жертве.",
+      "severity": "P1",
+      "recommendation": "Определить privileged-action policy: свежий IdP MFA/step-up (например, auth_time не старше 5 минут и допустимые acr/amr) для reset, grant, revoke, restore и security export; для высоких ролей — dual approval. Не передавать временный пароль через сессию инициатора: использовать отдельный проверенный корпоративный канал или recovery link с одноразовым claim. После elevation/credential action вращать или отзывать затронутые сессии и посылать внешний security alert.",
+      "estimated_effort": "8-15 инженерных дней после выбора корпоративного IdP и внешнего канала",
+      "confidence": 0.99,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 4,
+      "complexity_score": 4
+    },
+    {
+      "area": "IAM / role grant integrity",
+      "problem": "RAF-IAM-006 — Инвариант единственного активного назначения роли обеспечивается только SELECT-before-INSERT без уникального ограничения; конкурентные grants могут создать дубликаты, а отзыв одного assignmentId оставит второе назначение и привилегии активными.",
+      "evidence": [
+        "app/api/demo/roles/route.ts:239-251 отдельно проверяет existing assignment и затем вставляет новый UUID, поэтому два запроса способны одновременно пройти проверку.",
+        "db/schema.ts:59-73 имеет лишь неуникальные индексы по accountId и teamId; уникального ключа для активного account+role+team grant нет.",
+        "app/api/demo/roles/route.ts:268-307 отзывает только один переданный assignmentId и не проверяет/не закрывает другие эквивалентные активные grants.",
+        "lib/demo-auth.ts:337-361 на каждом запросе выбирает любую действующую role_assignment; оставшийся дубликат продолжит давать роль после заявленного revoke.",
+        "docs/SECURITY.md:19-26 обещает, что роль должна быть действующей и неотозванной, а docs/SECURITY.md:100-107 требует concurrency scenario для критичных записей."
+      ],
+      "impact": "Администратор увидит успешный отзыв конкретной записи, но пользователь может сохранить тот же уровень полномочий; аудит grant/revoke перестанет однозначно отражать фактическое право.",
+      "risk": "Редкая конкурентная операция или повтор запроса после сетевого timeout создаёт скрытый duplicate grant, который превращает последующий deprovision/revoke в неполный и вводящий в заблуждение контроль.",
+      "severity": "P1",
+      "recommendation": "Сделать grant идемпотентной доменной командой с каноническим grant key/version и enforceable DB uniqueness либо сериализованной транзакцией. Revoke должен атомарно закрывать все эквивалентные активные grants, увеличивать role/account authorization version и инвалидировать/перепроверять sessions. Добавить тесты concurrent grant, retry и revoke, доказывающие один активный grant и немедленное отсутствие permission.",
+      "estimated_effort": "3-6 инженерных дней с миграцией и конкурентными тестами",
+      "confidence": 0.98,
+      "impact_score": 5,
+      "risk_score": 4,
+      "cost_score": 3,
+      "complexity_score": 3
+    }
+  ],
+  "missed_opportunities": [
+    "Session model можно подготовить к pilot заранее: добавить external subject/issuer, auth_time, acr/amr, credential_version и authorization_version, чтобы step-up и массовый revoke были проверяемыми серверными инвариантами.",
+    "Нет reconciliation-метрик IAM: orphan local accounts, HR-disabled users с активными sessions/grants, privileged-session age, время от HR-события до deprovision и ошибки внешнего уведомления.",
+    "Не формализованы zone-scoped manager roles и индивидуальный versus shared/kiosk operator режим; текущие team/all области дают хорошую DEMO-базу, но не выражают будущую организационную модель склада.",
+    "Позитивные security-свойства createSession/currentDemoSession заслуживают поведенческих regression tests, а не только source-pattern assertions: fixation, expiry boundary, role/HR revoke on next request и storage failure paths."
+  ],
+  "questions": [
+    "Какой корпоративный IdP и какой HR-источник будут авторитетными, какие стабильные issuer/subject/employee identifiers доступны и каков SLA увольнения/перевода?",
+    "Какие действия требуют step-up или dual approval и какой допустимый возраст auth_time для reset, role grant/revoke, restore и экспорта?",
+    "Как именно служба поддержки или начальник смены проверяет личность перед recovery и какой независимый корпоративный канал разрешён для одноразовой выдачи?",
+    "Операторские учётные записи в пилоте будут индивидуальными или общими kiosk accounts; если общими, как обеспечиваются attribution, короткий idle, смена оператора и emergency revoke?",
+    "Нужна ли manager-иерархия по зонам/объектам/сменам, и кто утверждает mapping корпоративных групп в эти scopes?"
+  ]
+}

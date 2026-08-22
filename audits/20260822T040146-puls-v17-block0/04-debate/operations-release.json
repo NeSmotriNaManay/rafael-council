@@ -1,0 +1,125 @@
+{
+  "responses": [
+    {
+      "finding_id": "RAF-REL-001",
+      "position": "AGREE",
+      "argument": "Promotion без единого immutable artifact и manifest не даёт воспроизводимого rollback. Дополнительная автоматизация увеличивает время первоначальной настройки, но устраняет ручную пересборку и несвязанные статусы.",
+      "evidence": [
+        ".github/workflows/quality.yml:23-43 использует Node 22.13.1, npm ci и E2E отдельным job.",
+        ".github/workflows/build-sites.yml:23-28 использует Node 22 и npm install.",
+        ".github/workflows/build-sites.yml:46-84 загружает artifact и публикует commit status без доказательства promotion тех же байтов."
+      ],
+      "proposed_change": "Собирать один artifact, записывать commit, lock digest, artifact hash, migration version, environment IDs, approvals и smoke/rollback result; promotion разрешать только после required checks exact SHA и защищённого environment approval."
+    },
+    {
+      "finding_id": "RAF-OPS-002",
+      "position": "AGREE",
+      "argument": "Это обязательный pilot gate, но не дефект синтетического DEMO сам по себе. Backup считается доказанным только после независимого restore; политика без drill создаёт ложную уверенность.",
+      "evidence": [
+        "docs/ROADMAP.md:39-49 оставляет encrypted backup и restore drill незавершёнными в Corporate pilot design.",
+        "docs/ROADMAP.md:60-64 оставляет support, SLA, backup и retention условием production.",
+        "db/runtime.ts:540-564 реализует DEMO delete/reseed, а не сохранение пользовательского recovery point."
+      ],
+      "proposed_change": "До pilot data load утвердить RPO/RTO/retention, реализовать encrypted access-separated backup и регулярно восстанавливать его в изолированный environment с schema/integrity и golden-read checks; хранить measured RTO и defects."
+    },
+    {
+      "finding_id": "RAF-OPS-003",
+      "position": "EXTEND",
+      "argument": "Telemetry должна измерять пользовательские critical paths, а не только общую доступность Worker. Пороговые значения нельзя выдумать до baseline и склада; сначала нужны безопасные signals, затем owner-approved SLO.",
+      "evidence": [
+        "docs/ROADMAP.md:51-64 не закрывает ежедневный разбор метрик, support и SLA.",
+        "docs/SECURITY.md:85-96 оставляет внешний notification/SIEM и другие pilot controls открытыми.",
+        "package.json:8-20 не содержит synthetic-monitor или load/telemetry verification scripts."
+      ],
+      "proposed_change": "Добавить redacted correlation IDs и SLIs для login/session, QR/scan, schedule mutation и reports; после baseline утвердить availability/p95/p99/error budgets, alerts и synthetic read-only journeys с release markers."
+    },
+    {
+      "finding_id": "RAF-OPS-004",
+      "position": "AGREE",
+      "argument": "Техническая наблюдаемость без владельца и полномочий остановить rollout не снижает время инцидента. Runbooks требуют упражнения: документ без доступного аккаунта, канала и recovery evidence не является операционной готовностью.",
+      "evidence": [
+        "docs/ROADMAP.md:39-49 не назначает завершённых Product/IT/Security/HR owners для pilot controls.",
+        "docs/ROADMAP.md:60-64 оставляет acceptance signatures, support regulation и SLA неопределёнными.",
+        "01-request.json требует отдельного явного заключения по складской операции и pilot gates."
+      ],
+      "proposed_change": "Подписать RACI/on-call по покрытию смены, внешние контакты и право stop/rollback; провести timed tabletop/game day для Worker rollback, D1 degradation, failed migration, lost scan response и security incident."
+    },
+    {
+      "finding_id": "RAF-ARCH-002",
+      "position": "AGREE",
+      "argument": "Runtime APP_MODE полезен как interlock, но не заменяет физическое разделение. Один ошибочный binding остаётся катастрофическим, если pilot artifact сохраняет seed/restore capabilities.",
+      "evidence": [
+        ".openai/hosting.json:1-5 описывает один project_id и один D1 binding DB.",
+        "db/runtime.ts:529-537 запускает DEMO initialization без pilot mode boundary.",
+        "app/api/demo/system/restore/route.ts:6-23 предоставляет destructive restore через тот же application surface."
+      ],
+      "proposed_change": "Pilot должен иметь отдельные project/database/credentials и artifact, в котором DEMO routes отсутствуют/404; startup проверяет immutable environment marker и binding identity и fail closed при несовпадении."
+    },
+    {
+      "finding_id": "RAF-DATA-001",
+      "position": "EXTEND",
+      "argument": "Migration chain и release recovery — одна последовательность операций, но production backup/DR остаётся отдельным finding. Перед migration нужен recovery point; откат приложения не должен подразумевать автоматический DDL rollback.",
+      "evidence": [
+        "db/runtime.ts:292-364 выполняет PRAGMA/ALTER на пользовательском runtime path.",
+        "db/runtime.ts:372-523 совмещает seed_version и seed mutations с initialization.",
+        "drizzle/meta/_journal.json:4-18 содержит только 0000 и 0001 в journal."
+      ],
+      "proposed_change": "Выбрать один ledger и отдельный locked/idempotent migration job; проверить production-like clone, interrupted retry и integrity. Явно решить forward-fix versus DB rollback и совместимость предыдущего Worker до release."
+    },
+    {
+      "finding_id": "RAF-OPS-001",
+      "position": "EXTEND",
+      "argument": "Непрерывность точки нельзя решать offline validation без нового Council Decision: DEC-004 требует сервер. Допустимы резервный канал, bounded wait, outcome lookup и утверждённый ручной процесс, но они должны исключать двойную выдачу.",
+      "evidence": [
+        "docs/DECISIONS.md:32-38 прямо запрещает offline выдачу.",
+        "app/page.tsx:1689-1707 выполняет scan fetch без bounded timeout/outcome lookup.",
+        "public/sw.js:23-45 не обслуживает API offline."
+      ],
+      "proposed_change": "Утвердить outage runbook: timeout, unknown outcome, lookup by operation id, duplicate-safe retry, spare device/network, escalation и post-event reconciliation. Любой manual fallback оформить отдельным Proposed Council Decision."
+    },
+    {
+      "finding_id": "RAF-OPS-005",
+      "position": "EXTEND",
+      "argument": "Safe DEMO reset не является backup/DR и не должен наследовать RPO/RTO acceptance RAF-OPS-002. Даже для DEMO delete-then-reseed требует maintenance fence или validated snapshot switch.",
+      "evidence": [
+        "db/runtime.ts:540-558 перечисляет destructive DELETE по operational tables.",
+        "db/runtime.ts:560-564 выполняет delete batch, сбрасывает module-global initialization и повторно seed-ит.",
+        "tests/v08-worker.integration.test.mjs:656-682 проверяет только успешный restore path, не failure/concurrency."
+      ],
+      "proposed_change": "Отключить route вне DEMO; в DEMO ввести generation/maintenance fence и fault/concurrency tests, предпочтительно готовить новый validated snapshot до cutover. Не использовать этот endpoint как pilot recovery."
+    },
+    {
+      "finding_id": "RAF-PERF-001",
+      "position": "EXTEND",
+      "argument": "Performance budget становится операционным только после указания workload, устройства, сети и business peak. Один общий threshold скроет различия между scan latency и тяжёлым export.",
+      "evidence": [
+        "docs/ROADMAP.md:35 оставляет performance budget и bundle analysis открытыми.",
+        "package.json:8-20 не содержит load/performance scripts.",
+        "playwright.config.ts:18-28 использует только Desktop Chrome и эмулированный Pixel 7."
+      ],
+      "proposed_change": "Operations утверждает отдельные SLO для scan, login, schedule и export, объёмы/конкуренцию и минимальное устройство; pre-pilot load смешивает scans, reads и report generation и публикует p50/p95/p99/error rate."
+    },
+    {
+      "finding_id": "RAF-QA-005",
+      "position": "EXTEND",
+      "argument": "Traceability должна включать не только tests, но и operational approvals, migration/backup state, runbook drill и точный promoted artifact. Иначе QA green не равен go/no-go.",
+      "evidence": [
+        "docs/TESTING.md:94-101 задаёт технический DoD, но не RPO/RTO, on-call или environment approval.",
+        "docs/ROADMAP.md:39-49 и 60-64 оставляет pilot owners, backup, support и SLA открытыми.",
+        ".github/workflows/build-sites.yml:6 допускает ручной workflow_dispatch."
+      ],
+      "proposed_change": "Pilot-entry matrix должна связать exact artifact digest с checks, environment/bindings, migration, restore drill, SLO dashboards, support RACI и подписанным go/no-go; незакрытое поле остаётся GAP, а не зелёным."
+    },
+    {
+      "finding_id": "RAF-PROD-001",
+      "position": "ALTERNATIVE",
+      "argument": "Без подтверждённой интеграции поставщика безопаснее не строить цифровой order lifecycle заранее. Честный manual handoff быстрее и операционно понятнее; полноценные статусы оправданы только при назначенном канале и владельце.",
+      "evidence": [
+        "app/page.tsx:1918 показывает блок «Заказ питания» и статус актуальности.",
+        "docs/PRODUCT_MAP.md:68 описывает download/журнал, но не supplier acknowledgement/delivery state.",
+        "RAF-PROD-001 acceptance допускает либо полный lifecycle, либо truthful manual handoff."
+      ],
+      "proposed_change": "Для первого пилота переименовать в «Рекомендация к заказу», зафиксировать cutoff, ответственного, канал отправки, подтверждение и ежедневную сверку. Digital draft→sent→confirmed→delivered вводить только после owner decision."
+    }
+  ]
+}

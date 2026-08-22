@@ -1,0 +1,403 @@
+{
+  "votes": [
+    {
+      "finding_id": "RAF-A11Y-001",
+      "decision": "APPROVED",
+      "confidence": 0.88,
+      "rationale": "Adversarial readiness review (accessibility/accessibility-dialog-popover-focus-lifecycle): The author accepted separate modal and non-modal overlay contracts, avoiding a universal focus trap that could create a new barrier. Evidence pointer: [ux-accessibility#5] app/page.tsx:409.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-A11Y-002",
+      "decision": "APPROVED",
+      "confidence": 0.86,
+      "rationale": "Adversarial readiness review (accessibility/accessibility-mobile-navigation-focus-order): The repository evidence supports this defect and its acceptance contract. Approval authorizes remediation only; it is not proof that DEMO or pilot is currently ready. Evidence pointer: [ux-accessibility#4] app/page.tsx:3520.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-A11Y-003",
+      "decision": "APPROVED",
+      "confidence": 0.88,
+      "rationale": "Adversarial readiness review (accessibility/accessibility-operator-dynamic-feedback): The author accepted keeping HID input focus while announcing and retaining results; this removes the proposed throughput regression. Evidence pointer: [ux-accessibility#6] app/page.tsx:1680.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-ARCH-001",
+      "decision": "APPROVED",
+      "confidence": 0.92,
+      "rationale": "Adversarial readiness review (architecture/architecture-transactional-unit-of-work): The repository evidence supports this defect and its acceptance contract. Approval authorizes remediation only; it is not proof that DEMO or pilot is currently ready. Evidence pointer: [software-architect#1] app/api/demo/requests/[id]/route.ts:99-104 сначала отдельным run() переводит change_request из pending.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-ARCH-002",
+      "decision": "APPROVED",
+      "confidence": 0.94,
+      "rationale": "Adversarial readiness review (architecture/architecture-demo-pilot-isolation): The revised author position closes the unsafe readiness claim: physical artifact/project/data isolation is first, and integration adapters appear only when an actual provider is chosen. Evidence pointer: [software-architect#3] worker/index.ts:29-45 без mode gate передаёт один и тот же Env приложению, а db/runtime.ts:529-537 при.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-ARCH-003",
+      "decision": "APPROVED",
+      "confidence": 0.94,
+      "rationale": "Adversarial readiness review (architecture/architecture-blob-storage-boundary): The author accepted conditional scope: arbitrary uploads are rejected in DEMO now, while blob scanning/quarantine is required only before untrusted upload or pilot use. Evidence pointer: [software-architect#6] app/components/DirectoryView.tsx:452-485 читает загруженные файлы через FileReader.readAsDataURL() и.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-AUDIT-001",
+      "decision": "APPROVED",
+      "confidence": 0.94,
+      "rationale": "Adversarial readiness review (compliance/audit-evidentiary-integrity): The revised position removes bespoke-chain overbuilding: truthful DEMO copy, atomic minimal outbox and retention/privacy design precede one managed append-only sink. Evidence pointer: [software-architect#4] db/runtime.ts:540-558 включает DELETE FROM audit_events в DEMO reset.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-BI-001",
+      "decision": "APPROVED",
+      "confidence": 0.92,
+      "rationale": "Adversarial readiness review (analytics/analytics-meal-demand): The repository evidence supports this defect and its acceptance contract. Approval authorizes remediation only; it is not proof that DEMO or pilot is currently ready. Evidence pointer: [data-bi-analyst#1] docs/BUSINESS_RULES.md:57.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-BI-002",
+      "decision": "APPROVED",
+      "confidence": 0.88,
+      "rationale": "Adversarial readiness review (analytics/analytics-report-reproducibility-lineage): The accepted compact report manifest/revision model gives traceability without a warehouse or indefinite detailed snapshots. Evidence pointer: [data-bi-analyst#4] docs/PRODUCT.md:55.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-BI-003",
+      "decision": "APPROVED",
+      "confidence": 0.86,
+      "rationale": "Adversarial readiness review (analytics/analytics-kpi-semantics): The repository evidence supports this defect and its acceptance contract. Approval authorizes remediation only; it is not proof that DEMO or pilot is currently ready. Evidence pointer: [data-bi-analyst#5] app/page.tsx:3376.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-BI-004",
+      "decision": "APPROVED",
+      "confidence": 0.86,
+      "rationale": "Adversarial readiness review (analytics/analytics-timesheet-reconciliation): The repository evidence supports this defect and its acceptance contract. Approval authorizes remediation only; it is not proof that DEMO or pilot is currently ready. Evidence pointer: [data-bi-analyst#6] lib/demo-reports.ts:471.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-DATA-001",
+      "decision": "APPROVED",
+      "confidence": 0.92,
+      "rationale": "Adversarial readiness review (database/data-schema-migration-lifecycle): The repository evidence supports this defect and its acceptance contract. Approval authorizes remediation only; it is not proof that DEMO or pilot is currently ready. Evidence pointer: [database-data-engineer#1] drizzle/meta/_journal.json:4-18 регистрирует только 0000_safe_thunderbird и 0001_strange_magus.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-DATA-002",
+      "decision": "APPROVED",
+      "confidence": 0.92,
+      "rationale": "Adversarial readiness review (database/data-pure-read-schedule-materialization): The repository evidence supports this defect and its acceptance contract. Approval authorizes remediation only; it is not proof that DEMO or pilot is currently ready. Evidence pointer: [database-data-engineer#2] app/api/demo/schedule/route.ts:4-11 обслуживает обычный GET через getDemoSchedule().",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-DATA-003",
+      "decision": "APPROVED",
+      "confidence": 0.88,
+      "rationale": "Adversarial readiness review (database/data-meal-reversal-invariant): The accepted split between immutable events and one active claim is smaller and more testable than mutating event history. Evidence pointer: [database-data-engineer#3] tests/v07-operations.test.mjs:32-37 проверяет лишь наличие строки cancel-issue в исходнике.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-DATA-004",
+      "decision": "APPROVED",
+      "confidence": 0.92,
+      "rationale": "Adversarial readiness review (database/data-historical-event-time-attribution): The repository evidence supports this defect and its acceptance contract. Approval authorizes remediation only; it is not proof that DEMO or pilot is currently ready. Evidence pointer: [database-data-engineer#5] docs/BUSINESS_RULES.md:30-37 требует, чтобы история до даты перевода оставалась связанной с исходной.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-DATA-005",
+      "decision": "APPROVED",
+      "confidence": 0.92,
+      "rationale": "Adversarial readiness review (database/data-report-export-completeness): The repository evidence supports this defect and its acceptance contract. Approval authorizes remediation only; it is not proof that DEMO or pilot is currently ready. Evidence pointer: [data-bi-analyst#2] lib/demo-reports.ts:363.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-FE-001",
+      "decision": "BACKLOG",
+      "confidence": 0.88,
+      "rationale": "Adversarial readiness review (frontend/frontend-client-boundaries-performance-budget): The author accepted incremental extraction only when a risky flow is touched; a standalone monolith rewrite has no measured benefit. Evidence pointer: [frontend-engineer#3] docs/ROADMAP.md:27-36 оставляет performance budget и bundle analysis невыполненными, поэтому влияние.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-PERF-001",
+      "decision": "EXPERIMENT",
+      "confidence": 0.9,
+      "rationale": "Adversarial readiness review (performance/Performance / bundle and load budgets): No supported-device workload or valid threshold exists yet; a bounded baseline/load experiment must precede any performance-readiness claim. Evidence pointer: [qa-experience-performance#4] docs/ROADMAP.md:27-36.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-IAM-001",
+      "decision": "NEEDS_RESEARCH",
+      "confidence": 0.95,
+      "rationale": "Adversarial readiness review (iam/iam-corporate-identity-lifecycle): The pilot gate is real, but IdP, HR authority, stable identifiers and deprovisioning SLA are still unknown; a generic implementation would guess the contract. Evidence pointer: [iam-specialist#1] docs/ROADMAP.md:39-45 оставляет SSO, provisioning/deprovisioning, MFA и kiosk/individual operator.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-IAM-002",
+      "decision": "APPROVED",
+      "confidence": 0.92,
+      "rationale": "Adversarial readiness review (authentication/iam-activation-recovery-race): The repository evidence supports this defect and its acceptance contract. Approval authorizes remediation only; it is not proof that DEMO or pilot is currently ready. Evidence pointer: [iam-specialist#2] lib/demo-auth.ts:263-280 сначала читает used_at и отдельно проверяет hash кода до начала записи.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-IAM-003",
+      "decision": "APPROVED",
+      "confidence": 0.92,
+      "rationale": "Adversarial readiness review (authentication/iam-login-abuse-throttling): The repository evidence supports this defect and its acceptance contract. Approval authorizes remediation only; it is not proof that DEMO or pilot is currently ready. Evidence pointer: [iam-specialist#3] lib/demo-auth.ts:205-216 вычисляет failedLoginCount в JavaScript из ранее прочитанного.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-IAM-004",
+      "decision": "APPROVED",
+      "confidence": 0.92,
+      "rationale": "Adversarial readiness review (authentication/iam-logout-session-revocation-boundary): The repository evidence supports this defect and its acceptance contract. Approval authorizes remediation only; it is not proof that DEMO or pilot is currently ready. Evidence pointer: [iam-specialist#4] lib/demo-auth.ts:382-388 показывает, что фактический logout зависит от успешного UPDATE.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-IAM-005",
+      "decision": "APPROVED",
+      "confidence": 0.94,
+      "rationale": "Adversarial readiness review (authorization/iam-privileged-step-up-session-boundary): The author accepted the challenge: approve technical step-up and version invalidation, while auth age, dual approval and break-glass remain an owner policy matrix. Evidence pointer: [iam-specialist#5] db/schema.ts:85-100 хранит session expiry/device/revocation, но не auth_time, acr/amr.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-IAM-006",
+      "decision": "APPROVED",
+      "confidence": 0.92,
+      "rationale": "Adversarial readiness review (authorization/iam-role-grant-integrity): The repository evidence supports this defect and its acceptance contract. Approval authorizes remediation only; it is not proof that DEMO or pilot is currently ready. Evidence pointer: [iam-specialist#6] db/schema.ts:59-73 имеет лишь неуникальные индексы по accountId и teamId; уникального ключа для.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-LEG-001",
+      "decision": "NEEDS_RESEARCH",
+      "confidence": 0.95,
+      "rationale": "Adversarial readiness review (legal/legal-employment-timekeeping-status): The misleading label is evidenced, but official/payroll status, governing policy and dispute source remain unresolved; only interim non-official labelling is safe. Evidence pointer: [legal-compliance#2] app/page.tsx:288-301.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-OPS-001",
+      "decision": "OWNER_DECISION",
+      "confidence": 0.97,
+      "rationale": "Adversarial readiness review (operations/operations-point-of-service-continuity): Lost-response/idempotent recovery is mandatory, but manual fallback and individual-versus-kiosk operation change an accepted decision and require an owner. Evidence pointer: [product-manager#2] docs/CONTRADICTIONS.md:13.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-OPS-002",
+      "decision": "APPROVED",
+      "confidence": 0.94,
+      "rationale": "Adversarial readiness review (reliability/operations-backup-disaster-recovery): The author accepted that only an isolated measured restore drill closes the risk; a configured backup or DEMO reset is not evidence. Evidence pointer: [operations-release#4] docs/ROADMAP.md:60-64.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-OPS-005",
+      "decision": "APPROVED",
+      "confidence": 0.86,
+      "rationale": "Adversarial readiness review (reliability/Operations / safe DEMO restore): The repository evidence supports this defect and its acceptance contract. Approval authorizes remediation only; it is not proof that DEMO or pilot is currently ready. Evidence pointer: [software-architect#5] tests/v08-worker.integration.test.mjs:656-682 проверяет только успешный happy path и роли, но не сбой.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-OPS-003",
+      "decision": "EXPERIMENT",
+      "confidence": 0.9,
+      "rationale": "Adversarial readiness review (operations/operations-observability-slo-alerting): The gap is credible, but the correct SLO/alert targets need a small four-journey telemetry baseline before broader rollout. Evidence pointer: [operations-release#5] docs/ROADMAP.md:51-64.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-OPS-004",
+      "decision": "APPROVED",
+      "confidence": 0.92,
+      "rationale": "Adversarial readiness review (operations/operations-incident-response-support): The repository evidence supports this defect and its acceptance contract. Approval authorizes remediation only; it is not proof that DEMO or pilot is currently ready. Evidence pointer: [operations-release#6] docs/ROADMAP.md:60-64.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-PRIV-001",
+      "decision": "APPROVED",
+      "confidence": 0.92,
+      "rationale": "Adversarial readiness review (privacy/privacy-synthetic-demo-input-boundary): The repository evidence supports this defect and its acceptance contract. Approval authorizes remediation only; it is not proof that DEMO or pilot is currently ready. Evidence pointer: [privacy-specialist#1] docs/DECISIONS.md:5-12 запрещает DEMO принимать реальные ФИО, телефоны, номера, фото, графики и журналы.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-PRIV-002",
+      "decision": "NEEDS_RESEARCH",
+      "confidence": 0.95,
+      "rationale": "Adversarial readiness review (privacy/privacy-data-inventory-processing-governance): Jurisdiction, legal basis, controller/processor and employee-monitoring assessment remain missing; readiness cannot be inferred from a data map template. Evidence pointer: [privacy-specialist#2] docs/SECURITY.md:70-75 описывает лишь общий запрет и прямо откладывает классификацию, правовое.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-PRIV-003",
+      "decision": "APPROVED",
+      "confidence": 0.92,
+      "rationale": "Adversarial readiness review (privacy/privacy-field-level-least-privilege): The repository evidence supports this defect and its acceptance contract. Approval authorizes remediation only; it is not proof that DEMO or pilot is currently ready. Evidence pointer: [privacy-specialist#3] docs/CONTRADICTIONS.md:12 признаёт, что manager видит весь склад, а модель зон ещё не создана и.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-PRIV-004",
+      "decision": "NEEDS_RESEARCH",
+      "confidence": 0.95,
+      "rationale": "Adversarial readiness review (privacy/privacy-identifiable-monitoring-export-controls): Aggregate-by-default is safe now, but identifiable monitoring export requires researched purpose, recipient and legal/privacy basis. Evidence pointer: [privacy-specialist#4] lib/demo-reports.ts:299-375 выбирает и экспортирует по каждому meal event табельный код, ФИО, команду.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-PRIV-005",
+      "decision": "NEEDS_RESEARCH",
+      "confidence": 0.95,
+      "rationale": "Adversarial readiness review (privacy/privacy-retention-deletion-rights-lifecycle): A retention workflow is needed, but periods, holds and rights exceptions are dataset- and jurisdiction-specific and must not be invented. Evidence pointer: [privacy-specialist#5] docs/API.md:8-75 описывает auth, profile, schedule, meal, directory, report и audit endpoints, но не.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-PROD-001",
+      "decision": "OWNER_DECISION",
+      "confidence": 0.97,
+      "rationale": "Adversarial readiness review (product/product-meal-order-service): The product currently overclaims an order; the owner must select a truthful manual handoff or a real supplier acknowledgement lifecycle. Evidence pointer: [product-manager#1] app/page.tsx:1918.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-PROD-002",
+      "decision": "OWNER_DECISION",
+      "confidence": 0.97,
+      "rationale": "Adversarial readiness review (product/product-pilot-outcomes-governance): A pilot cannot claim success without an accountable owner and thresholds; those values must be signed by the owner, not invented by reviewers. Evidence pointer: [product-manager#4] docs/ROADMAP.md:41.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-PROD-003",
+      "decision": "APPROVED",
+      "confidence": 0.92,
+      "rationale": "Adversarial readiness review (product/product-truthful-demo-readiness-language): The repository evidence supports this defect and its acceptance contract. Approval authorizes remediation only; it is not proof that DEMO or pilot is currently ready. Evidence pointer: [product-manager#5] db/demo-seed.ts:65.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-PROD-004",
+      "decision": "OWNER_DECISION",
+      "confidence": 0.97,
+      "rationale": "Adversarial readiness review (product/product-workforce-source-of-truth): The technical risk is clear, but authoritative systems, effective dates and conflict rules are business-owner choices before adapters can enforce them. Evidence pointer: [product-manager#3] docs/PRODUCT.md:12.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-PROD-005",
+      "decision": "APPROVED",
+      "confidence": 0.94,
+      "rationale": "Adversarial readiness review (product/product-pilot-qualification-dependencies): The author reduced this to a P2 dependency index; approve that lightweight sequencing aid, not a duplicate readiness blocker. Evidence pointer: [product-manager#6] docs/CONTRADICTIONS.md:18.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-QA-001",
+      "decision": "OWNER_DECISION",
+      "confidence": 0.97,
+      "rationale": "Adversarial readiness review (qa/qa-deterministic-calendar-fixtures): The wall-clock coupling is evidenced, but 12-versus-13 directory semantics are owner-owned; changing the assertion first would manufacture green evidence. Evidence pointer: [qa-lead#1] app/api/demo/directory/route.ts:17-27 берёт new Date() и скрывает записи с valid_until <= now.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-QA-002",
+      "decision": "APPROVED",
+      "confidence": 0.92,
+      "rationale": "Adversarial readiness review (qa/qa-integration-test-isolation): The repository evidence supports this defect and its acceptance contract. Approval authorizes remediation only; it is not proof that DEMO or pilot is currently ready. Evidence pointer: [qa-lead#2] Фактический failure расположен на tests/v08-worker.integration.test.mjs:159, поэтому assertions после.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-QA-003",
+      "decision": "APPROVED",
+      "confidence": 0.92,
+      "rationale": "Adversarial readiness review (qa/qa-behavioral-control-coverage): The repository evidence supports this defect and its acceptance contract. Approval authorizes remediation only; it is not proof that DEMO or pilot is currently ready. Evidence pointer: [qa-lead#3] tests/v14-transfers.test.mjs:5-25 принимает наличие строк DELETE/UPDATE/canDecide за проверку.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-QA-004",
+      "decision": "APPROVED",
+      "confidence": 0.94,
+      "rationale": "Adversarial readiness review (qa/qa-risk-based-end-to-end-journeys): The author accepted a small genuine UI risk set first; approval does not authorize an exhaustive brittle role-combination suite. Evidence pointer: [qa-lead#4] playwright.config.ts:18-28 запускает только Chromium Desktop и один Pixel 7 profile.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-QA-005",
+      "decision": "APPROVED",
+      "confidence": 0.94,
+      "rationale": "Adversarial readiness review (qa/qa-readiness-requirement-evidence-traceability): The accepted machine-checkable trace manifest binds claims to SHA/artifact/environment and prevents a spreadsheet from becoming readiness theatre. Evidence pointer: [qa-lead#6] tests/v11-pilot-readiness.test.mjs:5-18 под названием pilot readiness проверяет только наличие.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-QA-006",
+      "decision": "OWNER_DECISION",
+      "confidence": 0.97,
+      "rationale": "Adversarial readiness review (qa/qa-cross-browser-responsive-visual): Chrome-only DEMO may be declared honestly, but the corporate browser/device/scanner/printer matrix is an owner choice before pilot testing. Evidence pointer: [qa-experience-performance#5] .github/workflows/quality.yml:32-48.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-QA-007",
+      "decision": "APPROVED",
+      "confidence": 0.92,
+      "rationale": "Adversarial readiness review (qa/qa-accessibility-execution-evidence): The repository evidence supports this defect and its acceptance contract. Approval authorizes remediation only; it is not proof that DEMO or pilot is currently ready. Evidence pointer: [qa-experience-performance#6] package.json:30-50.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-REL-001",
+      "decision": "APPROVED",
+      "confidence": 0.94,
+      "rationale": "Adversarial readiness review (reliability/release-immutable-artifact-promotion): The author accepted exact-byte promotion and rollback rehearsal; approval is for enforcement, not a descriptive manifest or rebuild-at-deploy. Evidence pointer: [operations-release#1] .openai/hosting.json:1-5.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-SEC-001",
+      "decision": "APPROVED",
+      "confidence": 0.86,
+      "rationale": "Adversarial readiness review (security/web-security-csp-browser-containment): The repository evidence supports this defect and its acceptance contract. Approval authorizes remediation only; it is not proof that DEMO or pilot is currently ready. Evidence pointer: [application-security#6] next.config.ts:1-7 не добавляет environment-specific headers или nonce на уровне приложения.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-SIM-001",
+      "decision": "APPROVED",
+      "confidence": 0.92,
+      "rationale": "Adversarial readiness review (engineering/simplicity-meal-qr-domain-service): The repository evidence supports this defect and its acceptance contract. Approval authorizes remediation only; it is not proof that DEMO or pilot is currently ready. Evidence pointer: [simplicity-advocate#3] app/api/demo/meals/team/route.ts:303-333 содержит третий локальный путь: отменяет выдачу и вручную.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-SIM-002",
+      "decision": "BACKLOG",
+      "confidence": 0.88,
+      "rationale": "Adversarial readiness review (engineering/simplicity-runtime-api-contracts): The accepted remedy is one narrow runtime-contract module for critical auth/schedule/meal boundaries, not platform-wide schemas or codegen. Evidence pointer: [simplicity-advocate#5] docs/ROADMAP.md:33 прямо оставляет API contract schemas невыполненным quality gate.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-UI-001",
+      "decision": "APPROVED",
+      "confidence": 0.94,
+      "rationale": "Adversarial readiness review (ui/ui-typography-contrast-focus-touch): The author narrowed severity to measured critical-journey harm and removed a universal font-size rule; approve measurable contrast/focus/target fixes only. Evidence pointer: [ui-design-system#1] app/globals.css:31 и app/globals.css:51 задают общий 3px focus-outline через полупрозрачный --focus; на.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-UI-002",
+      "decision": "APPROVED",
+      "confidence": 0.92,
+      "rationale": "Adversarial readiness review (ui/ui-critical-action-error-prevention): The repository evidence supports this defect and its acceptance contract. Approval authorizes remediation only; it is not proof that DEMO or pilot is currently ready. Evidence pointer: [ux-accessibility#1] app/page.tsx:1878.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-UI-003",
+      "decision": "BACKLOG",
+      "confidence": 0.88,
+      "rationale": "Adversarial readiness review (ui/ui-design-system-css-token-governance): The accepted remedy preserves the current visual identity and mechanically removes undefined tokens/duplicates after the required Council Decision. Evidence pointer: [ui-design-system#5] app/globals.css:1260 использует var(--text-muted), которого нет среди токенов app/globals.css:3-38.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-UX-001",
+      "decision": "APPROVED",
+      "confidence": 0.92,
+      "rationale": "Adversarial readiness review (ux/ux-async-data-state-recovery): The repository evidence supports this defect and its acceptance contract. Approval authorizes remediation only; it is not proof that DEMO or pilot is currently ready. Evidence pointer: [ux-architect#2] app/page.tsx:3360.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-UX-002",
+      "decision": "EXPERIMENT",
+      "confidence": 0.9,
+      "rationale": "Adversarial readiness review (ux/ux-mobile-role-navigation-responsive-tasks): Horizontal discovery/touch friction is evidenced, but exact per-role navigation needs a bounded task-priority prototype and user evidence. Evidence pointer: [ux-architect#4] app/page.tsx:293.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-UX-003",
+      "decision": "OWNER_DECISION",
+      "confidence": 0.97,
+      "rationale": "Adversarial readiness review (ux/ux-operator-session-integrity): Post-Finish scan authorization is unsafe, but logout versus a separate kiosk work-session is an owner decision; both require a server-side gate. Evidence pointer: [ux-architect#1] app/page.tsx:279.",
+      "blocker": false
+    }
+  ]
+}

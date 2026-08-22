@@ -1,0 +1,154 @@
+{
+  "responses": [
+    {
+      "finding_id": "RAF-AUDIT-001",
+      "position": "EXTEND",
+      "argument": "P1 корректен, но юридическая доказательность не возникает только из WORM/hash-chain. Нужны утверждённые purpose, authenticity controls, access, retention, correction/context и применимая юрисдикция.",
+      "evidence": [
+        "db/runtime.ts:540-558 — DEMO reset удаляет audit_events.",
+        "docs/API.md:68-75 — текущий audit/export contract не описывает integrity/retention."
+      ],
+      "proposed_change": "До слова «неизменяемый» использовать точную copy. Для pilot утвердить event scope, retention/legal hold, access and chain-of-custody; atomic source event и gap evidence обязательны."
+    },
+    {
+      "finding_id": "RAF-LEG-001",
+      "position": "AGREE",
+      "argument": "Это текущий P1 representation risk: «табель» и соответствующая выгрузка могут быть восприняты как официальный учёт/payroll при отсутствии решения об источнике, сверке и dispute.",
+      "evidence": [
+        "app/page.tsx:288-301 — раздел назван «График и табель».",
+        "app/page.tsx:3189-3193 — предлагается «Табель за период»."
+      ],
+      "proposed_change": "Немедленно переименовать/маркировать как synthetic operational preview, включая filename/header/metadata. Official use разрешить только после signed HR/Legal/Product decision о source, reconciliation, correction и dispute."
+    },
+    {
+      "finding_id": "RAF-PRIV-002",
+      "position": "AGREE",
+      "argument": "Без юрисдикции, legal basis, controller/processor и employee-monitoring assessment нельзя подтвердить допустимость pilot processing. Это research/approval gate, а не место для предположения нормы.",
+      "evidence": [
+        "docs/SECURITY.md:70-75 — classification и legal basis отложены.",
+        "docs/ROADMAP.md:39-49 — HR/ПДн/Legal owners не утверждены."
+      ],
+      "proposed_change": "До real data получить подписанный processing register и assessment по каждому field/export/recipient; неизвестная юрисдикция или basis сохраняется как NEEDS_RESEARCH и блокирует соответствующий dataset."
+    },
+    {
+      "finding_id": "RAF-PRIV-004",
+      "position": "EXTEND",
+      "argument": "Identifiable meal/time exports могут затрагивать трудовые решения и договорные получатели; permission и DLP недостаточны без доказанной цели, прозрачности и ограничений повторного использования.",
+      "evidence": [
+        "lib/demo-reports.ts:299-375 — export включает идентификаторы и точные meal events.",
+        "docs/ROADMAP.md:60-65 — правовой статус питания открыт."
+      ],
+      "proposed_change": "Агрегаты default; named export требует утверждённый use case, recipient, period/scope, notice/consultation where applicable, expiry и запрет secondary use; решение фиксируется до pilot."
+    },
+    {
+      "finding_id": "RAF-PRIV-005",
+      "position": "EXTEND",
+      "argument": "Retention нельзя определить одной цифрой для всех данных. Official timekeeping, security audit, meal operations, exports и backups имеют разные purposes, dispute windows и legal holds, которые зависят от юрисдикции.",
+      "evidence": [
+        "docs/API.md:8-75 — deletion/rights lifecycle не описан.",
+        "docs/SECURITY.md:94-98 — audit retention и backup unresolved."
+      ],
+      "proposed_change": "Утвердить dataset-by-purpose matrix с trigger, period, hold, deletion/anonymization и rights exceptions; тестировать primary, history, audit, exports и backups."
+    },
+    {
+      "finding_id": "RAF-ARCH-002",
+      "position": "EXTEND",
+      "argument": "Физическая изоляция необходима, но pilot gate также требует формального разрешения real-data processing; технически отдельный contour не делает обработку законной.",
+      "evidence": [
+        "worker/index.ts:29-45 — current runtime не имеет mode gate.",
+        "01-request.json запрещает real data до отдельного pilot contour и ИБ/правового согласования."
+      ],
+      "proposed_change": "Block-3 acceptance добавить signed Product/HR/Legal/Privacy/ИБ approvals и processing-register version; artifact должен fail closed без них, а manifest не содержит ПДн."
+    },
+    {
+      "finding_id": "RAF-PRIV-001",
+      "position": "AGREE",
+      "argument": "Accepted DEC-001 уже запрещает real data в DEMO; возможность ввода real-like phone/free text — текущая compliance nonconformance.",
+      "evidence": [
+        "docs/DECISIONS.md:5-12 — запрет real employee data в DEMO.",
+        "app/page.tsx:2447-2461 — доступно редактирование phone."
+      ],
+      "proposed_change": "Исправить до дальнейших демонстраций: synthetic allowlist, structured values, notice и documented scan/incident handling для всех stored/exported copies."
+    },
+    {
+      "finding_id": "RAF-PRIV-003",
+      "position": "EXTEND",
+      "argument": "Need-to-know и purpose limitation должны быть отражены в server permissions и organizational scope; широкая роль schedule-reader не является правовым обоснованием доступа к HR/contact/meal fields.",
+      "evidence": [
+        "app/api/demo/employees/route.ts:68-91 — один DTO раскрывает несколько категорий данных.",
+        "docs/CONTRADICTIONS.md:12 — zone/manager scope не решён."
+      ],
+      "proposed_change": "Утвердить role-purpose matrix with data owner; API field snapshots и access review доказывают minimum disclosure по команде/зоне/объекту."
+    },
+    {
+      "finding_id": "RAF-PROD-001",
+      "position": "ALTERNATIVE",
+      "argument": "До подтверждённого supplier contract нельзя представлять рекомендацию как совершённый заказ. Наименее рискованный путь — честный manual handoff; цифровой lifecycle требует договорных статусов, ответственности и доказательства acknowledgement.",
+      "evidence": [
+        "app/page.tsx:1918 — карточка называется «Заказ питания» и «Актуально».",
+        "docs/PRODUCT_MAP.md:68 — supplier submit/ack lifecycle не описан."
+      ],
+      "proposed_change": "Owner выбирает: переименовать в recommendation и описать cutoff/channel/ack/acceptance, либо отдельно согласовать digital order statuses, authority, amendment/cancellation и supplier evidence."
+    },
+    {
+      "finding_id": "RAF-PROD-004",
+      "position": "EXTEND",
+      "argument": "Source-of-truth contract должен содержать correction and dispute rights, legal status каждой системы и ответственность за конфликт; техническая authority без этого может закрепить неверные кадровые данные.",
+      "evidence": [
+        "docs/PRODUCT.md:12 — отсутствует единая версия schedule/data.",
+        "Нормализованный finding оставляет effective-date/conflict owner нерешёнными."
+      ],
+      "proposed_change": "Signed matrix включает system of record, legal/operational status, write-back authority, effective date, correction/dispute, reconciliation и accountable owner."
+    },
+    {
+      "finding_id": "RAF-IAM-001",
+      "position": "EXTEND",
+      "argument": "Identity lifecycle требует не только SSO mapping, но и формального основания/полномочий на role assignment, deprovisioning SLA и evidence of access review, особенно для shared/kiosk operators.",
+      "evidence": [
+        "docs/ROADMAP.md:39-45 — SSO/deprovisioning/kiosk policy не реализованы.",
+        "docs/CONTRADICTIONS.md:18-24 — IdP/HR decisions открыты."
+      ],
+      "proposed_change": "До pilot утвердить accountable identity owner, group-to-role policy, joiner/mover/leaver SLA, periodic access review и individual-versus-kiosk attribution contract."
+    },
+    {
+      "finding_id": "RAF-DATA-005",
+      "position": "EXTEND",
+      "argument": "Для audit/DSAR/operational evidence разрешённый export должен быть полным, но полнота не отменяет minimization и access scope. Тихая truncation и unrestricted dump одинаково неприемлемы.",
+      "evidence": [
+        "lib/demo-reports.ts:299-310 — LIMIT 300.",
+        "lib/demo-reports.ts:363 — export использует обрезанный набор."
+      ],
+      "proposed_change": "Сначала authorize lawful purpose/fields/scope/cutoff, затем гарантировать full export внутри него; manifest показывает counts, classification, recipient and correction contact."
+    },
+    {
+      "finding_id": "RAF-OPS-002",
+      "position": "EXTEND",
+      "argument": "Backup design должен учитывать применимые localization/transfer, processor contract, encryption access, retention and deletion. Restore drill не должен создавать неучтённый новый recipient/contour.",
+      "evidence": [
+        "docs/ROADMAP.md:39-49 — encrypted backup/restore остаётся pilot design.",
+        "Legal research question в canonical record оставляет recipients/storage/localization нерешёнными."
+      ],
+      "proposed_change": "До backup with real data записать approved location/processors/access/retention/hold. Restore выполняется в authorized isolated contour и оставляет deletion/audit evidence."
+    },
+    {
+      "finding_id": "RAF-REL-001",
+      "position": "EXTEND",
+      "argument": "Immutable release provenance должна включать approvals and policy versions, но не personal data. Технический зелёный SHA не заменяет юридический pilot entry.",
+      "evidence": [
+        ".openai/hosting.json:1-5 — environment separation не описана.",
+        "RAF-ARCH-002 и RAF-PRIV-002 остаются pilot gates."
+      ],
+      "proposed_change": "Manifest хранит commit/artifact/environment plus processing-register and approval IDs/hashes; promotion real-data contour блокируется при missing/expired approval."
+    },
+    {
+      "finding_id": "RAF-QA-005",
+      "position": "AGREE",
+      "argument": "Traceability нужна для доказательства, какое обязательное DEC/правовое условие выполнено на конкретном SHA и кто принял остаточный риск; число тестов этого не показывает.",
+      "evidence": [
+        "tests/v11-pilot-readiness.test.mjs:5-18 — pilot readiness проверяет ограниченное наличие файлов/строк.",
+        "03-findings.json сохраняет отдельные DEMO exit и pilot entry gates."
+      ],
+      "proposed_change": "Matrix включает DEC/privacy/legal/HR approvals, evidence URL+SHA, owner, expiry and GAP. Missing jurisdiction/basis/retention остаётся явным NEEDS_RESEARCH, не зелёным тестом."
+    }
+  ]
+}

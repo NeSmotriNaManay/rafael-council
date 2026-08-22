@@ -1,0 +1,154 @@
+{
+  "responses": [
+    {
+      "finding_id": "RAF-ARCH-001",
+      "position": "EXTEND",
+      "argument": "P1 подтверждён, но unit-of-work должен охватывать не только D1 batch: внешняя доставка аудита/уведомления требует transactional outbox, идемпотентного consumer и явного reconciliation. Иначе атомарность заканчивается на границе базы.",
+      "evidence": [
+        "app/api/demo/requests/[id]/route.ts:99-104 — решение заявки и последующие эффекты выполняются раздельно.",
+        "lib/demo-meals.ts:474-523 — claim выполняется в batch, а meal.issued записывается отдельно."
+      ],
+      "proposed_change": "Оставить в block-2; добавить acceptance на повторную доставку outbox, idempotency key, crash-after-commit и доказательство отсутствия доменного состояния без соответствующего outbox event."
+    },
+    {
+      "finding_id": "RAF-ARCH-002",
+      "position": "AGREE",
+      "argument": "Это P1 pilot gate. Runtime seam полезен для композиции, но не является security boundary: принятая нормализация правильно сохраняет отдельные artifacts, projects, credentials и data planes.",
+      "evidence": [
+        "worker/index.ts:29-45 — один Env передаётся приложению без mode gate.",
+        "Нормализованное tension прямо фиксирует, что APP_MODE не заменяет физическую изоляцию."
+      ],
+      "proposed_change": "Сделать block-3 зависимым от записанного deployment invariant: pilot artifact не содержит DEMO routes/adapters, а binding allowlist проверяется до запуска; APP_MODE оставить вторым fail-closed interlock."
+    },
+    {
+      "finding_id": "RAF-ARCH-003",
+      "position": "CHALLENGE",
+      "argument": "Проблема доказана, но P1 следует привязать к включению пользовательских загрузок или пилоту. Для текущего synthetic DEMO без недоверенных uploads это не должно вытеснять P1 целостности из block-2.",
+      "evidence": [
+        "app/components/DirectoryView.tsx:452-485 — FileReader.readAsDataURL формирует тела для хранения.",
+        "docs/SECURITY.md:95 — object storage и malware scanning уже отмечены как pilot P1."
+      ],
+      "proposed_change": "Сохранить finding P1 как pilot gate в block-6; для DEMO принять узкий interlock: только встроенные synthetic assets и запрет произвольных uploads. Blob/quarantine внедрять до первого недоверенного файла."
+    },
+    {
+      "finding_id": "RAF-AUDIT-001",
+      "position": "EXTEND",
+      "argument": "Append-only sink не исправит отсутствующее исходное событие. RAF-AUDIT-001 зависит от RAF-ARCH-001, а его retention и payload должны быть согласованы с privacy/legal до WORM, иначе получится неизменяемое избыточное ПДн.",
+      "evidence": [
+        "db/runtime.ts:540-558 — DEMO reset удаляет audit_events.",
+        "docs/API.md:68-75 — контракт чтения/CSV не доказывает целостность."
+      ],
+      "proposed_change": "В block-3 добавить prerequisites: атомарный outbox из block-2 и утверждённая event schema/retention. Acceptance: gap detection начинается с доменного commit, payload минимизирован, delivery lag наблюдаем."
+    },
+    {
+      "finding_id": "RAF-DATA-001",
+      "position": "AGREE",
+      "argument": "Несколько источников схемы и runtime DDL делают rollback приложения недостоверным; это P1 архитектурной эволюции.",
+      "evidence": [
+        "drizzle/meta/_journal.json:4-18 — journal содержит не всю фактическую эволюцию.",
+        "Канонический finding фиксирует конфликт ordinal 0002 и runtime DDL вне ledger."
+      ],
+      "proposed_change": "Оставить в block-6, но поставить перед ним RAF-OPS-002 и связать с RAF-REL-001: backup recovery point, один migration artifact, schema compatibility check и forward-fix rehearsal на том же release digest."
+    },
+    {
+      "finding_id": "RAF-OPS-005",
+      "position": "AGREE",
+      "argument": "P2 для текущего DEMO корректен и не должен сливаться с production DR. Но endpoint должен быть физически недоступен пилоту независимо от качества DEMO fence.",
+      "evidence": [
+        "db/runtime.ts:540-564 — delete batch и последующий reseed разделены.",
+        "tests/v08-worker.integration.test.mjs:656-682 — проверен happy path, но не crash/concurrency."
+      ],
+      "proposed_change": "Оставить immediate DEMO block: maintenance generation fence и fault injection. Pilot acceptance наследовать из RAF-ARCH-002: route отсутствует/404, а не только проверяет runtime flag."
+    },
+    {
+      "finding_id": "RAF-DATA-002",
+      "position": "AGREE",
+      "argument": "Side effects в GET нарушают архитектурную границу command/query и способны отменять подтверждённое состояние; это текущий P1, а не только pilot gap.",
+      "evidence": [
+        "app/api/demo/schedule/route.ts:4-11 — GET вызывает getDemoSchedule.",
+        "lib/demo-reports.ts:93-99 — чтение отчёта материализует месяцы."
+      ],
+      "proposed_change": "Сделать первым изменением block-2. Acceptance дополнить SQL write counter: одинаковые GET до/после manual override дают ноль mutations и одинаковую версию данных."
+    },
+    {
+      "finding_id": "RAF-DATA-004",
+      "position": "EXTEND",
+      "argument": "Effective-dated model нужен, но его нельзя спроектировать до решения о field authority и effective-date semantics. Иначе снимки закрепят неверный источник истины.",
+      "evidence": [
+        "docs/BUSINESS_RULES.md:30-37 — история до перевода должна оставаться у исходной команды.",
+        "Канонический RAF-PROD-004 оставляет authority/conflict policy нерешёнными."
+      ],
+      "proposed_change": "Перед реализацией RAF-DATA-004 потребовать owner decision RAF-PROD-004; затем проверить event-time scope, late-arriving HR corrections и неизменность закрытых отчётных периодов."
+    },
+    {
+      "finding_id": "RAF-OPS-001",
+      "position": "EXTEND",
+      "argument": "Continuity должна сохранять DEC-004: offline authorization нельзя молча добавить. Архитектурно достаточны idempotent scan, bounded timeout и authoritative outcome lookup; manual fallback — отдельная операционная альтернатива.",
+      "evidence": [
+        "app/pwa-client.tsx:52-58 — offline banner подтверждает недоступность scan до сети.",
+        "Сохранённое tension фиксирует, что controlled manual fallback требует отдельного решения."
+      ],
+      "proposed_change": "В block-4 разделить обязательный online-recovery contract и Proposed Council Decision о ручном fallback. Проверить lost response/retry по одному operation id без двойной выдачи."
+    },
+    {
+      "finding_id": "RAF-OPS-002",
+      "position": "AGREE",
+      "argument": "Backup без изолированного restore proof не является recovery capability. Это обязательная зависимость миграций и допуска реальных данных.",
+      "evidence": [
+        "docs/ROADMAP.md:39-49 — encrypted backup и restore drill остаются незавершённым pilot design.",
+        "docs/ROADMAP.md:60-64 — backup/retention остаются условием production."
+      ],
+      "proposed_change": "Поставить restore drill до первого production-like migration. Manifest должен записывать backup id, schema version, artifact digest, measured RPO/RTO и golden reads."
+    },
+    {
+      "finding_id": "RAF-OPS-003",
+      "position": "EXTEND",
+      "argument": "Наблюдаемость должна следовать критическим failure modes, а не собирать общий поток логов. Нужны отдельные SLI для auth, mutation, scan и outbox delivery.",
+      "evidence": [
+        "docs/ROADMAP.md:51-64 — support/SLA и ежедневный разбор метрик не реализованы.",
+        "docs/SECURITY.md:85-96 — SIEM и внешний канал уведомления остаются pilot риском."
+      ],
+      "proposed_change": "В block-6 связать SLI с RAF-ARCH-001, RAF-IAM-004 и RAF-OPS-001; acceptance включает корреляцию domain commit→outbox→sink и синтетический lost-response scan."
+    },
+    {
+      "finding_id": "RAF-OPS-004",
+      "position": "AGREE",
+      "argument": "Runbooks и полномочия — часть reliability architecture: технический rollback бесполезен без владельца, права остановки rollout и внешнего канала.",
+      "evidence": [
+        "docs/ROADMAP.md:60-64 — support regulation и SLA не определены.",
+        "docs/ROADMAP.md:39-49 — владельцы IT/ИБ/HR/ПДн не назначены."
+      ],
+      "proposed_change": "Оставить block-6, но провести tabletop до pilot entry; сценарии должны включать failed migration, D1 degradation, leaked session и недоступную точку питания."
+    },
+    {
+      "finding_id": "RAF-REL-001",
+      "position": "EXTEND",
+      "argument": "Immutable application artifact недостаточен: архитектурный release unit включает migrations, environment bindings и policy/config fingerprints.",
+      "evidence": [
+        ".openai/hosting.json:1-5 — описан один project_id и один DB binding без среды.",
+        ".github/workflows/quality.yml:18-43 — quality jobs не доказывают promotion тех же bytes."
+      ],
+      "proposed_change": "Release manifest должен включать artifact hash, migration ledger hash, binding allowlist, APP_MODE marker и rollback/forward target; promotion запрещается при несовпадении любого fingerprint."
+    },
+    {
+      "finding_id": "RAF-PERF-001",
+      "position": "EXTEND",
+      "argument": "P1 оправдан как pilot capacity gate, но не как доказанный текущий slowdown. Бюджеты должны исходить из реальной точки питания и объёма, а не из произвольных web defaults.",
+      "evidence": [
+        "package.json:8-20 — отсутствуют performance/load scripts.",
+        "docs/ROADMAP.md:27-36 — performance budget остаётся незавершённым gate."
+      ],
+      "proposed_change": "Сохранить P1 pilot gate; до оптимизации получить owner volumes и SLO, затем измерить cold/warm и concurrency. Не связывать автоматическое исправление с полным frontend rewrite."
+    },
+    {
+      "finding_id": "RAF-SIM-001",
+      "position": "AGREE",
+      "argument": "Единые доменные команды — минимальная архитектурная мера, необходимая для атомарности и одинаковых QR/meal invariants, без переписывания UI/API.",
+      "evidence": [
+        "app/api/demo/meals/team/route.ts:303-333 — route содержит отдельный mutation path.",
+        "lib/demo-meals.ts:178-227 и 348-365 — related token paths разделены."
+      ],
+      "proposed_change": "Выполнять в block-2 рядом с RAF-ARCH-001/RAF-DATA-003: handlers оставляют scope/HTTP, command владеет state machine, transaction, idempotency и outbox."
+    }
+  ]
+}

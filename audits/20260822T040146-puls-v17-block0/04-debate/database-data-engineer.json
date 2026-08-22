@@ -1,0 +1,134 @@
+{
+  "responses": [
+    {
+      "finding_id": "RAF-ARCH-001",
+      "position": "EXTEND",
+      "argument": "P1 подтверждён. На D1 атомарность должна быть сформулирована как проверяемый storage contract: все доменные rows и outbox входят в один batch, а повтор команды не дублирует эффект.",
+      "evidence": [
+        "app/api/demo/requests/[id]/route.ts:99-104 — state transition отделён от эффектов.",
+        "lib/demo-meals.ts:474-523 — claim batch отделён от audit insert."
+      ],
+      "proposed_change": "Добавить fault matrix до/после каждого statement, idempotency key и reconciliation query: нет committed domain version без ровно одного outbox record."
+    },
+    {
+      "finding_id": "RAF-DATA-001",
+      "position": "AGREE",
+      "argument": "Один migration ledger обязателен; runtime DDL и конфликт ordinal делают schema version недостоверной и ломают повторяемость restore/rollback.",
+      "evidence": [
+        "drizzle/meta/_journal.json:4-18 — journal регистрирует не всю эволюцию.",
+        "Канонический finding фиксирует duplicate 0002 и runtime DDL."
+      ],
+      "proposed_change": "Block-6 начинает с утверждения единственного ledger. Проверить empty→latest, каждое поддерживаемое N→latest, interrupted retry, schema checksum и compatibility с предыдущим artifact после restore point."
+    },
+    {
+      "finding_id": "RAF-DATA-002",
+      "position": "AGREE",
+      "argument": "GET, который пишет/перегенерирует, способен уничтожить подтверждённый override; P1 для текущего DEMO обоснован.",
+      "evidence": [
+        "app/api/demo/schedule/route.ts:4-11 — GET вызывает materialization.",
+        "lib/demo-reports.ts:93-99 — report read материализует месяцы."
+      ],
+      "proposed_change": "Сделать read paths write-free до дальнейшей аналитики. Acceptance измеряет zero changed rows и сохранение manual/confirmed version после repeated/concurrent GET."
+    },
+    {
+      "finding_id": "RAF-DATA-003",
+      "position": "ALTERNATIVE",
+      "argument": "Immutable meal event и active uniqueness нельзя смешивать одной partial unique строкой. Лучше отделить фактический event log от текущего claim/state, сохранив reversals неизменяемыми.",
+      "evidence": [
+        "db/schema.ts:194-207 — uniqueness привязана к issued event по entitlement_id.",
+        "tests/v07-operations.test.mjs:32-37 — cancel проверяется только source pattern."
+      ],
+      "proposed_change": "Создать meal_claims(active/reversed, version) и immutable meal_events с reversal_event_id либо эквивалентную модель. Проверить issue→cancel→reissue, two cancels, scan/cancel race и historical totals."
+    },
+    {
+      "finding_id": "RAF-DATA-004",
+      "position": "EXTEND",
+      "argument": "Event-time attribution нужно строить после решения RAF-PROD-004. Без authoritative effective date поздняя HR correction может либо законно исправлять историю, либо недопустимо её переписывать.",
+      "evidence": [
+        "docs/BUSINESS_RULES.md:30-37 — pre-transfer history остаётся у исходной команды.",
+        "Текущие отчёты связывают факты с current employee dimensions по каноническому finding."
+      ],
+      "proposed_change": "Утвердить temporal contract: valid-time и system-time, correction policy, closed-period rule. Затем snapshot/composite keys и tests на transfer, late correction, delete/deprovision и team-scoped access."
+    },
+    {
+      "finding_id": "RAF-DATA-005",
+      "position": "AGREE",
+      "argument": "Silent LIMIT в export — P1 pilot integrity gap. Preview и full export имеют разные contracts и не должны переиспользовать обрезанный набор.",
+      "evidence": [
+        "lib/demo-reports.ts:299-310 — events query имеет LIMIT 300.",
+        "lib/demo-reports.ts:363 — export строится из уже ограниченного набора."
+      ],
+      "proposed_change": "Preview возвращает total/returned/truncated/cursor; export читает все разрешённые rows страницами/streaming и завершает failure явно. Проверить 301/501 и concurrent inserts с фиксированным cutoff."
+    },
+    {
+      "finding_id": "RAF-BI-001",
+      "position": "EXTEND",
+      "argument": "Расчёт спроса должен иметь одно зерно и storage-level reconciliation; manual additional нельзя просто прибавить без состояния revoked/cancelled/issued и service-day semantics.",
+      "evidence": [
+        "docs/BUSINESS_RULES.md:57 — additional entitlement является доменной операцией.",
+        "lib/demo-reports.ts:249 — planned строится из effective_primary shifts."
+      ],
+      "proposed_change": "После owner metric definition хранить/вычислять base, overtime, additional и exclusion reason отдельно; invariant signed plan-versus-issued проверяется на одной service date."
+    },
+    {
+      "finding_id": "RAF-BI-002",
+      "position": "EXTEND",
+      "argument": "Digest выходного файла без source revision/cutoff не обеспечивает lineage. Для mutable facts нужен manifest, связанный с data versions или repeatable snapshot.",
+      "evidence": [
+        "app/api/demo/shifts/[id]/route.ts:31 — shift обновляется in place.",
+        "docs/PRODUCT.md:55 — воспроизводимые отчёты заявлены как ценность."
+      ],
+      "proposed_change": "Manifest включает data cutoff, schema/formula version, filter/scope, total/detail counts и source high-water marks. Повторная генерация либо совпадает digest, либо создаёт явную revision lineage."
+    },
+    {
+      "finding_id": "RAF-AUDIT-001",
+      "position": "ALTERNATIVE",
+      "argument": "Hash-chain/WORM не заменяет relational outbox и может конфликтовать с deletion/retention. Сначала нужна минимальная append-only event schema и delivery ledger, затем внешний sink.",
+      "evidence": [
+        "db/runtime.ts:540-558 — local audit удаляется DEMO reset.",
+        "RAF-ARCH-001 доказывает разрыв доменного commit и audit."
+      ],
+      "proposed_change": "Атомарный outbox с monotonic sequence и payload minimization; sink подтверждает delivery/gaps. ПДн хранить ссылкой/псевдонимом по утверждённой retention, а не копировать old/new values неизменно."
+    },
+    {
+      "finding_id": "RAF-PRIV-005",
+      "position": "EXTEND",
+      "argument": "Retention policy должна учитывать все физические копии: primary rows, history, audit/outbox, notifications, exports и backups. Hard delete не всегда совместим с legal hold и доказательным аудитом.",
+      "evidence": [
+        "docs/API.md:8-75 — endpoints не описывают deletion/rights lifecycle.",
+        "docs/SECURITY.md:94-98 — audit retention и backup/restore открыты."
+      ],
+      "proposed_change": "Создать dataset lineage и purge manifest; для каждой копии определить delete, anonymize, crypto-erase или hold. Acceptance сверяет counts/identifiers во всех stores и восстановленной backup copy."
+    },
+    {
+      "finding_id": "RAF-OPS-002",
+      "position": "AGREE",
+      "argument": "Restore drill является data acceptance, а не только operations checklist: нужно доказать schema, constraints, sequences и golden aggregates после восстановления.",
+      "evidence": [
+        "docs/ROADMAP.md:39-49 — backup/restore drill не завершён.",
+        "docs/ROADMAP.md:60-64 — backup и retention остаются production gate."
+      ],
+      "proposed_change": "Перед migration/pilot восстановить зашифрованную копию изоляционно; применить canonical ledger и проверить DB invariants, report totals, RPO/RTO и отсутствие cross-environment bindings."
+    },
+    {
+      "finding_id": "RAF-IAM-006",
+      "position": "AGREE",
+      "argument": "Duplicate active grants — прежде всего отсутствующий DB invariant. Application SELECT-then-insert не защищает от concurrency/retry.",
+      "evidence": [
+        "db/schema.ts:59-73 — active grant unique key отсутствует.",
+        "app/api/demo/roles/route.ts:268-307 — revoke работает по одной записи."
+      ],
+      "proposed_change": "Добавить нормализованный grant key и enforceable active uniqueness/serialized command; миграция предварительно находит duplicates, revoke закрывает все equivalents atomically."
+    },
+    {
+      "finding_id": "RAF-SIM-001",
+      "position": "EXTEND",
+      "argument": "Единый domain service уменьшает divergence, но критические invariants должны оставаться в schema/transaction, а не только в TypeScript command.",
+      "evidence": [
+        "app/api/demo/meals/team/route.ts:303-333 — mutation logic дублируется в route.",
+        "lib/demo-meals.ts:178-227 и 348-365 — token flows разделены."
+      ],
+      "proposed_change": "Commands владеют transaction/idempotency, DB — unique/check/FK invariants. Contract tests запускают каждый route над одной моделью и проверяют одинаковые persisted rows/events."
+    }
+  ]
+}

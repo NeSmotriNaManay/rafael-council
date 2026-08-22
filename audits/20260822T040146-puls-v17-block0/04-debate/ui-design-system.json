@@ -1,0 +1,64 @@
+{
+  "responses": [
+    {
+      "finding_id": "RAF-UI-001",
+      "position": "CHALLENGE",
+      "argument": "Доказательства сильные, но finding объединяет четыре разных механизма и присваивает всему интерфейсу P1 до инструментального измерения. Жёсткий минимальный font-size сам по себе не является критерием доступности; P1 следует привязать к критичным controls/тексту, а системную типографическую уборку вести как P2.",
+      "evidence": [
+        "app/globals.css:31,51 — единый focus outline использует полупрозрачный токен без доказанного контраста на всех поверхностях.",
+        "app/globals.css:795-806 и 1342-1344 — статусы/действия имеют 7px текст, 30px строки действий и 19×19px кнопку отзыва."
+      ],
+      "proposed_change": "Разделить acceptance inventory на text contrast, non-text/focus contrast, target size и zoom/reflow; P1 оставить для критичных нарушений, которые блокируют или повышают риск ошибки, остальные дефекты — P2. Сохранить внутренний 44×44 warehouse target и проверить его скриншотами/автотестами, а не вводить недоказанный глобальный минимум шрифта."
+    },
+    {
+      "finding_id": "RAF-UI-002",
+      "position": "EXTEND",
+      "argument": "Опасные действия действительно не должны жить в соседних icon-only кнопках, но обязательная дополнительная modal confirmation для каждого решения создаст confirmation fatigue. У продукта уже есть паттерн подробной карточки «Было → Стало»; именно она должна стать основной точкой решения, а confirm/undo зависеть от обратимости действия.",
+      "evidence": [
+        "app/page.tsx:1875-1888 и 1911-1914 — компактные approve/reject сразу отправляют PATCH и удаляют заявку из списка.",
+        "app/globals.css:1300-1325 — существует отдельная review-card с diff и footer actions, пригодная как безопасная основная точка решения."
+      ],
+      "proposed_change": "Удалить decision controls из summary-карточки, вести пользователя в полную review-card; для необратимых/restrictive действий добавить consequence confirmation, для доказанно обратимых — стабильный результат и undo. Acceptance дополнить защитой от повторного submit и восстановлением после server error."
+    },
+    {
+      "finding_id": "RAF-A11Y-001",
+      "position": "ALTERNATIVE",
+      "argument": "Единый визуальный слой полезен, но modal dialog и non-modal popover нельзя свести к одному focus-trap primitive. Модалке нужны initial focus, containment и inert background; центр уведомлений должен закрываться Escape/внешним кликом и возвращать focus, но не обязан запирать пользователя.",
+      "evidence": [
+        "app/page.tsx:390-421 — DemoDialog имеет aria-modal, но не связывает заголовок/описание через IDs и не реализует focus lifecycle.",
+        "app/page.tsx:751-762 — notification popover открывается рядом с trigger, но не имеет явной popover semantics, Escape handling или return-focus contract."
+      ],
+      "proposed_change": "Создать два согласованных primitives: ModalDialog и Popover/MenuSurface с общими tokens, но разными keyboard contracts. Миграцию принимать по overlay inventory: open, initial/next focus, Tab/Escape, outside interaction, busy close policy и return focus для каждого типа."
+    },
+    {
+      "finding_id": "RAF-UX-001",
+      "position": "AGREE",
+      "argument": "AsyncState должен быть базовым design-system primitive до косметической полировки: сейчас warning toast исчезает, а экран продолжает рендерить null как нули или загрузку. Это делает визуально правдоподобный dashboard источником ложного бизнес-смысла.",
+      "evidence": [
+        "app/page.tsx:356-385 — toast поддерживает только success/warning/info и автоматически исчезает через 3.2 секунды.",
+        "app/page.tsx:3351-3378 — ошибка аудита уходит только в toast, тогда как summary использует fallback 0/100% и остаётся похожим на валидное состояние."
+      ],
+      "proposed_change": "Включить AsyncState в foundation: Loading, Refreshing, Partial, BlockingError, VerifiedEmpty и Stale с едиными icon/copy/action patterns. Запретить fallback неизвестного в business zero; acceptance проверяет widget-level и page-level failure, last-updated и retry."
+    },
+    {
+      "finding_id": "RAF-UI-003",
+      "position": "AGREE",
+      "argument": "Нужен локальный foundation, а не визуальный rewrite: undefined token и повторные utility definitions означают, что исправления контраста/фокуса будут зависеть от порядка каскада. Семь primitives — разумная граница, если их внедрять по затронутым критичным потокам.",
+      "evidence": [
+        "app/globals.css:1260 — используется var(--text-muted), отсутствующий в наборе root tokens app/globals.css:3-38.",
+        "app/globals.css:667 и 815 — .visually-hidden определён дважды с разной формой clip и !important."
+      ],
+      "proposed_change": "Записать Council Decision на semantic tokens и contracts базовых primitives, затем мигрировать только screens из утверждённых findings. Запустить undefined-token/style lint и visual baselines ключевых состояний; новые literals запретить, но существующий CSS не переписывать целиком."
+    },
+    {
+      "finding_id": "RAF-UX-002",
+      "position": "CHALLENGE",
+      "argument": "Механическое правило «4–5 пунктов + Ещё» пока не доказано пользовательскими задачами и может спрятать срочное действие другой роли. Подтверждён дефект горизонтального поиска, но правильная IA должна исходить из частоты/срочности задач, а не одинакового лимита для всех.",
+      "evidence": [
+        "app/page.tsx:284-302 — НС имеет 7, а руководитель 9 разделов верхнего уровня.",
+        "app/globals.css:1433-1434 — mobile navigation специально превращена в горизонтально прокручиваемую полосу фиксированных 72px элементов."
+      ],
+      "proposed_change": "Сначала утвердить per-role task priority и critical shortcuts, затем спроектировать bottom navigation плюс доступный «Ещё»/role hub только там, где это подтверждено. Acceptance оставить task-based: journeys на 360/390/768px без скрытого horizontal discovery и без keyboard-only действий."
+    }
+  ]
+}
