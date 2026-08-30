@@ -31,6 +31,8 @@ or the application handler can be reached.
 - `npm run test:e2e`: `32/32` PASS, including mobile 360 px and 390 px.
 - `npm run validate:artifact`: PASS.
 - `npm audit --omit=dev`: `0` known vulnerabilities.
+- GitHub `Build Sites artifact`: PASS on `72a53c0`; the validated deployment
+  archive is retained by GitHub Actions for seven days.
 - Council configuration validation: `38 specialists, 1 chairman, 9 councils`.
 - Post-implementation reviews by application security, IAM, and privacy:
   no remaining P0/P1 inside the closed synthetic DEMO contour.
