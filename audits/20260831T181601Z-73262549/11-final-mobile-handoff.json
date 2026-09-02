@@ -1,0 +1,18 @@
+{
+  "status": "PRIVATE_DEMO_HANDOFF_COMPLETE",
+  "verified_at": "2026-09-02",
+  "product_revision": "e1e0b10",
+  "runtime_source_revision": "e5a1834",
+  "worker_version": "d0081bce-e63a-4f00-8fb9-ec797b0adcba",
+  "product_pull_request": "https://github.com/NeSmotriNaManay/puls-logistika-v0.1/pull/8",
+  "final_handoff": "docs/FINAL_PRIVATE_DEMO_HANDOFF.md",
+  "evidence": [
+    "Owner accepted the overall physical-iPhone presentation and reported one malformed request-review action.",
+    "The action now has a 120 px minimum width, 44 px touch height and stays inside the mobile card.",
+    "Targeted Chromium and WebKit tests at 390 px passed.",
+    "GitHub build-and-test and e2e checks passed for the runtime source revision.",
+    "The corrected build was deployed and its protected HTML and hashed CSS returned 200."
+  ],
+  "secrets": "Secret names and rotation procedure are documented; values are deliberately excluded from GitHub.",
+  "scope": "Closed synthetic-data DEMO only; this is not approval for pilot personal data."
+}
