@@ -1,0 +1,242 @@
+{
+  "selected_agents": [
+    "devils-advocate",
+    "simplicity-advocate",
+    "software-architect",
+    "application-security",
+    "iam-specialist",
+    "privacy-specialist",
+    "ai-safety-specialist",
+    "qa-lead"
+  ],
+  "considered": [
+    {
+      "agent_id": "ai-llm-architect",
+      "selected": false,
+      "score": 29.4,
+      "reason": "matched architecture; not selected within panel budget"
+    },
+    {
+      "agent_id": "ai-safety-specialist",
+      "selected": true,
+      "score": 29.5,
+      "reason": "matched security"
+    },
+    {
+      "agent_id": "application-security",
+      "selected": true,
+      "score": 1029.9,
+      "reason": "matched security; required gate for security"
+    },
+    {
+      "agent_id": "backend-integration-engineer",
+      "selected": false,
+      "score": 8.6,
+      "reason": "no direct area match; lower routing score"
+    },
+    {
+      "agent_id": "brand-visual",
+      "selected": false,
+      "score": 6.2,
+      "reason": "no direct area match; lower routing score"
+    },
+    {
+      "agent_id": "business-economics",
+      "selected": false,
+      "score": 8.8,
+      "reason": "no direct area match; lower routing score"
+    },
+    {
+      "agent_id": "competitor-analyst",
+      "selected": false,
+      "score": 7.1,
+      "reason": "no direct area match; lower routing score"
+    },
+    {
+      "agent_id": "cost-controller",
+      "selected": false,
+      "score": 27.5,
+      "reason": "matched architecture; not selected within panel budget"
+    },
+    {
+      "agent_id": "data-bi-analyst",
+      "selected": false,
+      "score": 8.4,
+      "reason": "no direct area match; lower routing score"
+    },
+    {
+      "agent_id": "data-quality",
+      "selected": false,
+      "score": 8.2,
+      "reason": "no direct area match; lower routing score"
+    },
+    {
+      "agent_id": "database-data-engineer",
+      "selected": false,
+      "score": 8.2,
+      "reason": "no direct area match; lower routing score"
+    },
+    {
+      "agent_id": "devils-advocate",
+      "selected": true,
+      "score": 1018.0,
+      "reason": "cross-cutting mandate; always-included adversarial role"
+    },
+    {
+      "agent_id": "devops-sre",
+      "selected": false,
+      "score": 8.0,
+      "reason": "no direct area match; lower routing score"
+    },
+    {
+      "agent_id": "enterprise-sales",
+      "selected": false,
+      "score": 7.0,
+      "reason": "no direct area match; lower routing score"
+    },
+    {
+      "agent_id": "frontend-engineer",
+      "selected": false,
+      "score": 8.2,
+      "reason": "no direct area match; lower routing score"
+    },
+    {
+      "agent_id": "growth-behavioral-expert",
+      "selected": false,
+      "score": 7.2,
+      "reason": "no direct area match; lower routing score"
+    },
+    {
+      "agent_id": "iam-specialist",
+      "selected": true,
+      "score": 1049.6,
+      "reason": "matched iam, security; required gate for security"
+    },
+    {
+      "agent_id": "innovation-scout",
+      "selected": false,
+      "score": 7.3,
+      "reason": "no direct area match; lower routing score"
+    },
+    {
+      "agent_id": "legal-compliance",
+      "selected": false,
+      "score": 9.6,
+      "reason": "no direct area match; lower routing score"
+    },
+    {
+      "agent_id": "nontechnical-user",
+      "selected": false,
+      "score": 7.4,
+      "reason": "no direct area match; lower routing score"
+    },
+    {
+      "agent_id": "operations-release",
+      "selected": false,
+      "score": 7.8,
+      "reason": "no direct area match; lower routing score"
+    },
+    {
+      "agent_id": "pricing-expert",
+      "selected": false,
+      "score": 7.0,
+      "reason": "no direct area match; lower routing score"
+    },
+    {
+      "agent_id": "privacy-specialist",
+      "selected": true,
+      "score": 29.7,
+      "reason": "matched security"
+    },
+    {
+      "agent_id": "product-manager",
+      "selected": false,
+      "score": 9.2,
+      "reason": "no direct area match; lower routing score"
+    },
+    {
+      "agent_id": "product-researcher",
+      "selected": false,
+      "score": 8.6,
+      "reason": "no direct area match; lower routing score"
+    },
+    {
+      "agent_id": "product-strategist",
+      "selected": false,
+      "score": 9.0,
+      "reason": "no direct area match; lower routing score"
+    },
+    {
+      "agent_id": "prompt-agent-engineer",
+      "selected": false,
+      "score": 8.8,
+      "reason": "no direct area match; lower routing score"
+    },
+    {
+      "agent_id": "qa-experience-performance",
+      "selected": false,
+      "score": 28.3,
+      "reason": "matched qa; not selected within panel budget"
+    },
+    {
+      "agent_id": "qa-lead",
+      "selected": true,
+      "score": 1028.7,
+      "reason": "matched qa; coverage required for requested area qa"
+    },
+    {
+      "agent_id": "simplicity-advocate",
+      "selected": true,
+      "score": 1017.8,
+      "reason": "cross-cutting mandate; always-included adversarial role"
+    },
+    {
+      "agent_id": "skeptical-customer",
+      "selected": false,
+      "score": 7.6,
+      "reason": "no direct area match; lower routing score"
+    },
+    {
+      "agent_id": "software-architect",
+      "selected": true,
+      "score": 1029.7,
+      "reason": "matched architecture; required gate for architecture"
+    },
+    {
+      "agent_id": "support-documentation",
+      "selected": false,
+      "score": 6.8,
+      "reason": "no direct area match; lower routing score"
+    },
+    {
+      "agent_id": "telegram-bot-architect",
+      "selected": false,
+      "score": 9.3,
+      "reason": "no direct area match; lower routing score"
+    },
+    {
+      "agent_id": "telegram-miniapps-specialist",
+      "selected": false,
+      "score": 9.3,
+      "reason": "no direct area match; lower routing score"
+    },
+    {
+      "agent_id": "ui-design-system",
+      "selected": false,
+      "score": 8.2,
+      "reason": "no direct area match; lower routing score"
+    },
+    {
+      "agent_id": "ux-accessibility",
+      "selected": false,
+      "score": 8.4,
+      "reason": "no direct area match; lower routing score"
+    },
+    {
+      "agent_id": "ux-architect",
+      "selected": false,
+      "score": 8.8,
+      "reason": "no direct area match; lower routing score"
+    }
+  ]
+}

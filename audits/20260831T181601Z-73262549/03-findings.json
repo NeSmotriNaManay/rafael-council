@@ -1,0 +1,611 @@
+{
+  "findings": [
+    {
+      "id": "RAF-ARCHIT-001",
+      "product": "Puls Logistika",
+      "area": "architecture",
+      "agent": "devils-advocate",
+      "problem": "Подготовленная конфигурация сама по себе не предоставляет адрес для тестирования на iPhone.",
+      "evidence": [
+        "scripts/prepare-cloudflare-private.mjs:19 отключает workers_dev и preview_urls.",
+        "scripts/prepare-cloudflare-private.mjs:14–24 не задаёт routes или custom domain.",
+        "Отсутствующий факт: в разрешённом контексте не указан отдельно настроенный маршрут и способ его получения без дополнительных затрат."
+      ],
+      "impact": "Можно успешно подготовить и загрузить Worker, но не получить доступное владельцу демо.",
+      "risk": "Ручное включение маршрута в последний момент создаёт непроверенную конфигурацию периметра.",
+      "severity": "P1",
+      "recommendation": "До развёртывания определить конкретный HTTPS-адрес и бесплатный для владельца способ подключения. Критерий приёмки: адрес доступен с iPhone, а без ключа страницы, API и статические файлы закрыты. Если маршрут управляется отдельно, представить его конфигурацию как проверяемое свидетельство.",
+      "estimated_effort": "1–3 часа при наличии подходящего адреса",
+      "confidence": 0.97,
+      "impact_score": 4,
+      "risk_score": 3,
+      "cost_score": 2,
+      "complexity_score": 2,
+      "council_votes": [],
+      "decision": "",
+      "status": "OPEN"
+    },
+    {
+      "id": "RAF-QA-001",
+      "product": "Puls Logistika",
+      "area": "qa",
+      "agent": "devils-advocate",
+      "problem": "Unit-тесты проверяют функцию шлюза, но не механизм, от которого зависит отсутствие обхода через статические файлы.",
+      "evidence": [
+        "tests/private-demo-gate.test.mjs:13–15 заменяет ASSETS и приложение заглушками.",
+        "tests/private-demo-gate.test.mjs:26–32 напрямую вызывает worker.fetch.",
+        "scripts/prepare-cloudflare-private.mjs:20 задаёт критически важный run_worker_first.",
+        "deploy/private-demo-gate.mjs:83–84 прямо отмечает риск обхода при asset-first routing."
+      ],
+      "impact": "Зелёные тесты не подтверждают, что опубликованные файлы и приложение действительно проходят через шлюз.",
+      "risk": "Ошибочный entry point, другая конфигурация публикации или альтернативный адрес могут оставить приложение доступным анонимно.",
+      "severity": "P1",
+      "recommendation": "Добавить интеграционную проверку собранного private-entry с фактической конфигурацией и smoke-проверку каждого назначенного адреса. Критерий: без cookie недоступны существующий статический файл, SW, HTML и API; после входа доступны ожидаемые ресурсы; после ротации старый cookie отвергается. Отдельно подтвердить установку, запуск и повторный вход после истечения сессии в PWA на iPhone.",
+      "estimated_effort": "0,5–1 день",
+      "confidence": 0.99,
+      "impact_score": 5,
+      "risk_score": 4,
+      "cost_score": 2,
+      "complexity_score": 3,
+      "council_votes": [],
+      "decision": "",
+      "status": "OPEN"
+    },
+    {
+      "id": "RAF-SECURI-001",
+      "product": "Puls Logistika",
+      "area": "security",
+      "agent": "devils-advocate",
+      "problem": "Отзыв доступа на сервере не закрывает уже сохранённые PWA-ресурсы.",
+      "evidence": [
+        "public/sw.js:35–40 возвращает статические файлы из Cache Storage без обращения к шлюзу.",
+        "public/sw.js:30–31 использует сохранённую offline.html при отсутствии сети.",
+        "deploy/private-demo-gate.mjs:78 проверяет срок и ключ только при серверном запросе.",
+        "tests/private-demo-gate.test.mjs:54–57 проверяет ротацию и истечение только прямыми запросами."
+      ],
+      "impact": "После истечения сессии или ротации ключа на ранее авторизованном устройстве сохраняется доступ к кэшированным ресурсам.",
+      "risk": "Владелец может ошибочно считать отзыв cookie полным закрытием демо. Наличие операционных данных в этих ресурсах не установлено; кэширование API в указанном SW исключено.",
+      "severity": "P2",
+      "recommendation": "Явно определить, допускается ли сохранение оболочки демо после отзыва. Проверить содержимое итоговых кэшируемых ресурсов на данные и добавить сценарий «вход → кэширование → отзыв → offline». Если нужен полный локальный выход, предусмотреть очистку кэшей и объяснить ограничения удалённого отзыва на отключённом устройстве.",
+      "estimated_effort": "0,5 дня",
+      "confidence": 0.98,
+      "impact_score": 2,
+      "risk_score": 2,
+      "cost_score": 2,
+      "complexity_score": 2,
+      "council_votes": [],
+      "decision": "",
+      "status": "OPEN"
+    },
+    {
+      "id": "RAF-DEPLOY-001",
+      "product": "Puls Logistika",
+      "area": "deployment-workflow",
+      "agent": "simplicity-advocate",
+      "problem": "The generated configuration leaves the owner with an unresolved routing step, despite the objective being straightforward iPhone access.",
+      "evidence": [
+        "scripts/prepare-cloudflare-private.mjs:19 disables workers_dev and preview_urls.",
+        "scripts/prepare-cloudflare-private.mjs:14–24 supplies no route or custom domain.",
+        "Missing fact: the named context does not establish an approved HTTPS hostname or how it will be attached without additional expense."
+      ],
+      "impact": "The owner cannot complete mobile testing using this generated configuration alone and must discover additional deployment steps.",
+      "risk": "Manual troubleshooting can produce configuration drift or accidental use of the ordinary application entry instead of the gated entry.",
+      "severity": "P2",
+      "recommendation": "Choose one approved routing path and provide one short, repeatable deployment procedure. Acceptance criteria: the owner can reach the gated DEMO on iPhone, the route targets private-entry.mjs, anonymous application requests are denied, and no payment method is required. Keep routes disabled until that path is explicitly approved.",
+      "estimated_effort": "Small once hostname availability is established; otherwise unresolved.",
+      "confidence": 0.95,
+      "impact_score": 4,
+      "risk_score": 3,
+      "cost_score": 2,
+      "complexity_score": 2,
+      "council_votes": [],
+      "decision": "",
+      "status": "OPEN"
+    },
+    {
+      "id": "RAF-VALIDA-001",
+      "product": "Puls Logistika",
+      "area": "validation-scope-and-maintenance",
+      "agent": "simplicity-advocate",
+      "problem": "Tests validate the custom cookie mechanism but leave the composed application and actual mobile journey unproven.",
+      "evidence": [
+        "tests/private-demo-gate.test.mjs:13 mocks every asset lookup as a successful response.",
+        "tests/private-demo-gate.test.mjs:49–50 checks an API and an icon, but not an authenticated page whose asset lookup returns 404.",
+        "deploy/private-demo-gate.mjs:85–89 introduces asset-first routing inside the gate before application dispatch.",
+        "public/sw.js:10–11 installs cached assets; lines 35–40 subsequently serve selected assets from cache.",
+        "All four tests passed under node --test tests/private-demo-gate.test.mjs; no iPhone or generated-entry execution evidence was supplied."
+      ],
+      "impact": "A passing test suite does not yet establish that the owner can open, install, and reopen the PWA through this extra authentication layer.",
+      "risk": "The team may spend time expanding authentication internals while discovering integration problems only during the intended mobile test.",
+      "severity": "P2",
+      "recommendation": "Add an asset-404-to-application test and perform one bounded iPhone smoke journey: unlock, open a warehouse page, install, reopen, and recover after gate expiry. Acceptance criteria: pages reach the application, static assets load, and reauthentication restores usable navigation. Avoid adding session stores, account management, or broader IAM features for this single-owner DEMO.",
+      "estimated_effort": "Half a day, assuming an approved reachable deployment.",
+      "confidence": 0.92,
+      "impact_score": 4,
+      "risk_score": 3,
+      "cost_score": 2,
+      "complexity_score": 2,
+      "council_votes": [],
+      "decision": "",
+      "status": "OPEN"
+    },
+    {
+      "id": "RAF-ARCHIT-002",
+      "product": "Puls Logistika",
+      "area": "architecture-deployment-bindings",
+      "agent": "software-architect",
+      "problem": "The private deployment configuration omits IMAGES, although the application image optimizer requires it.",
+      "evidence": [
+        "scripts/prepare-cloudflare-private.mjs:14–24 constructs a new configuration with ASSETS and DB but no IMAGES binding.",
+        "worker/index.ts:90–95 handles /_vinext/image and calls env.IMAGES.input(body)."
+      ],
+      "impact": "Image requests that reach transformation will fail, potentially breaking mobile screens. Whether current screens request optimized images is not established by the allowed context.",
+      "risk": "The separate hosting configuration can silently diverge from the application's runtime dependencies.",
+      "severity": "P2",
+      "recommendation": "Explicitly reconcile application bindings with the private configuration. Either provide an approved free-compatible image path or disable optimization for this DEMO. Acceptance: an authenticated request for an actual supported image returns an image without an undefined-binding error. Do not add paid infrastructure implicitly.",
+      "estimated_effort": "0.5–1 day",
+      "confidence": 0.97,
+      "impact_score": 2,
+      "risk_score": 3,
+      "cost_score": 2,
+      "complexity_score": 2,
+      "council_votes": [],
+      "decision": "",
+      "status": "OPEN"
+    },
+    {
+      "id": "RAF-ARCHIT-003",
+      "product": "Puls Logistika",
+      "area": "architecture-perimeter-integration-verification",
+      "agent": "software-architect",
+      "problem": "The tests verify the wrapper in isolation but cannot establish that the deployed entry point and static asset routing enforce the perimeter.",
+      "evidence": [
+        "tests/private-demo-gate.test.mjs:13–15 substitutes both ASSETS and the application with trivial responses.",
+        "scripts/prepare-cloudflare-private.mjs:12 generates a separate entry point; lines 16–20 select it and configure worker-first routing.",
+        "deploy/private-demo-gate.mjs:85–89 relies on asset 404 responses to fall through to the application; the tests never exercise that branch.",
+        "node --test tests/private-demo-gate.test.mjs: four tests passed."
+      ],
+      "impact": "The owner could encounter broken application navigation despite passing tests; incorrect deployment wiring could invalidate the claimed anonymous-access boundary.",
+      "risk": "The most consequential guarantee depends on configuration and runtime integration outside the tested boundary. No bypass was demonstrated.",
+      "severity": "P2",
+      "recommendation": "Add a deployment-artifact integration check using the generated private configuration and real asset directory. Acceptance: anonymous HTML, API, manifest and SW requests never return protected content; authenticated assets succeed; missing assets reach the application; key rotation rejects an existing session. Verify expiry and re-entry in an installed iPhone PWA before approving deployment.",
+      "estimated_effort": "1–2 days",
+      "confidence": 0.99,
+      "impact_score": 4,
+      "risk_score": 3,
+      "cost_score": 2,
+      "complexity_score": 3,
+      "council_votes": [],
+      "decision": "",
+      "status": "OPEN"
+    },
+    {
+      "id": "RAF-SECURI-002",
+      "product": "Puls Logistika",
+      "area": "security-cache-boundary",
+      "agent": "application-security",
+      "problem": "Authenticated responses do not receive a perimeter cache policy, and the service worker serves cached assets without checking whether perimeter access has expired or been revoked.",
+      "evidence": [
+        "deploy/private-demo-gate.mjs:85-89 returns asset and application responses unchanged; no-store is applied only to responses created by the gate.",
+        "public/sw.js:35-43 serves cached static resources before making a network request, without checking the perimeter session.",
+        "public/sw.js:30-31 serves the cached offline page on network failure.",
+        "A local synthetic downstream-response probe confirmed that an authenticated HTML response with Cache-Control: public, max-age=3600 passes through unchanged. Actual application HTML caching was not established.",
+        "tests/private-demo-gate.test.mjs:24-32 verifies no-store only on anonymous rejection responses."
+      ],
+      "impact": "Previously admitted browser profiles can continue reading cached assets after access expires or secrets rotate. Protected HTML could also remain readable if downstream responses permit caching. Exposure of operational records through this path is not demonstrated.",
+      "risk": "The server-side session boundary does not consistently govern locally retained content. Relevant especially to the owner's installed iPhone PWA or a shared device.",
+      "severity": "P2",
+      "recommendation": "Apply an explicit private/no-store policy to protected HTML and data responses. Define which static assets may intentionally remain available offline, then align service-worker caching with that policy. Acceptance: browser tests verify expired and rotated sessions cannot retrieve protected pages or records from caches, while documenting any permitted offline shell.",
+      "estimated_effort": "1–2 engineer-days including browser verification",
+      "confidence": 0.96,
+      "impact_score": 2,
+      "risk_score": 2,
+      "cost_score": 2,
+      "complexity_score": 2,
+      "council_votes": [],
+      "decision": "",
+      "status": "OPEN"
+    },
+    {
+      "id": "RAF-AUTHEN-001",
+      "product": "Puls Logistika",
+      "area": "authentication-session-termination",
+      "agent": "application-security",
+      "problem": "The hosting gate issues a 12-hour bearer session but provides no way to terminate it from the browser.",
+      "evidence": [
+        "deploy/private-demo-gate.mjs:4 sets a 12-hour TTL.",
+        "deploy/private-demo-gate.mjs:56-74 implements only the access form and session issuance.",
+        "deploy/private-demo-gate.mjs:75-89 accepts a valid cookie without a logout or individual revocation branch.",
+        "tests/private-demo-gate.test.mjs:54-57 confirms global secret rotation and expiration invalidate sessions; browser logout is not tested."
+      ],
+      "impact": "After testing, the owner cannot explicitly close perimeter access on the device. Someone using the same unlocked browser profile can retain access until expiration or global secret rotation. Separate warehouse permissions still apply.",
+      "risk": "Session persistence creates an avoidable exposure window on lost, borrowed, or shared devices. Clearing a cookie alone would not revoke an already copied bearer token.",
+      "severity": "P2",
+      "recommendation": "Add a same-origin POST logout endpoint that expires the __Host cookie and a visible perimeter exit control. Document global secret rotation for suspected token theft; add individual revocation only if that threat is in scope. Acceptance: after logout, subsequent network requests to pages, API, and assets fail perimeter authentication.",
+      "estimated_effort": "0.5–1 engineer-day",
+      "confidence": 0.98,
+      "impact_score": 2,
+      "risk_score": 2,
+      "cost_score": 2,
+      "complexity_score": 2,
+      "council_votes": [],
+      "decision": "",
+      "status": "OPEN"
+    },
+    {
+      "id": "RAF-HOSTIN-001",
+      "product": "Puls Logistika",
+      "area": "hosting-session-lifecycle",
+      "agent": "iam-specialist",
+      "problem": "The gate issues a 12-hour session but provides no explicit way for the owner to lock the demo again on the device. Warehouse logout cannot be assumed to terminate this separate hosting session.",
+      "evidence": [
+        "deploy/private-demo-gate.mjs:4 sets a 12-hour TTL; line 73 issues the persistent HttpOnly cookie.",
+        "deploy/private-demo-gate.mjs:56-89 handles access and cookie verification but provides no logout or cookie-clearing route.",
+        "An in-memory probe with a synthetic cookie showed /_preview/logout falling through to the application stub without Set-Cookie; the same cookie subsequently accessed /api/readiness.",
+        "tests/private-demo-gate.test.mjs:42-57 tests expiry and global secret rotation, but not explicit logout."
+      ],
+      "impact": "Someone subsequently using the owner's unlocked browser or PWA can retain access through the hosting perimeter until expiry. Warehouse authorization remains a separate boundary; this does not establish a warehouse permission bypass.",
+      "risk": "The owner may believe testing or application logout has closed access while the outer session remains usable.",
+      "severity": "P2",
+      "recommendation": "Add a visible 'Lock demo' action backed by a same-origin POST endpoint that expires the hosting cookie with matching attributes. Acceptance criteria: locking clears browser access, subsequent protected requests are denied, and cross-origin lock requests are rejected. Document that clearing a cookie does not revoke a stolen copy; secret rotation currently provides global revocation. This is the reviewer's recommendation, not Council consensus.",
+      "estimated_effort": "Small: approximately half a day including tests and device verification.",
+      "confidence": 0.96,
+      "impact_score": 2,
+      "risk_score": 2,
+      "cost_score": 1,
+      "complexity_score": 2,
+      "council_votes": [],
+      "decision": "",
+      "status": "OPEN"
+    },
+    {
+      "id": "RAF-PRIVAC-001",
+      "product": "Puls Logistika",
+      "area": "privacy-session-deletion",
+      "agent": "privacy-specialist",
+      "problem": "The hosting gate provides no explicit way to end its persistent session when the owner finishes testing.",
+      "evidence": [
+        "deploy/private-demo-gate.mjs:4 defines a 12-hour lifetime; line 73 issues a persistent HttpOnly cookie.",
+        "deploy/private-demo-gate.mjs:56–89 provides access and verification handling but no gate logout or cookie deletion.",
+        "tests/private-demo-gate.test.mjs:42–57 verifies expiry and global key rotation, but not user-initiated session termination."
+      ],
+      "impact": "The owner cannot explicitly close the hosting perimeter before handing over the iPhone without clearing site data or rotating secrets. Warehouse authorization remains separate; exposure of real warehouse personal data is not demonstrated.",
+      "risk": "Residual device access lasts beyond the intended testing session. Consequences are limited under the single-owner, synthetic-data constraint.",
+      "severity": "P3",
+      "recommendation": "Add an explicit gate logout that expires the cookie with matching attributes. Acceptance: after logout, subsequent network requests to protected pages, assets and APIs fail gate authentication. Document that browser logout does not revoke copied cookies or erase cached static assets.",
+      "estimated_effort": "Small: approximately half a day including focused tests.",
+      "confidence": 0.97,
+      "impact_score": 2,
+      "risk_score": 2,
+      "cost_score": 1,
+      "complexity_score": 1,
+      "council_votes": [],
+      "decision": "",
+      "status": "OPEN"
+    },
+    {
+      "id": "RAF-EVALUA-001",
+      "product": "Puls Logistika",
+      "area": "evaluation-coverage-and-failure-containment",
+      "agent": "ai-safety-specialist",
+      "problem": "The tests exercise the wrapper with stubs, not the generated deployment entry or real application. Passing them cannot establish that every deployed request traverses the gate or that warehouse authorization remains independent.",
+      "evidence": [
+        "tests/private-demo-gate.test.mjs:13–15 replaces assets and the application with unconditional success responses.",
+        "scripts/prepare-cloudflare-private.mjs:12 generates a separate entry point; lines 19–20 configure routing and worker-first assets.",
+        "worker/index.ts:74–83 contains additional application boundaries that the gate tests never execute.",
+        "node --test tests/private-demo-gate.test.mjs: 4 passed, 0 failed."
+      ],
+      "impact": "The owner could approve deployment based on green tests while routing, application authorization, or installed-PWA behavior remains unverified.",
+      "risk": "An integration mistake could defeat the intended perimeter or prevent the mobile demonstration. No deployed bypass was demonstrated.",
+      "severity": "P1",
+      "recommendation": "Before deployment approval, test the generated artifact in a local Worker runtime with real asset routing and application boundaries. Acceptance criteria: anonymous page/API/asset/SW requests are denied; a valid perimeter cookie without warehouse authentication cannot authorize protected operations; missing secrets and both secret rotations fail closed. Record an iPhone Safari and installed-PWA check covering unlock, restart, expiry, and recovery.",
+      "estimated_effort": "1–2 days",
+      "confidence": 0.98,
+      "impact_score": 4,
+      "risk_score": 4,
+      "cost_score": 2,
+      "complexity_score": 3,
+      "council_votes": [],
+      "decision": "",
+      "status": "OPEN"
+    },
+    {
+      "id": "RAF-REVOCA-001",
+      "product": "Puls Logistika",
+      "area": "revocation-and-offline-failure-containment",
+      "agent": "ai-safety-specialist",
+      "problem": "Previously cached static resources remain available after perimeter-session expiry or secret rotation. The current tests validate server rejection only, leaving the practical limits of revocation unspecified.",
+      "evidence": [
+        "public/sw.js:10–12 precaches offline assets.",
+        "public/sw.js:30–31 serves cached offline HTML when navigation fails.",
+        "public/sw.js:35–40 serves cached static resources without contacting the gate.",
+        "deploy/private-demo-gate.mjs:78 validates expiry and rotated secrets only for requests reaching the server.",
+        "tests/private-demo-gate.test.mjs:54–57 checks rotation and expiry without a browser cache or service worker."
+      ],
+      "impact": "The owner may interpret revocation as removing all local demo access, while the installed PWA can still display its offline shell and cached assets.",
+      "risk": "Revocation provides narrower containment than an unqualified 'all assets protected' claim. This scope does not show cached API responses or warehouse operational records.",
+      "severity": "P2",
+      "recommendation": "Document that revocation blocks subsequent server access but cannot recall downloaded content. Acceptance criteria: warm-cache tests after expiry and rotation confirm that no operational records or authenticated pages are available offline, protected API calls fail, and reconnecting provides a clear route to unlock again. Restrict caching further if offline shell access is unacceptable.",
+      "estimated_effort": "0.5–1 day",
+      "confidence": 0.97,
+      "impact_score": 2,
+      "risk_score": 2,
+      "cost_score": 2,
+      "complexity_score": 2,
+      "council_votes": [],
+      "decision": "",
+      "status": "OPEN"
+    },
+    {
+      "id": "RAF-DEPLOY-002",
+      "product": "Puls Logistika",
+      "area": "deployment-integration-and-regression-coverage",
+      "agent": "qa-lead",
+      "problem": "The tests exercise the wrapper with stubs, not the generated entry point and deployment configuration. Consequently, passing tests cannot establish that the deployed application is actually behind the gate or that warehouse authentication remains independent.",
+      "evidence": [
+        "tests/private-demo-gate.test.mjs:13-15 substitutes constant responses for both ASSETS and the application.",
+        "scripts/prepare-cloudflare-private.mjs:10-25 creates a separate entry point and config, including run_worker_first, but the supplied tests never execute or inspect this preparation.",
+        "deploy/private-demo-gate.mjs:85-89 depends on asset 404 fallback to reach application routes; the supplied ASSETS stub always returns 200.",
+        "worker/index.ts:74-88 contains additional runtime and mutation boundaries absent from the wrapper tests.",
+        "Executed node --test tests/private-demo-gate.test.mjs: 4 passed, 0 failed."
+      ],
+      "impact": "The owner could deploy an incorrectly wired perimeter or encounter broken application routes despite green unit tests.",
+      "risk": "False confidence at the deployment boundary; actual exposure is not demonstrated by the reviewed evidence.",
+      "severity": "P1",
+      "recommendation": "Add an isolated generated-artifact integration test using synthetic identifiers and secrets. Acceptance: generated main wraps the actual application; worker-first routing is enabled; anonymous HTML, API, HEAD and static requests never reach protected handlers; authenticated assets resolve and asset 404s reach application routes; a gate cookie alone does not authorize warehouse operations. Retain existing unit tests. No change to warehouse permissions is required.",
+      "estimated_effort": "1–2 days",
+      "confidence": 0.98,
+      "impact_score": 5,
+      "risk_score": 4,
+      "cost_score": 3,
+      "complexity_score": 3,
+      "council_votes": [],
+      "decision": "",
+      "status": "OPEN"
+    },
+    {
+      "id": "RAF-IPHONE-001",
+      "product": "Puls Logistika",
+      "area": "iphone-pwa-lifecycle-and-revocation-acceptance",
+      "agent": "qa-lead",
+      "problem": "The intended mobile PWA journey has no browser evidence in the supplied tests. Server rejection after expiry or rotation is tested, but previously cached resources can be served without consulting the gate; the expected scope of revocation is unspecified.",
+      "evidence": [
+        "tests/private-demo-gate.test.mjs:43-57 manually copies Set-Cookie into Request headers; this does not test browser cookie storage, installation or standalone relaunch.",
+        "public/sw.js:10-11 precaches offline resources, and public/sw.js:35-43 serves matching cached resources before fetching.",
+        "public/sw.js:30-31 serves a cached offline page on navigation network failure.",
+        "deploy/private-demo-gate.mjs:78 checks expiry and rotation only for requests reaching the worker.",
+        "Missing fact: observed iPhone Safari and installed-PWA behavior after gate expiry, secret rotation and offline relaunch."
+      ],
+      "impact": "The primary user journey may fail after installation or expiry, and the team may promise stronger revocation behavior than the client cache provides.",
+      "risk": "Cached static content surviving revocation is established by code; exposure of operational data through those assets is not established. API requests are excluded from this service-worker cache.",
+      "severity": "P2",
+      "recommendation": "Define permitted offline content and revocation expectations, then record an iPhone acceptance run covering unlock, separate warehouse login, installation, standalone relaunch, expiry, rotation, offline mode and recovery. Add deterministic service-worker tests for cache hits after revocation. Acceptance: protected operations always require both applicable gates, re-entry works after expiry, and offline content stays within the explicitly approved synthetic shell.",
+      "estimated_effort": "1–2 days, with an iPhone available",
+      "confidence": 0.96,
+      "impact_score": 4,
+      "risk_score": 3,
+      "cost_score": 3,
+      "complexity_score": 3,
+      "council_votes": [],
+      "decision": "",
+      "status": "OPEN"
+    }
+  ],
+  "invalid": [],
+  "missed_opportunities": [
+    {
+      "agent_id": "devils-advocate",
+      "opportunity": "Автоматизировать единый preflight: конфигурация шлюза, маршруты, анонимные проверки и проверка отзыва — это уменьшит ручные ошибки при повторной публикации."
+    },
+    {
+      "agent_id": "devils-advocate",
+      "opportunity": "Определить измеримый результат мобильного теста: какие операции владелец должен выполнить, сколько времени они занимают и какие ошибки предотвращаются."
+    },
+    {
+      "agent_id": "devils-advocate",
+      "opportunity": "Предусмотреть понятное восстановление доступа после 12 часов в установленной PWA, чтобы отдельный шлюз не мешал проверке основного продукта."
+    },
+    {
+      "agent_id": "simplicity-advocate",
+      "opportunity": "Automate validation that the generated configuration still uses the gated entry and worker-first assets; this reduces manual deployment mistakes without adding runtime infrastructure."
+    },
+    {
+      "agent_id": "simplicity-advocate",
+      "opportunity": "Define success as time to the first successful iPhone PWA test and successful repeat access, rather than additional perimeter features."
+    },
+    {
+      "agent_id": "simplicity-advocate",
+      "opportunity": "Treat this gate as testing infrastructure. The named context provides no evidence of willingness to pay, product differentiation, saved warehouse work, or defensibility; validate those through warehouse journeys before expanding scope."
+    },
+    {
+      "agent_id": "simplicity-advocate",
+      "opportunity": "Explicitly decide whether cached icons, offline content, and static bundles may remain available after gate expiry. Do not add cache-purge machinery unless the DEMO requirement needs it."
+    },
+    {
+      "agent_id": "software-architect",
+      "opportunity": "Automate validation that every private build retains the wrapper entry point, worker-first routing, required bindings and disabled unintended endpoints."
+    },
+    {
+      "agent_id": "software-architect",
+      "opportunity": "Define the offline boundary explicitly: public/sw.js:35–40 serves cached static resources without contacting the gate. This does not demonstrate cached warehouse operations, but session revocation cannot remove those existing local copies."
+    },
+    {
+      "agent_id": "software-architect",
+      "opportunity": "Measure the actual benefit through successful iPhone installation, QR/camera operation and recovery after gate expiry. The supplied context supports a testing-enablement goal, not willingness to pay or product defensibility."
+    },
+    {
+      "agent_id": "application-security",
+      "opportunity": "Automate an anonymous perimeter smoke test against every deployment hostname and representative page, API, static asset, and service-worker URL; this reduces manual checks and routing mistakes."
+    },
+    {
+      "agent_id": "application-security",
+      "opportunity": "Provide a credential-safe access-key generation and rotation procedure. The inspected code validates format but cannot establish that either secret was generated randomly."
+    },
+    {
+      "agent_id": "application-security",
+      "opportunity": "Measure the security value as successful private mobile test sessions, zero anonymous operational access, and time needed to terminate access. These files provide no evidence of willingness to pay, product differentiation, or defensibility; the hosting gate itself does not establish those benefits."
+    },
+    {
+      "agent_id": "iam-specialist",
+      "opportunity": "Automate a deployment-level anonymous-access probe covering HTML, APIs, readiness, static assets, service worker, and every reachable hostname; this reduces manual verification and routing mistakes."
+    },
+    {
+      "agent_id": "iam-specialist",
+      "opportunity": "Exercise the full iPhone journey: unlock in Safari, install and launch the PWA, expire or rotate the session, and lock the demo. Cookie continuity across those contexts is not established by the supplied tests."
+    },
+    {
+      "agent_id": "iam-specialist",
+      "opportunity": "Define a measurable benefit for this perimeter: private mobile testing without recurring fees or warehouse-permission changes. The supplied context does not establish customer willingness to pay or defensibility, and this gate alone should not be presented as either."
+    },
+    {
+      "agent_id": "privacy-specialist",
+      "opportunity": "Define a small DEMO data lifecycle: synthetic fixture verification, end-of-test database reset, and instructions for removing Safari/PWA site data."
+    },
+    {
+      "agent_id": "privacy-specialist",
+      "opportunity": "Document actual hosting metadata processing and retention. Disabling Worker observability does not establish what other platform facilities retain; verify this without collecting additional visitor identifiers."
+    },
+    {
+      "agent_id": "privacy-specialist",
+      "opportunity": "Measure value through successful private iPhone testing and avoided manual setup, without adding analytics or identity collection. This perimeter alone provides no evidence of willingness to pay or product defensibility."
+    },
+    {
+      "agent_id": "ai-safety-specialist",
+      "opportunity": "Automate a repeatable perimeter acceptance check against the generated artifact, reducing manual verification and preventing green unit tests from being mistaken for deployment approval."
+    },
+    {
+      "agent_id": "ai-safety-specialist",
+      "opportunity": "Define an owner recovery procedure for lost access and suspected key disclosure, with verification that rotation invalidates existing online sessions."
+    },
+    {
+      "agent_id": "ai-safety-specialist",
+      "opportunity": "Measure the gate's value through time to first successful iPhone PWA launch, reauthentication failures, and avoided anonymous exposure. The named files provide no evidence of willingness to pay, differentiation, or product defensibility; those claims require user research."
+    },
+    {
+      "agent_id": "qa-lead",
+      "opportunity": "Automate a repeatable perimeter smoke test to reduce manual checks after each build; report protected paths tested and unintended handler calls."
+    },
+    {
+      "agent_id": "qa-lead",
+      "opportunity": "Measure the actual DEMO benefit: time from opening the link to a usable installed PWA, re-entry time after expiry, and successful completion without anonymous operational access."
+    },
+    {
+      "agent_id": "qa-lead",
+      "opportunity": "Add explicit tests for malformed secrets, unsupported login methods, HEAD routing and chunked oversized bodies; current assertions cover only a subset of these branches."
+    }
+  ],
+  "research_questions": [
+    {
+      "agent_id": "devils-advocate",
+      "question": "Какой конкретно HTTPS-адрес будет использован и подтверждено ли отсутствие необходимости платного подключения?"
+    },
+    {
+      "agent_id": "devils-advocate",
+      "question": "Должен ли периметр защищать только сетевые операции или также скрывать локально сохранённую оболочку после отзыва?"
+    },
+    {
+      "agent_id": "devils-advocate",
+      "question": "Какая мобильная операция оправдывает публикацию вместо локального тестирования и по какому критерию эксперимент считается успешным?"
+    },
+    {
+      "agent_id": "devils-advocate",
+      "question": "Для самого продукта отсутствуют доказательства уникальности, готовности платить и стоимости замены: какие измеримые потери склада он уменьшает и почему существующего инструмента недостаточно?"
+    },
+    {
+      "agent_id": "simplicity-advocate",
+      "question": "Which approved HTTPS hostname will serve this configuration, and is it already available without a payment method?"
+    },
+    {
+      "agent_id": "simplicity-advocate",
+      "question": "What measurable warehouse task or prevented error will the iPhone test validate beyond successful PWA installation?"
+    },
+    {
+      "agent_id": "simplicity-advocate",
+      "question": "Has the owner tested gate expiry and reauthentication from the installed iPhone PWA?"
+    },
+    {
+      "agent_id": "software-architect",
+      "question": "What approved HTTPS ingress will reach this Worker? The generated configuration disables workers.dev and preview URLs and declares no route or custom domain; the supplied context does not establish a reachable, no-payment endpoint."
+    },
+    {
+      "agent_id": "software-architect",
+      "question": "Do current DEMO screens use /_vinext/image, and what image-processing behavior is permitted under the no-paid-services constraint?"
+    },
+    {
+      "agent_id": "software-architect",
+      "question": "When the hosting session expires during a warehouse workflow, must the installed PWA preserve the current screen and unsaved work? The supplied files do not establish the recovery journey."
+    },
+    {
+      "agent_id": "application-security",
+      "question": "Which exact hostname and route will serve the demo? The preparation script disables workers.dev and preview URLs but defines no public route; live routing evidence is needed to verify both reachability and absence of an ungated alternate origin."
+    },
+    {
+      "agent_id": "application-security",
+      "question": "Is retaining icons, JavaScript bundles, and the offline shell after perimeter revocation acceptable? Confirm that bundled assets contain no operational fixtures intended to remain private."
+    },
+    {
+      "agent_id": "application-security",
+      "question": "What procedure guarantees independently generated random access and signing secrets without exposing their values to reviewers or logs?"
+    },
+    {
+      "agent_id": "application-security",
+      "question": "Must warehouse logout also close hosting access, or should these remain separate user actions?"
+    },
+    {
+      "agent_id": "application-security",
+      "question": "What availability protection exists for anonymous request floods on the free deployment? None is shown in the named files; high-entropy keys address guessing, not resource exhaustion."
+    },
+    {
+      "agent_id": "iam-specialist",
+      "question": "What intended hostname and deployed routing evidence will demonstrate that every externally reachable entry point uses private-entry.mjs? The preparation script disables workers.dev and preview URLs, but no live routing evidence was supplied."
+    },
+    {
+      "agent_id": "iam-specialist",
+      "question": "Is the access key generated using a cryptographically secure random generator? The gate checks its format, but the generation process is outside the named context; do not share actual credentials."
+    },
+    {
+      "agent_id": "iam-specialist",
+      "question": "Is global secret rotation sufficient for emergency revocation, and who owns that procedure?"
+    },
+    {
+      "agent_id": "iam-specialist",
+      "question": "Does the approved privacy boundary permit previously downloaded static assets to remain available offline? public/sw.js:35-40 serves cached assets without rechecking the hosting session."
+    },
+    {
+      "agent_id": "privacy-specialist",
+      "question": "What request metadata is retained by the actual hosting configuration, for what purpose, for how long, and who can access or delete it?"
+    },
+    {
+      "agent_id": "privacy-specialist",
+      "question": "What verifies that the target D1 database and deployed assets contain only synthetic data? The preparation script validates identifier syntax, not contents or provenance."
+    },
+    {
+      "agent_id": "privacy-specialist",
+      "question": "Will the DEMO remain owner-only? Inviting external testers would require reassessing notice, access withdrawal, support requests and metadata handling."
+    },
+    {
+      "agent_id": "ai-safety-specialist",
+      "question": "Is continued access to downloaded static assets and the offline shell after revocation acceptable?"
+    },
+    {
+      "agent_id": "ai-safety-specialist",
+      "question": "What evidence will the owner require before approving deployment, including routing checks and iPhone installed-PWA tests?"
+    },
+    {
+      "agent_id": "ai-safety-specialist",
+      "question": "Who owns emergency secret rotation, and how will they verify recovery without logging credentials?"
+    },
+    {
+      "agent_id": "qa-lead",
+      "question": "What approved URL or access route will the iPhone use? The generated config disables workers.dev and preview URLs and declares no route; the intended delivery path needs acceptance evidence."
+    },
+    {
+      "agent_id": "qa-lead",
+      "question": "After expiry or key rotation, may previously cached icons, static scripts and the offline shell remain available?"
+    },
+    {
+      "agent_id": "qa-lead",
+      "question": "What measurable mobile task must succeed to justify this perimeter's maintenance cost? The packet establishes a private testing need, but provides no evidence of willingness to pay or product differentiation."
+    }
+  ]
+}

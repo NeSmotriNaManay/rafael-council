@@ -1,0 +1,78 @@
+{
+  "simplicity-advocate": {
+    "responses": [
+      {
+        "finding_id": "RAF-DEPLOY-001",
+        "response": "ACCEPT",
+        "argument": "My original P2 finding identified incomplete owner-facing deployment steps and a possible configuration-drift risk; it did not establish anonymous exposure. Both reviewers correctly identify the same routing dependency already tracked by RAF-ARCHIT-001. Merge this finding into that record as a P1 deployment-readiness prerequisite, preserving the usability criteria without a separate implementation or test workstream.",
+        "revised_recommendation": "Merge RAF-DEPLOY-001 into RAF-ARCHIT-001 and close it as a duplicate. Keep routes disabled until explicit routing approval. Before deployment, document one repeatable procedure identifying the approved configuration, generated private-entry.mjs entry point, and HTTPS hostname. Acceptance requires evidence that the hostname invokes the gated entry, anonymous application requests are denied, the owner can unlock and open the DEMO on iPhone, and the selected path requires neither paid services nor a payment method. Unresolved routing blocks the intended demonstration; it is not evidence of anonymous exposure."
+      }
+    ]
+  },
+  "devils-advocate": {
+    "responses": [
+      {
+        "finding_id": "RAF-SECURI-001",
+        "response": "PARTIAL",
+        "argument": "Принимаю критику требования полного локального удаления: сервер не может гарантировать удаление ранее загруженного содержимого на отключённом устройстве. Исходная позиция — отзыв серверного доступа не закрывает кэшированные PWA-ресурсы — остаётся верной, но сама по себе не доказывает анонимный доступ к операциям демо. В исходном finding наличие операционных данных в кэше не установлено, кэширование API исключено. Поэтому P2 следует трактовать как необходимость проверки содержимого и границ отзыва, а не подтверждённую утечку.",
+        "revised_recommendation": "Объединить проверку содержимого итоговых кэшируемых ресурсов и сценарий «вход → прогрев кэша → отзыв → offline → восстановление сети». Допустить документированную синтетическую offline-оболочку, если проверка подтверждает отсутствие защищённых страниц и операционных записей. Критерии приёмки: перечислено и проверено содержимое Cache Storage; после отзыва offline доступны только разрешённая оболочка и fallback; при восстановлении сети прямые запросы со старым cookie отклоняются шлюзом; документация явно отделяет отзыв серверного доступа от удаления скачанного содержимого. Если обнаружены защищённые страницы или записи, исключить их из кэширования и повторить сценарий. Не внедрять механизм удалённого удаления кэша и не обещать стирание данных на отключённом устройстве."
+      }
+    ]
+  },
+  "application-security": {
+    "responses": [
+      {
+        "finding_id": "RAF-AUTHEN-001",
+        "response": "ACCEPT",
+        "argument": "My original finding assigned P2 because the 12-hour perimeter session has no browser logout, leaving residual access on shared or borrowed devices. The missing logout is supported, but those device scenarios are not established for this single-owner, synthetic DEMO. Separate warehouse authorization, tested expiration, and global rotation reduce the demonstrated impact. I accept P3 and nonblocking deferral for an owner-controlled device. My original recommendation already made individual revocation conditional; no revocation store is justified here. Browser logout must not imply revocation of copied tokens, termination of warehouse sessions, or erasure of cached content.",
+        "revised_recommendation": "Consolidate overlapping logout findings into one P3 task while preserving their original positions. Add an authenticated same-origin POST perimeter logout endpoint and a clearly named visible exit control. Expire the exact __Host cookie with matching name and Path=/, Secure, and Max-Age=0. Acceptance: GET and cross-origin POST cannot trigger logout; a valid same-origin POST clears the browser cookie; subsequent network requests from that browser to protected pages, APIs, and assets are rejected by the gate. Verify warehouse-session state remains unchanged and document that copied perimeter tokens remain valid until expiry or global secret rotation. Cached-content behavior remains separately tracked by RAF-SECURI-002. Deferral requires documenting the residual access window and manual site-data clearing, which does not revoke copied tokens. Reassess P2 if shared-device use becomes an explicit requirement."
+      }
+    ]
+  },
+  "software-architect": {
+    "responses": [
+      {
+        "finding_id": "RAF-ARCHIT-002",
+        "response": "PARTIAL",
+        "argument": "The original finding established a missing runtime binding and explicitly qualified mobile impact as unproven. I retain that configuration mismatch, but accept that remediation must first establish whether the required mobile journey reaches image transformation. Adding infrastructure or disabling needed behavior is not justified by the supplied evidence alone.",
+        "revised_recommendation": "Observe image requests during the bounded authenticated mobile journey. If a required image reaches transformation, retain P2 and prefer an adequate static-image path; consider a binding only after verifying no-payment compatibility. Acceptance: every required journey image loads successfully without an undefined-binding error. If the optimizer is unused, document optimization as unsupported for this private DEMO and defer its remediation without claiming a broken journey or adding infrastructure."
+      },
+      {
+        "finding_id": "RAF-ARCHIT-003",
+        "response": "ACCEPT",
+        "argument": "My original P2 finding identified an integration assurance gap, not a demonstrated bypass. I accept P1 as a pre-deployment approval blocker because anonymous-access prevention is the central objective. Both challenges support consolidation but propose different parent IDs; I recommend RAF-DEPLOY-002 as the tracking parent, linking RAF-QA-001 and preserving this finding's evidence rather than counting duplicate risks.",
+        "revised_recommendation": "Consolidate the gap under RAF-DEPLOY-002 at P1 with one runtime suite using the generated private configuration, generated entry point and real asset directory. Security acceptance: anonymous HTML, API, manifest and service-worker requests return no protected content; expired sessions and sessions signed with the replaced key are rejected. Functional acceptance: authenticated assets succeed and asset-404 fallback reaches the application. Record artifact results before authorizing a reachable deployment. Separately require expiry, re-entry and navigation checks in an installed iPhone PWA on an explicitly authorized deployment before accepting the mobile DEMO. Local artifact checks alone do not establish deployed perimeter enforcement."
+      }
+    ]
+  },
+  "iam-specialist": {
+    "responses": [
+      {
+        "finding_id": "RAF-HOSTIN-001",
+        "response": "PARTIAL",
+        "argument": "My original P2 finding identified a missing explicit way to end the separate 12-hour hosting session; it did not establish a warehouse authorization bypass. The reported probe supports that concern: /_preview/logout did not clear the cookie, and the cookie remained usable. I accept a narrow cookie-clearing action without a session-management subsystem or changes to warehouse semantics. I revise priority to P3 given the single-owner, synthetic-data scope and absence of a demonstrated warehouse permission bypass. Consolidation is reasonable, but the contents of RAF-PRIVAC-001 and RAF-AUTHEN-001 are not supplied, so I cannot select a canonical finding.",
+        "revised_recommendation": "Provide one visible action labeled 'Закрыть доступ к демо' backed by a same-origin POST endpoint. Expire the hosting cookie using its existing name, Path and Domain scope, preserving security attributes. Acceptance criteria: the action removes the hosting cookie; the next network request to a protected application route and protected API is denied or redirected to the gate without returning protected content; cross-origin POST requests are rejected without clearing the cookie; GET does not perform locking. Verify separately that warehouse logout retains its existing behavior and does not imply hosting-session termination. Confirm the action works in the owner's iPhone browser and installed PWA. Document that cookie deletion does not revoke a copied token or erase previously displayed/offline content; global secret rotation remains the available revocation mechanism. Preserve this finding's evidence and acceptance criteria if consolidated."
+      }
+    ]
+  },
+  "privacy-specialist": {
+    "responses": [
+      {
+        "finding_id": "RAF-PRIVAC-001",
+        "response": "PARTIAL",
+        "argument": "Accept consolidation into RAF-HOSTIN-001 at P2 for predictable closure of the separate 12-hour hosting session. My original P3 assessment remains valid for privacy impact alone under the single-owner, synthetic-data constraints and should remain recorded as the minority assessment. The evidence establishes missing explicit logout, not warehouse permission bypass or exposure of real personal data. Individual server-side token revocation is not required for this scope.",
+        "revised_recommendation": "Merge RAF-PRIVAC-001 into RAF-HOSTIN-001, preserving its original P3 privacy assessment and rationale. Add explicit hosting-gate logout that expires the cookie using the same name, Path and Domain scope and preserves applicable security attributes. Acceptance: establish a valid gate session, log out, verify browser cookie removal, and verify that subsequent network requests from that browser to representative protected pages, assets and APIs are denied or challenged before protected content is returned. Include focused automated tests. Document and test separately that deleting the browser cookie does not invalidate a copied bearer cookie, which remains valid until expiry or applicable key rotation, and does not erase cached static content. Leave warehouse permissions unchanged."
+      }
+    ]
+  },
+  "qa-lead": {
+    "responses": [
+      {
+        "finding_id": "RAF-IPHONE-001",
+        "response": "PARTIAL",
+        "argument": "I accept sequencing automation after a bounded device run. My original recommendation required an iPhone acceptance journey plus deterministic service-worker tests; it did not require a broad browser matrix. The device evidence remains necessary because manually transferred cookies cannot establish Safari storage or installed-PWA behavior. The supplied cache behavior also requires explicit revocation expectations, but it does not establish operational-data exposure. Unconditional new service-worker automation is disproportionate before the device run identifies a defect or a cache-policy change.",
+        "revised_recommendation": "Before deployment authorization, define the permitted offline synthetic shell and distinguish server-access revocation from removal of previously cached content. After explicit authorization for the private deployment, record one journey on the owner's iPhone, identifying iOS version and build: gate unlock, separate warehouse login, installation, standalone relaunch, gate expiry, secret rotation, offline relaunch and recovery. Acceptance: a gate cookie alone cannot authorize warehouse operations; expired or rotated gate cookies cannot access protected network routes; re-entry restores the intended journey; offline content matches the approved shell. Record expected and actual results for each step and share evidence with deployment-integration and cache findings. Add focused deterministic service-worker tests if a cache-policy change or observed defect requires regression coverage; do not create a broader browser matrix or separate testing project."
+      }
+    ]
+  }
+}

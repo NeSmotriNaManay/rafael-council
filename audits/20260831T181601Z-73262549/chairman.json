@@ -1,0 +1,25 @@
+{
+  "summary": "All 15 decisions reached quorum with full participation: 10 APPROVED, 3 BACKLOG, 1 NEEDS_RESEARCH and 1 REJECTED. The main pattern is consolidated perimeter verification, bounded iPhone acceptance and explicit cache policy, with logout deferred as P3. Highest risks are the P1 generated-artifact assurance gap and unresolved routing readiness; P2 concerns cover cache retention and mobile recovery. No deployed bypass, operational-data disclosure or warehouse-permission bypass was demonstrated. Approval of findings does not authorize deployment.",
+  "contradictions": [
+    "RAF-ARCHIT-001 remains REJECTED with a valid architect veto, despite four APPROVED votes and four OWNER_DECISION votes. Preserve both positions: routing is a readiness prerequisite versus an owner exposure choice; neither treats disabled routes as a vulnerability.",
+    "RAF-DEPLOY-002 remains APPROVED; architect, security and IAM blocker claims were deterministically classified as invalid vetoes. Their assurance concerns remain recorded without becoming valid vetoes.",
+    "RAF-DEPLOY-001 is APPROVED for consolidation into the REJECTED RAF-ARCHIT-001. Other integration tasks also remain separately listed despite unanimous consolidation requests.",
+    "Some task text retains earlier recommendations: mandatory service-worker automation and device checks before deployment approval conflict with revised votes favoring conditional automation and device acceptance after authorized deployment.",
+    "Logout findings retain some P2 wording, while final votes support P3 BACKLOG. Earlier preference for P2 consolidation remains historical dissent; the privacy specialist ultimately returned to P3."
+  ],
+  "research_gaps": [
+    "Approved, reachable HTTPS hostname without payment requirements, and evidence that every enabled alias targets the gated artifact.",
+    "Generated-runtime enforcement with real assets, GET/HEAD denial, application fallback, independent warehouse authorization, mutation side-effect checks, missing secrets and separate secret rotations.",
+    "Actual protected-response cache policies, retained asset contents, and Safari/installed-PWA behavior through expiry, rotation, offline use and recovery.",
+    "Whether required screens exercise the missing IMAGES binding; RAF-ARCHIT-002 remains NEEDS_RESEARCH.",
+    "Credential-safe random secret generation and rotation procedures, free-tier flood protection, hosting metadata retention and synthetic-data provenance.",
+    "Measurable warehouse benefit of the mobile test; willingness to pay and product differentiation remain unsupported."
+  ],
+  "owner_choices": [
+    "Select and explicitly authorize the no-payment hostname and deployment exposure; keep routes disabled pending approval.",
+    "Define permitted offline shell content and acknowledge that server revocation cannot erase downloaded copies.",
+    "Confirm owner-only device use and accept documented logout deferral, site-data clearing and copied-token limitations; reassess if shared or external testing is introduced.",
+    "Assign emergency rotation ownership and define mobile success and recovery expectations, including unsaved work.",
+    "If image optimization is required, choose a verified no-payment remedy; otherwise document deferral. Preserve synthetic-only data, existing warehouse permissions and the prohibition on merging main."
+  ]
+}

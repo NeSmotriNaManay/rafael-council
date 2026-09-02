@@ -1,0 +1,41 @@
+{
+  "status": "PARTIAL_VERIFICATION",
+  "verified_at": "2026-09-02",
+  "product_revision": "519e15b",
+  "product_pull_request": "https://github.com/NeSmotriNaManay/puls-logistika-v0.1/pull/8",
+  "independent_recheck": {
+    "reviewers": [
+      "simplicity-advocate",
+      "software-architect",
+      "devils-advocate",
+      "application-security",
+      "ai-safety-specialist",
+      "qa-lead"
+    ],
+    "provider_errors": 0,
+    "note": "Read-only implementation recheck; it did not reopen or silently override Council decisions."
+  },
+  "implemented": [
+    "Outer access gate executes before assets, APIs and the existing warehouse login.",
+    "Generated private artifact is isolated and tests prove the base deployment configuration is unchanged.",
+    "Runtime tests derive compatibility and bindings from the generated configuration.",
+    "PWA installation controls remain visible but no longer cover mobile login or navigation.",
+    "Browser tests cover key entry, install help, normal role login, reload, perimeter loss and re-entry."
+  ],
+  "evidence": {
+    "unit_static_runtime": "65/65 PASS",
+    "base_e2e": "55/55 PASS",
+    "acceptance": "18/18 PASS across Chromium and WebKit",
+    "production_pwa": "1/1 PASS",
+    "private_browser": "PASS across Chromium and WebKit at 390x844",
+    "lint_typecheck_build_artifact": "PASS",
+    "dependency_audit": "No P0/P1; four moderate build-time esbuild findings remain"
+  },
+  "open_gates": [
+    "Owner evidence that the account is on Workers Free.",
+    "Creation and smoke test of the isolated D1 database and workers.dev route.",
+    "Acceptance on a physical iPhone.",
+    "Fresh GitHub Actions result for product PR 8."
+  ],
+  "council_status": "RAF-ARCHIT-001 remains open; this record is not publication approval."
+}

@@ -1,0 +1,11 @@
+{
+  "workspace": "C:\\Users\\Рафаэль\\Documents\\ChatGPT\\CouncilWorkspaces\\puls-logistika-v0.1",
+  "context_paths": [
+    "C:\\Users\\Рафаэль\\Documents\\ChatGPT\\CouncilWorkspaces\\puls-logistika-v0.1\\deploy\\private-demo-gate.mjs",
+    "C:\\Users\\Рафаэль\\Documents\\ChatGPT\\CouncilWorkspaces\\puls-logistika-v0.1\\scripts\\prepare-cloudflare-private.mjs",
+    "C:\\Users\\Рафаэль\\Documents\\ChatGPT\\CouncilWorkspaces\\puls-logistika-v0.1\\tests\\private-demo-gate.test.mjs",
+    "C:\\Users\\Рафаэль\\Documents\\ChatGPT\\CouncilWorkspaces\\puls-logistika-v0.1\\worker\\index.ts",
+    "C:\\Users\\Рафаэль\\Documents\\ChatGPT\\CouncilWorkspaces\\puls-logistika-v0.1\\public\\sw.js"
+  ],
+  "mode": "full"
+}

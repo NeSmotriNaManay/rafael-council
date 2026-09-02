@@ -1,0 +1,34 @@
+{
+  "title": "Private Cloudflare DEMO perimeter",
+  "product": "Puls Logistika",
+  "objective": "Review a separate hosting authentication gate before deployment",
+  "users": [
+    "demo owner testing on iPhone"
+  ],
+  "business_goal": "Test mobile PWA without a payment method or exposing demo operations anonymously",
+  "areas": [
+    "security",
+    "iam",
+    "qa",
+    "architecture"
+  ],
+  "constraints": [
+    "Only synthetic DEMO data",
+    "No paid services",
+    "Do not merge main",
+    "Do not inspect credentials or unrelated files",
+    "Review only named context",
+    "No change to existing warehouse permissions"
+  ],
+  "context_paths": [
+    "deploy/private-demo-gate.mjs",
+    "scripts/prepare-cloudflare-private.mjs",
+    "tests/private-demo-gate.test.mjs",
+    "worker/index.ts",
+    "public/sw.js"
+  ],
+  "required_agents": [],
+  "metadata": {
+    "stage": "pre-deployment"
+  }
+}
