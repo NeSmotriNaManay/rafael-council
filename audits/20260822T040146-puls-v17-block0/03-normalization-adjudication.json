@@ -1,0 +1,82 @@
+{
+  "run_id": "20260822T040146-puls-v17-block0",
+  "stage": "03-normalization-adjudication",
+  "inputs": [
+    "03-normalized-draft.json",
+    "03-normalized-alt.json"
+  ],
+  "rule_applied": "Merge only the same underlying risk with compatible remediation; do not preserve a composite finding when it double-counts an existing risk; keep materially distinct acceptance criteria separate.",
+  "identical_source_groups": 51,
+  "disputed_group_decisions": [
+    {
+      "origin_group": "draft:RAF-ARCH-002",
+      "sources": [
+        "application-security#3",
+        "frontend-engineer#2",
+        "operations-release#3",
+        "privacy-specialist#6",
+        "software-architect#3"
+      ],
+      "counterpart": "alt:RAF-ARCH-001 also adds devils-advocate#4",
+      "chosen_grouping": "custom",
+      "final_grouping": "Keep these five sources as the fail-closed DEMO-to-pilot boundary group; do not add the full composite devils-advocate#4 submission.",
+      "rationale": "The five sources already state one coherent deployment-boundary risk and compatible artifact/project/database/mode remediation. Adding the complete composite submission would import a separate migration-ledger acceptance criterion and make this finding double-counted."
+    },
+    {
+      "origin_group": "draft:RAF-STRAT-001",
+      "sources": [
+        "devils-advocate#4"
+      ],
+      "counterpart": "alt:RAF-ARCH-001 absorbs the full submission into the DEMO-to-pilot boundary",
+      "chosen_grouping": "custom",
+      "final_grouping": "Remove the standalone composite. Map devils-advocate#4 to the existing common data-schema-migration-lifecycle canonical group (draft RAF-DATA-001); record its DEMO-boundary clauses as duplicate corroboration in the normalization note, not as another canonical risk.",
+      "rationale": "Its unique claim is the ambiguous migration chain and separate migration-release acceptance, already the same underlying risk and remediation as RAF-DATA-001. Its seed/restore/environment clauses duplicate the boundary group. This preserves every material claim without a second composite finding."
+    },
+    {
+      "origin_group": "draft:RAF-PROD-003",
+      "sources": [
+        "devils-advocate#2",
+        "product-manager#5"
+      ],
+      "counterpart": "alt:RAF-PROD-002 also adds ux-architect#3",
+      "chosen_grouping": "alt",
+      "final_grouping": "One DEMO truthfulness and business-clock group with devils-advocate#2, product-manager#5 and ux-architect#3.",
+      "rationale": "All three submissions describe the same user risk: a fixed synthetic date is presented as current operational state. Scenario labelling and a single BusinessClock are compatible layers of the same remediation and can share one acceptance contract."
+    },
+    {
+      "origin_group": "draft:RAF-UX-004",
+      "sources": [
+        "ux-architect#3"
+      ],
+      "counterpart": "alt:RAF-PROD-002 merges it with devils-advocate#2 and product-manager#5",
+      "chosen_grouping": "alt",
+      "final_grouping": "Merge into the DEMO truthfulness and business-clock group; no standalone temporal-context canonical.",
+      "rationale": "The BusinessClock criterion directly removes the fixed-date/current-state mismatch identified by the other two sources. It is not an independent user harm once the combined acceptance verifies both the clock source and truthful labels."
+    },
+    {
+      "origin_group": "draft:RAF-FE-001",
+      "sources": [
+        "frontend-engineer#3",
+        "qa-experience-performance#4",
+        "simplicity-advocate#4"
+      ],
+      "counterpart": "alt:RAF-ARCH-005 plus alt:RAF-PERF-001",
+      "chosen_grouping": "alt",
+      "final_grouping": "Split into frontend feature boundaries (frontend-engineer#3, simplicity-advocate#4) and performance/load budgets (qa-experience-performance#4).",
+      "rationale": "A 3,535-line client module is a maintainability/change-boundary risk; absence of target-device bundle, latency and concurrent-load evidence is a release-performance risk. Modularization can pass while budgets fail, and measured performance can pass before refactoring, so their acceptance criteria are materially distinct."
+    },
+    {
+      "origin_group": "draft:RAF-OPS-002",
+      "sources": [
+        "operations-release#4",
+        "software-architect#5"
+      ],
+      "counterpart": "alt:RAF-OPS-001 plus alt:RAF-OPS-002",
+      "chosen_grouping": "alt",
+      "final_grouping": "Split into production backup/disaster recovery (operations-release#4) and safe DEMO restore atomicity/fencing (software-architect#5).",
+      "rationale": "Independent encrypted backup restored within RPO/RTO and a mode-gated, concurrency-safe DEMO reset are different failure modes. Either acceptance can pass while the other fails; shared restore terminology is not sufficient reason to merge them."
+    }
+  ],
+  "final_count_calculation": "51 unchanged canonical groups + 1 DEMO/pilot boundary + 1 DEMO truthfulness/business clock + 1 frontend boundaries + 1 performance budgets + 1 backup/DR + 1 safe DEMO restore = 57. devils-advocate#4 enriches the already-counted common migration-lifecycle group and creates no additional canonical.",
+  "final_expected_canonical_count": 57
+}

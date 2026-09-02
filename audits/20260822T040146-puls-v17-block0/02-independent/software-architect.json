@@ -1,0 +1,136 @@
+{
+  "summary": "Архитектурная оценка: 6.2/10. Текущий DEMO имеет понятные UI/API/domain/persistence слои, централизованные permission checks и ряд полезных инвариантов в D1, поэтому его можно продолжать демонстрировать на синтетических данных. Однако быстрое и безопасное превращение в пилот пока не подтверждено: границы бизнес-транзакций расходятся с границами коммитов, история миграций не воспроизводит фактическую схему, DEMO-композиция не отделена от pilot runtime, а аудит, восстановление и изображения остаются в одном изменяемом D1-контуре. P0 в текущем синтетическом DEMO не установлено; пять P1 ниже являются pilot gates и должны быть закрыты до подключения данных сотрудников.",
+  "findings": [
+    {
+      "area": "Надёжность / транзакционные границы",
+      "problem": "RAF-ARCH-001 — одна бизнес-операция коммитится несколькими независимыми порциями, поэтому утверждение заявки, фактическое изменение, уведомление и аудит не образуют единый атомарный use case.",
+      "evidence": [
+        "app/api/demo/requests/[id]/route.ts:99-104 сначала отдельным run() переводит change_request из pending в approved/rejected.",
+        "app/api/demo/requests/[id]/route.ts:106-231 только после смены статуса собирает изменения графика/сотрудника/ролей, уведомления и audit event и выполняет их вторым db.batch().",
+        "lib/demo-meals.ts:516-523 подтверждает атомарную выдачу питания, но записывает meal.issued в аудит отдельным последующим запросом.",
+        "app/api/demo/shifts/batch/route.ts:96-101 и app/api/demo/shifts/bulk/route.ts:47-52 коммитят изменения чанками по 80, а общий audit event добавляют лишь после всех чанков."
+      ],
+      "impact": "Система может показать руководителю принятое решение, но не применить график, перевод или временную роль; выдача питания и массовое редактирование могут остаться без достоверного аудита. Это затрагивает ключевые кадровые и операционные процессы.",
+      "risk": "Ошибка D1, лимит или прерывание Worker между коммитами оставит частично применённое состояние без автоматической компенсации. Повтор запроса не гарантирует безопасное завершение, потому что статус уже изменён или часть чанков уже записана.",
+      "severity": "P1",
+      "recommendation": "Ввести application-service/unit-of-work для каждого критичного сценария. Решение по заявке, доменные эффекты, уведомление/outbox и аудит выполнять одним атомарным batch. Для массовых операций либо ограничить объём одной транзакцией, либо создать идемпотентную operation record со статусами pending/running/completed/failed, resume и компенсацией. Добавить fault-injection и concurrency tests, проверяющие отсутствие промежуточных состояний.",
+      "estimated_effort": "7–12 рабочих дней",
+      "confidence": 0.99,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 4,
+      "complexity_score": 4
+    },
+    {
+      "area": "Данные / миграции / rollback",
+      "problem": "RAF-ARCH-002 — фактическая схема поддерживается тремя расходящимися источниками, а линейная история миграций уже нарушена двумя файлами 0002, не зарегистрированными в журнале.",
+      "evidence": [
+        "drizzle/meta/_journal.json:4-18 содержит только 0000_safe_thunderbird и 0001_strange_magus.",
+        "drizzle/0002_operational_timesheet_meals.sql:1-59 и drizzle/0002_shocking_songbird.sql:1-16 имеют одинаковый ordinal 0002, но описывают разные изменения.",
+        "db/runtime.ts:288-370 на runtime cold start выполняет CREATE, затем PRAGMA-проверки и последовательные ALTER TABLE; это отдельная ручная реализация схемы рядом с db/schema.ts и drizzle/*.sql.",
+        "package.json:19 предлагает только db:generate, а .github/workflows/quality.yml:27-30 не выполняет upgrade-path/schema-diff проверку; docs/ARCHITECTURE.md:65-69 прямо фиксирует необходимость свести runtime migrations и Drizzle SQL к одной production-стратегии."
+      ],
+      "impact": "Нельзя доказуемо восстановить текущую схему из канонической последовательности или предсказуемо обновить существующую D1-базу. Релиз и откат пилота будут зависеть от неявного состояния конкретной базы.",
+      "risk": "Падение между ALTER-операциями оставит частично обновлённую схему; параллельные cold starts могут столкнуться в схеме check-then-ALTER. Rollback приложения на старую версию не откатит уже применённый runtime DDL.",
+      "severity": "P1",
+      "recommendation": "Назначить один канонический migration ledger: переименовать/свести оба 0002 в однозначную последовательность, зафиксировать baseline текущей схемы и выполнять миграции отдельным release step, а не пользовательским запросом. В CI добавить empty→latest, N-1→latest, schema diff и rollback/forward rehearsal; для изменений применять expand-contract. Runtime оставить только для проверки версии и fail-closed readiness, а DEMO seed вынести в отдельную явную команду.",
+      "estimated_effort": "5–10 рабочих дней",
+      "confidence": 0.99,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 3,
+      "complexity_score": 4
+    },
+    {
+      "area": "DEMO→pilot / composition root",
+      "problem": "RAF-ARCH-003 — DEMO является не сменным адаптером, а сквозной runtime-моделью: режим развертывания, corporate identity, HR source, production clock/storage/audit/notification ports отсутствуют в composition root.",
+      "evidence": [
+        "lib/runtime-env.ts:1-14 определяет единственную runtime-зависимость DB и даже ошибку DEMO_RUNTIME_ENV_UNAVAILABLE; явного APP_MODE и pilot bindings нет.",
+        "worker/index.ts:29-45 без mode gate передаёт один и тот же Env приложению, а db/runtime.ts:529-537 при обращении запускает initialize() для DEMO-базы.",
+        "db/demo-seed.ts:65-66 закрепляет seed version и контрольную дату, а db/demo-seed.ts:117-126 содержит DEMO-аккаунты; эти зависимости находятся в том же runtime-контуре, который обслуживает API.",
+        "docs/SECURITY.md:89-90 классифицирует отсутствие corporate identity/deprovisioning и непригодность DEMO для ПДн как P0-риски будущего пилота; docs/ARCHITECTURE.md:67-68 отмечает фиксированную DEMO-дату и отсутствие production identity provider/background jobs/object storage."
+      ],
+      "impact": "Подключение сотрудников — это не конфигурационное переключение, а затрагивающий большинство слоёв рефакторинг. Обещание быстро перейти из согласованного DEMO в рабочий пилот пока не обеспечено архитектурной границей.",
+      "risk": "Если подключить реальные данные к существующему runtime, в контуре останутся DEMO seed/accounts, restore и локальные реализации идентификации, уведомлений, файлов и аудита. Это создаёт риск смешения синтетических и персональных данных и небезопасного deprovisioning.",
+      "severity": "P1",
+      "recommendation": "Ввести fail-closed APP_MODE=demo|pilot и явный composition root с портами IdentityProvider, PersonnelSource, BusinessClock, BlobStorage, AuditSink и NotificationChannel. DEMO должен подключать seed/local adapters, pilot — корпоративные bindings; DEMO login/seed/restore обязаны быть недоступны в pilot build/runtime. Закрепить это архитектурным решением и автоматическим pilot-smoke test, который падает при наличии DEMO account или restore route.",
+      "estimated_effort": "10–20 рабочих дней поэтапно",
+      "confidence": 0.98,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 5,
+      "complexity_score": 5
+    },
+    {
+      "area": "Аудит / границы доверия",
+      "problem": "RAF-ARCH-004 — audit trail хранится как обычная изменяемая таблица в той же D1 и том же административном/failure domain, что и бизнес-данные; reset способен удалить весь журнал.",
+      "evidence": [
+        "db/schema.ts:238-250 объявляет audit_events как обычную sqliteTable только с индексами по времени и объекту; append-only или tamper-evident механизма нет.",
+        "db/runtime.ts:540-558 включает DELETE FROM audit_events в DEMO reset.",
+        "docs/ARCHITECTURE.md:69 признаёт, что аудит пока является обычной таблицей, а docs/SECURITY.md:94 требует внешний append-only/SIEM и retention как меру для P1-риска.",
+        "lib/demo-meals.ts:516-523 показывает дополнительный failure mode: критическое событие может быть успешно применено до отдельной записи audit event."
+      ],
+      "impact": "Журнал не может служить независимым доказательством действий операторов и администраторов, основой расследования инцидентов или надёжным контролем операций с персональными данными.",
+      "risk": "Компрометация привилегированного доступа к D1, ошибочный reset или сбой после доменного коммита позволяют изменить, удалить либо не создать след критической операции.",
+      "severity": "P1",
+      "recommendation": "Записывать transactional outbox вместе с доменной операцией, затем экспортировать события в отдельный append-only/SIEM/WORM-контур с retention, контролем доступа и наблюдаемой задержкой доставки. Добавить последовательность/hash-chain или внешний immutable event id для выявления пропусков. D1 audit оставить как удобную read-модель, но не как источник доверия; до готовности внешнего sink реальные данные не подключать.",
+      "estimated_effort": "8–15 рабочих дней плюс инфраструктура",
+      "confidence": 0.99,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 4,
+      "complexity_score": 4
+    },
+    {
+      "area": "Восстановление / эксплуатационная отказоустойчивость",
+      "problem": "RAF-ARCH-005 — system/restore является разрушительным delete-then-reseed без атомарного cutover, maintenance fence и проверенного отката.",
+      "evidence": [
+        "db/runtime.ts:540-564 сначала одним batch удаляет таблицы, затем сбрасывает module-global initialization и отдельным вызовом заново создаёт/засевает базу.",
+        "app/api/demo/system/restore/route.ts:16-26 пишет событие восстановления только после reseed; ошибка возвращает 500 без компенсации или восстановления предыдущего состояния.",
+        "tests/v08-worker.integration.test.mjs:656-682 проверяет только успешный happy path и роли, но не сбой посередине и не конкурентные запросы.",
+        "docs/DATABASE.md:74-76 прямо говорит, что текущий restore — только DEMO seed, не backup; production backup, шифрование, retention и restore drill отсутствуют."
+      ],
+      "impact": "Даже DEMO может остаться пустым или частично засеянным при ошибке, а для пилота нет подтверждённых RPO/RTO и способа вернуть пользовательские данные.",
+      "risk": "Запросы, уже прошедшие ensureDemoDatabase(), могут выполняться во время reset; сбой после DELETE уничтожит рабочее состояние до завершения reseed. Перенос этого механизма в pilot означал бы необратимую потерю данных.",
+      "severity": "P2",
+      "recommendation": "Жёстко отключить endpoint вне demo mode. Для DEMO добавить maintenance lock/generation fence и fault-injection/concurrency test; безопаснее готовить и валидировать новый snapshot до переключения binding. Для пилота отдельно определить RPO/RTO, encrypted snapshots, retention, point-in-time/restore procedure, ответственных и регулярный restore drill с проверкой целостности.",
+      "estimated_effort": "3–6 дней для DEMO fence; 8–15 дней плюс инфраструктура для pilot backup/restore",
+      "confidence": 0.99,
+      "impact_score": 4,
+      "risk_score": 4,
+      "cost_score": 3,
+      "complexity_score": 4
+    },
+    {
+      "area": "Файлы / производительность / безопасность данных",
+      "problem": "RAF-ARCH-006 — изображения кодируются в base64, сохраняются внутри JSON в D1 и возвращаются вместе со списком справочника; отдельной границы blob storage и обработки недоверенных файлов нет.",
+      "evidence": [
+        "app/components/DirectoryView.tsx:452-485 читает загруженные файлы через FileReader.readAsDataURL() и помещает строку в payload.",
+        "lib/information-content.ts:57-63 разрешает data:image до 650000 символов, строки 109-132 допускают до трёх фотографий или план, а строки 175-177 сериализуют весь payload_json размером до 1500000 символов.",
+        "app/api/demo/directory/route.ts:19-33 выполняет SELECT * по всем доступным information_items и возвращает publicInformationItem для каждого элемента, поэтому бинарные payloads входят в общий API-ответ.",
+        "docs/SECURITY.md:95 фиксирует изображения внутри D1 как P1 и требует object storage, malware scanning и content policy; docs/ROADMAP.md:46-48 оставляет это задачей pilot design."
+      ],
+      "impact": "Рост числа материалов увеличивает размер D1, чтений, резервных копий и каждого списка справочника; мобильный интерфейс получает изображения до того, как они потребуются. Файлы нельзя независимо сканировать, ограничивать по lifecycle и доставлять оптимально.",
+      "risk": "При переходе к пользовательским загрузкам MIME-проверка строки не заменяет проверку magic bytes и malware scan. Большие base64 payloads могут вызвать высокую задержку, лимиты Worker/D1 и отказ загрузки справочника целиком.",
+      "severity": "P1",
+      "recommendation": "Ввести BlobStorage adapter: прямую/предподписанную загрузку с лимитами, проверкой magic bytes, декодированием, malware scan и состояниями quarantined/approved/rejected. В D1 хранить только object id, метаданные, hash и статус; список возвращать без тела файла, а доставку делать отдельным контролируемым URL с resize/cache. Для DEMO допустим in-memory/data-url adapter, но pilot composition обязан использовать object storage.",
+      "estimated_effort": "5–10 рабочих дней плюс инфраструктура",
+      "confidence": 0.99,
+      "impact_score": 4,
+      "risk_score": 5,
+      "cost_score": 3,
+      "complexity_score": 3
+    }
+  ],
+  "missed_opportunities": [
+    "Нет формального pilot-readiness manifest, который машинно подтверждает mode, identity provider, migration version, audit sink, backup readiness и отсутствие DEMO accounts/routes перед публикацией.",
+    "Нет общего idempotency contract для критичных POST/decision/bulk операций и operation status endpoint для безопасного повтора после сетевого таймаута.",
+    "Нет наблюдаемой эксплуатационной модели: correlation/request id, структурированных метрик по ошибкам D1, latency, outbox lag и alerts, позволяющих отличить частичный отказ от успешной операции."
+  ],
+  "questions": [
+    "Пилот будет отдельным Cloudflare deployment/binding или тем же deployment с переключением режима; кто утверждает необратимую границу между DEMO и ПДн-контуром?",
+    "Какой механизм становится единственным источником истины для production migrations и кто имеет право запускать migration/rollback в D1?",
+    "Какие RPO, RTO, retention и срок хранения неизменяемого аудита согласованы с ИБ, HR и владельцем процесса?",
+    "Какие корпоративные системы выбраны для SSO/deprovisioning, кадрового источника, object storage, внешних уведомлений и SIEM, и доступны ли их тестовые контуры до начала доработок?"
+  ]
+}

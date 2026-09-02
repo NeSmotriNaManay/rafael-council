@@ -1,0 +1,22 @@
+{
+  "responses": [
+    {
+      "finding_id": "RAF-OPS-002",
+      "response": "ACCEPT",
+      "argument": "Критика справедлива: политика, настроенный export или наличие backup-файла не закрывают finding. Исходная acceptance уже требует восстановления в изоляции, но рекомендацию следует сделать однозначной: завершением считается только независимый drill, который доказывает согласованность данных, доступность recovery-копии вне повреждённого контура и фактическое соблюдение RPO/RTO.",
+      "revised_recommendation": "Владелец операции утверждает классы данных, retention, RPO/RTO и роли доступа. Реализовать encrypted independent backup с мониторингом и recovery point перед migration/deploy; затем восстановить его в изолированный контур и проверить integrity, golden reads, permissions и измеренное время. Только успешный drill закрывает RAF-OPS-002; DEMO reset не считается backup."
+    },
+    {
+      "finding_id": "RAF-OPS-003",
+      "response": "PARTIAL",
+      "argument": "Принимаю возражение против полной observability platform до thin pilot: evidence не требует нового vendor или широкого tracing. Однако одной доступности сервиса недостаточно — critical journeys должны быть наблюдаемы до пилота, иначе scan/login/schedule failures обнаружит пользователь. Правильная корректировка — поэтапный минимальный telemetry contract, а не снижение требования.",
+      "revised_recommendation": "Первый pilot gate: redacted structured logs с request/correlation/operation ID, SLIs/SLO и простые alerts/synthetic probes для login/session, employee home, meal scan и schedule mutation; зафиксировать baseline и error budgets. Reports, security events, distributed tracing и расширенные dashboards добавлять по подтверждённому pilot scope и инцидентам, без преждевременной observability-платформизации."
+    },
+    {
+      "finding_id": "RAF-REL-001",
+      "response": "ACCEPT",
+      "argument": "Критика точно усиливает исходный finding: manifest сам по себе не доказывает, что были опубликованы описанные им bytes. Различия между quality workflow (pinned Node/npm ci) и publish workflow (floating Node/npm install) подтверждают возможность неповторимой пересборки. Поэтому enforcement exact-byte promotion и rollback rehearsal должны быть явными acceptance conditions.",
+      "revised_recommendation": "В защищённом workflow один раз собирать immutable artifact через pinned runtime и npm ci; manifest связывает commit, lock digest, artifact hash, migration version, checks и approvals. Продвигать те же bytes между раздельными DEMO/staging/pilot projects и DB bindings, запретить rebuild/bypass, выполнить post-deploy smoke и rollback rehearsal по тому же manifest."
+    }
+  ]
+}

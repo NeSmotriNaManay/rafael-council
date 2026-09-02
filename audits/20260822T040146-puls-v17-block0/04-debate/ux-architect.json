@@ -1,0 +1,64 @@
+{
+  "responses": [
+    {
+      "finding_id": "RAF-UX-003",
+      "position": "CHALLENGE",
+      "argument": "Underlying state contradiction is P1 for pilot, but обязательный logout/401 is not the only valid product contract. «Рабочая сессия оператора» may end while the authenticated operator still needs incident history or handoff; the essential invariant is that scan cannot proceed without a new active operational session.",
+      "evidence": [
+        "app/page.tsx:279-283 и 1793-1800 — «Сканирование» остаётся отдельным navigation item, а завершение только setActive(false) и toast.",
+        "app/api/demo/operator/actions/route.ts:50-77 — session_finished writes audit/notifications but no server-side operator-session state; scan route therefore has nothing to enforce."
+      ],
+      "proposed_change": "Определить server-side state machine Start/Active/Finishing/Finished/Handover. После Finish scan endpoint должен стабильно отказать (например, session_inactive), а UI предложить явное «Начать новую сессию» или handoff; revoke auth использовать только если owner решит, что Finish означает logout. Acceptance проверяет оба маршрута и audit chronology."
+    },
+    {
+      "finding_id": "RAF-UX-001",
+      "position": "EXTEND",
+      "argument": "Async states должны проектироваться на уровне пользовательского решения: локальная ошибка одного виджета не обязана блокировать весь dashboard, но значение, нужное для подтверждения графика или питания, нельзя заменять нулём. Recovery action и последствия stale/partial data должны быть видны рядом с задачей.",
+      "evidence": [
+        "app/page.tsx:2835-2845 — manager summary при частичной загрузке сохраняет nullable данные и вычисляет operational metrics с zero fallbacks.",
+        "app/page.tsx:3351-3378 — audit failure сообщается только toast, а summary продолжает выглядеть как заполненный нулями/100%."
+      ],
+      "proposed_change": "Составить endpoint→decision map и для каждого региона выбрать blocking, partial-last-good, stale или verified-empty state; показать last updated, affected fields и next action. E2E должен проверять, что пользователь не может принять критичное решение на unknown data и может безопасно retry/resume."
+    },
+    {
+      "finding_id": "RAF-PROD-003",
+      "position": "AGREE",
+      "argument": "Сценарное время — часть information architecture: пользователь должен один раз понять, в каком мире находятся все экраны, а затем видеть последовательные даты/статусы. Повторяющиеся точечные оговорки DEMO не компенсируют противоречащие им «сегодня» и «живые данные».",
+      "evidence": [
+        "db/demo-seed.ts:65-66 — scenario reference date фиксирована на 2026-08-10.",
+        "app/page.tsx:1902 и 2873-2876 — интерфейс одновременно показывает конкретное 10 августа и относительные «Сегодня»/«В смене сегодня»/«живые данные»."
+      ],
+      "proposed_change": "Ввести постоянный scenario context в shell: «Синтетический сценарий · дата 10.08.2026», общий BusinessClock и единый словарь source/freshness. На уровне страниц показывать только уместную короткую дату; exports включают context metadata. Поставить перед любым leadership-demo block."
+    },
+    {
+      "finding_id": "RAF-UX-002",
+      "position": "ALTERNATIVE",
+      "argument": "Проблема не только responsive CSS: 7–9 равноправных разделов заставляют пользователя помнить структуру продукта, а horizontal mobile bar скрывает существование следующих задач. Простое «Ещё» без переразметки может лишь перенести этот cognitive load в drawer.",
+      "evidence": [
+        "app/page.tsx:284-302 — НС получает 7, руководитель 9 top-level destinations.",
+        "docs/USER_FLOWS.md:49-56 и app/page.tsx:1402 — выбор диапазона графика зависит от Shift+click, недоступного обычному touch-потоку."
+      ],
+      "proposed_change": "Построить per-role task IA: 3–5 persistent high-frequency/urgent destinations, один role hub для остальных и context links из dashboard/notifications. Заменить Shift+click явным range flow. Проверять на 360/390/768px завершение задач, discovery и back/resume, а не только отсутствие overflow."
+    },
+    {
+      "finding_id": "RAF-UI-001",
+      "position": "EXTEND",
+      "argument": "Для склада acceptance должна учитывать скорость, движение и перчатки, а не только формальную видимость. 7px статусы и 19px destructive control создают высокую interaction cost; однако увеличение каждой ячейки без альтернативного обзора способно разрушить сканирование плотного табеля.",
+      "evidence": [
+        "app/globals.css:795-806 и 1342-1344 — operational labels/actions имеют 7px текст, 30px controls и 19×19px revoke button.",
+        "docs/DESIGN_SYSTEM.md:83-85,119-123 — плотные матрицы допускаются, но ключевые действия и touch-зоны должны оставаться доступными и не меньше 44px."
+      ],
+      "proposed_change": "P1 исправления сначала применить к critical actions, scanner, QR и decision/status copy; для плотных матриц дать 44px hit area, zoom/detail view и sticky context вместо простого масштабирования всего grid. Принять только после warehouse-device task test плюс contrast/focus/zoom evidence."
+    },
+    {
+      "finding_id": "RAF-A11Y-001",
+      "position": "EXTEND",
+      "argument": "Focus lifecycle должен сохранять не только техническую позицию, но и контекст задачи: после cancel/success/error пользователь возвращается к инициировавшей строке, а не в начало страницы. Для длинных management lists это существенно снижает повторный поиск и риск действия над другой записью.",
+      "evidence": [
+        "app/page.tsx:390-421 — общий dialog не хранит trigger и не задаёт initial/return focus.",
+        "app/page.tsx:1911-1914 — многочисленные row-level actions открываются из повторяющегося списка, где потеря контекста особенно вероятна."
+      ],
+      "proposed_change": "Дополнить primitive контрактом task continuity: trigger identity, initial focus по цели, return to same row/control after close, focus on persistent error after failed submit и preservation of form data. Для удалённой строки после success переводить focus на предсказуемый next item или list heading с announcement."
+    }
+  ]
+}

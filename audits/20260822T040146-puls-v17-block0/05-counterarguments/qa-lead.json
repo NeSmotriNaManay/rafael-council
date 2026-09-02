@@ -1,0 +1,22 @@
+{
+  "responses": [
+    {
+      "finding_id": "RAF-QA-001",
+      "response": "ACCEPT",
+      "argument": "Критика справедлива: frozen Clock устраняет недетерминизм, но не определяет правильный контракт. Route возвращает currently visible records, а тест ожидает total seed count; менять число только ради зелёного CI нельзя. Сначала владелец продукта должен определить semantics, затем QA кодирует её в boundary tests.",
+      "revised_recommendation": "Зафиксировать owner-approved directory contract: total или currently visible, inclusivity validFrom/validUntil и timezone. После этого внедрить Clock/frozen now и отдельные fixtures/assertions для before, inside, exact expiry и after; full suite должен проходить независимо от host date. Не корректировать expected count без зафиксированного контракта."
+    },
+    {
+      "finding_id": "RAF-QA-004",
+      "response": "PARTIAL",
+      "argument": "Принимаю ограничение scope: автоматизация всех controls и комбинаций ролей до ближайшего DEMO была бы дорогой и хрупкой. Одновременно сохраняю P1 как pilot gate, потому что критичные mutations, denials и recovery сейчас обходятся прямыми API checks. Для синтетического DEMO допустим P2 residual risk только при явном disclosure и зелёном smoke.",
+      "revised_recommendation": "Установить dual gate. DEMO: зелёный critical smoke и опубликованный список непокрытых рисков. Pilot: настоящие UI happy+negative+retry/recovery journeys с server effect, начиная с operator scan/lost response, supervisor request/approval или transfer, manager schedule/timesheet mutation и employee QR/session recovery; затем расширять по pilot scope и дефектам."
+    },
+    {
+      "finding_id": "RAF-QA-005",
+      "response": "ACCEPT",
+      "argument": "Критика справедливо предупреждает о traceability theatre: строка в таблице не является evidence. Исходный подход следует сделать machine-checkable и привязать к exact release, environment и сроку действия; иначе зелёные headline counts снова подменят доказательство конкретного требования.",
+      "revised_recommendation": "Хранить versioned trace manifest со stable BR/DEC/API/UX ID, risk, positive и negative test ID, expected result, immutable evidence URL, commit и artifact digest, environment/device, owner, expiry и явным GAP. CI проверяет ссылки и freshness; DEMO exit/pilot entry подписываются только против exact release SHA, а просроченный evidence автоматически возвращается в owned GAP."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "summary": "Контрольная точка Block 0 содержит 57 канонических RAF: 42 P1, 15 P2 и 0 P0. Детерминированные итоги: 45 APPROVED, 2 EXPERIMENT, 6 OWNER_DECISION, 3 NEEDS_RESEARCH, 1 BACKLOG; кворум достигнут по всем 57 находкам, валидных и невалидных вето нет. Вердикт разделён: DEMO — CONDITIONAL GO только в режиме синтетических данных и с явными ограничениями; корпоративный пилот с данными сотрудников — NO-GO до закрытия owner/research, data, IAM/security/privacy и operational gates. Сильная основа подтверждена прохождением lint, production build, artifact validation и 7/7 E2E; при этом unit/integration baseline остаётся 33/34 до утверждения контракта RAF-QA-001. Несогласие не скрыто: сохранены 84 отличающихся голоса по 18 находкам и 21 нормализационное напряжение; консенсус не считается доказательством. Ограничение процесса: 17 ролей прошли стадии последовательно в четырёх переиспользуемых native worker contexts; blind independent stage сохранила изоляцию выводов, но это не 17 статистически независимых runtime.",
+  "contradictions": [
+    "Техническая DEMO-основа воспроизводится по lint/build/artifact/E2E, но общий test gate не зелёный: RAF-QA-001 сохраняет открытым выбор между total seed и currently visible, границами validFrom/validUntil и timezone.",
+    "Интерфейс предъявляет авторитетные смыслы «табель», «заказ» и «завершить сессию», хотя official/payroll status, supplier lifecycle и server-side operator-session contract не утверждены (RAF-LEG-001, RAF-PROD-001, RAF-UX-003).",
+    "Для DEMO полезен runtime APP_MODE seam, но для пилота он не заменяет раздельные artifacts, projects, credentials и data planes; эта граница сохранена в RAF-ARCH-002.",
+    "Действующее решение запрещает offline-авторизацию, а операциям склада нужна непрерывность; RAF-OPS-001 оставляет ручной fallback только будущей альтернативой отдельного решения.",
+    "Структурная сложность frontend доказана, но latency regression не измерена: поэтому RAF-FE-001 остаётся BACKLOG, RAF-PERF-001 — EXPERIMENT, а полный rewrite не обоснован.",
+    "По severity UI/accessibility есть расхождения P1/P2; нормализация сохранила более строгую оценку и обе мотивации в RAF-UI-001, RAF-UI-002 и RAF-UX-001; это не превращает голосование в доказательство."
+  ],
+  "research_gaps": [
+    "RAF-PRIV-002 (NEEDS_RESEARCH): нет целостного data map/record of processing, связывающего поля и производные данные с целью, основанием, source of truth, controller/processor, получателями, retention/rights path и employee-monitoring/DPIA assessment.",
+    "RAF-PRIV-004 (NEEDS_RESEARCH): не утверждены цель, основание, permissions и distribution controls для идентифицируемых meal/timekeeping exports; нужно отдельно проверить aggregated-by-default и контролируемую выдачу идентифицируемых отчётов.",
+    "RAF-PRIV-005 (NEEDS_RESEARCH): нет end-to-end retention, expiry/anonymization/purge, legal-hold и rights/deletion workflow для дублируемых и исторических данных сотрудников с учётом dataset, purpose и юрисдикции."
+  ],
+  "owner_choices": [
+    "RAF-LEG-001 (OWNER_DECISION): HR/Legal/Product должны определить, является ли «табель» официальным/payroll документом или только оперативным предварительным учётом; до решения UI и exports должны нести явный неофициальный статус.",
+    "RAF-PROD-001 (OWNER_DECISION): выбрать между «Рекомендацией к заказу» с явным ручным handoff и цифровым жизненным циклом заказа draft→sent→confirmed→delivered; цифровой цикл допустим только при наблюдаемом acknowledgement поставщика.",
+    "RAF-PROD-004 (OWNER_DECISION): утвердить field-authority matrix для критичных HR/warehouse/meal/role полей: system of record, sync, effective-date semantics, conflict rule, owner correction, audit и reconciliation.",
+    "RAF-QA-001 (OWNER_DECISION): утвердить directory contract — total или currently visible, inclusivity validFrom/validUntil и timezone; лишь после этого фиксировать Clock/fixtures и expected count.",
+    "RAF-QA-006 (OWNER_DECISION): утвердить корпоративную browser/device support matrix для desktop/mobile, реальных phone/kiosk, HID scanner и print/export; не расширять test scope за пределы утверждённой матрицы.",
+    "RAF-UX-003 (OWNER_DECISION): выбрать individual или shared-kiosk operator-session contract и связанную server-side семантику finish/handover/re-login; после finish новые scan не должны авторизовываться без активной рабочей сессии."
+  ]
+}

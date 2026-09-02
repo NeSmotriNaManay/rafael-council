@@ -1,0 +1,1163 @@
+{
+  "run_id": "20260822T040146-puls-v17-block0",
+  "status": "PENDING_IMPLEMENTATION",
+  "block_order": {
+    "schema_version": "1.0",
+    "audit_id": "20260822T040146-puls-v17-block0",
+    "planning_principle": "One implementation block at a time. A block starts only after the previous block's evidence is accepted. Every change is traceable to a RAF finding, committed to GitHub through a dedicated branch and reviewed pull request.",
+    "blocks": [
+      {
+        "order": 1,
+        "id": "block-1-decisions-and-baseline",
+        "title": "Решения владельца, исследования и правдивый baseline",
+        "objective": "Закрыть обязательные продуктовые и юридические решения, убрать ложноположительный baseline и отделить демонстрационные допущения от готовности пилота.",
+        "scope": "Owner decisions, privacy research, pilot boundaries, acceptance contracts, deterministic tests, approved demo/pilot truth contract and restore controls.",
+        "required_perspectives": [
+          "product",
+          "legal",
+          "privacy",
+          "qa",
+          "operations",
+          "ux"
+        ],
+        "dependencies": [
+          "Контрольная точка v1.7 (блок 0) принята как исходный реестр"
+        ],
+        "entry_criteria": [
+          "Реестр 57 RAF и детерминированные решения блока 0 опубликованы в GitHub",
+          "Код продукта остаётся на зафиксированном commit 7480163f30cfc39f13921cf435d81731191ae5b2",
+          "Для каждого owner/research вопроса назначены ответственный и срок"
+        ],
+        "internal_gates": [
+          {
+            "phase": 1,
+            "name": "Решения и исследования до реализации",
+            "finding_ids": [
+              "RAF-LEG-001",
+              "RAF-PRIV-002",
+              "RAF-PRIV-004",
+              "RAF-PRIV-005",
+              "RAF-PROD-001",
+              "RAF-PROD-004",
+              "RAF-QA-001",
+              "RAF-QA-006",
+              "RAF-UX-003"
+            ],
+            "gate": "Ни одна implementation-ветка блока 1 не начинается, пока решения и research artifacts не приняты и не записаны."
+          },
+          {
+            "phase": 2,
+            "name": "Реализация правдивого baseline",
+            "finding_ids": [
+              "RAF-PRIV-001",
+              "RAF-PROD-002",
+              "RAF-PROD-005",
+              "RAF-QA-005",
+              "RAF-OPS-005"
+            ],
+            "gate": "Реализация следует только утверждённым контрактам фазы 1; UI-тексты и визуальная маркировка остаются в Block 2."
+          }
+        ],
+        "finding_ids": [
+          "RAF-LEG-001",
+          "RAF-PRIV-001",
+          "RAF-PRIV-002",
+          "RAF-PRIV-004",
+          "RAF-PRIV-005",
+          "RAF-PROD-001",
+          "RAF-PROD-002",
+          "RAF-PROD-004",
+          "RAF-PROD-005",
+          "RAF-QA-001",
+          "RAF-QA-005",
+          "RAF-QA-006",
+          "RAF-UX-003",
+          "RAF-OPS-005"
+        ],
+        "exit_evidence": [
+          "Шесть решений владельца записаны с обоснованием, владельцем и датой пересмотра",
+          "Три privacy research-gate закрыты проверяемыми артефактами",
+          "Baseline тестов детерминированно зелёный; интеграционные сценарии изолированы",
+          "Утверждены demo/pilot truth contract, матрица происхождения данных и точная терминология; их применение ко всем UI-текстам явно передано в Block 2",
+          "Определены acceptance matrix, browser/device matrix и безопасное восстановление demo-состояния"
+        ],
+        "github_workflow": "Issue на каждый согласованный пакет RAF → ветка codex/block-1-* → draft PR → проверки и доказательства → повторный совет → merge только после принятия."
+      },
+      {
+        "order": 2,
+        "id": "block-2-ux-ui-design",
+        "title": "UX, UI и дизайн",
+        "objective": "Довести пользовательский опыт и визуальное исполнение до согласованного уровня качества без ограничения текущей компоновкой, сохранив только те решения, которые выдерживают оценку совета.",
+        "scope": "Каждый экран, кнопка, форма, иконка, текст, шрифт, состояние, mobile и accessibility",
+        "required_perspectives": [
+          "ux",
+          "ui",
+          "brand",
+          "accessibility",
+          "frontend"
+        ],
+        "dependencies": [
+          "Приняты продуктовые решения, operator-session semantics и acceptance contracts блока 1"
+        ],
+        "entry_criteria": [
+          "Truth contract и терминология блока 1 утверждены",
+          "Составлен полный inventory экранов, компонентов, ролей, состояний и viewport",
+          "Зафиксированы исходные desktop/mobile screenshots и accessibility baseline"
+        ],
+        "internal_gates": [
+          {
+            "phase": 1,
+            "name": "Исследование IA и дизайн-направления",
+            "finding_ids": [
+              "RAF-UX-002",
+              "RAF-QA-007"
+            ],
+            "gate": "Mobile IA experiment, content hierarchy и экранно-состоянийная матрица приняты до масштабного редизайна."
+          },
+          {
+            "phase": 2,
+            "name": "Система и реализация",
+            "finding_ids": [
+              "RAF-A11Y-001",
+              "RAF-A11Y-002",
+              "RAF-A11Y-003",
+              "RAF-PROD-003",
+              "RAF-UI-001",
+              "RAF-UI-002",
+              "RAF-UI-003",
+              "RAF-UX-001"
+            ],
+            "gate": "Изменения вносятся небольшими PR по согласованной системе, с visual regression и accessibility evidence."
+          },
+          {
+            "phase": 3,
+            "name": "Повторная оценка",
+            "finding_ids": [],
+            "gate": "Совет повторно оценивает каждый экран и ключевое состояние; блок закрывается только при оценке ≥9/10 и визуальных доказательствах."
+          }
+        ],
+        "finding_ids": [
+          "RAF-A11Y-001",
+          "RAF-A11Y-002",
+          "RAF-A11Y-003",
+          "RAF-PROD-003",
+          "RAF-QA-007",
+          "RAF-UI-001",
+          "RAF-UI-002",
+          "RAF-UI-003",
+          "RAF-UX-001",
+          "RAF-UX-002"
+        ],
+        "exit_evidence": [
+          "Повторная оценка ≥9 и визуальные доказательства",
+          "Скриншоты всех экранов и ключевых состояний на desktop и mobile до/после",
+          "Проверены default, hover, focus, active, disabled, loading, empty, error, success и permission-denied состояния",
+          "Пройдены keyboard-only, screen reader semantics, contrast, zoom/reflow и reduced-motion проверки",
+          "Нет незакрытых P0/P1 по UX, UI, brand, accessibility или frontend"
+        ],
+        "github_workflow": "Согласованный design brief и матрица экранов → ветка codex/block-2-* → небольшие reviewable PR → visual regression и accessibility evidence → повторный совет с оценкой по каждому экрану → merge при оценке ≥9/10."
+      },
+      {
+        "order": 3,
+        "id": "block-3-domain-data-integrity",
+        "title": "Доменная логика, данные и отчётность",
+        "objective": "Сделать переходы состояний, расчёты и отчёты атомарными, воспроизводимыми и основанными на одном источнике истины.",
+        "scope": "Domain state machine, transactional mutations, time and aggregation semantics, exports and reporting truth.",
+        "required_perspectives": [
+          "architecture",
+          "database",
+          "analytics",
+          "product",
+          "qa"
+        ],
+        "dependencies": [
+          "Приняты правила рабочего времени, смен, питания и authoritative workforce source из блока 1"
+        ],
+        "entry_criteria": [
+          "Domain glossary, owner decisions и temporal rules утверждены",
+          "Контрольные data fixtures и ожидаемые расчёты зафиксированы",
+          "Есть backup текущей схемы и проверяемый rollback plan"
+        ],
+        "internal_gates": [
+          {
+            "phase": 0,
+            "name": "Единый migration ledger",
+            "finding_ids": [
+              "RAF-DATA-001"
+            ],
+            "gate": "Canonical migration ledger и проверки empty→latest/N-1→latest зелёные до любого schema-changing PR блока 3."
+          }
+        ],
+        "finding_ids": [
+          "RAF-ARCH-001",
+          "RAF-BI-001",
+          "RAF-BI-002",
+          "RAF-BI-003",
+          "RAF-BI-004",
+          "RAF-DATA-001",
+          "RAF-DATA-002",
+          "RAF-DATA-003",
+          "RAF-DATA-004",
+          "RAF-DATA-005",
+          "RAF-SIM-001"
+        ],
+        "exit_evidence": [
+          "State-transition contract и инварианты покрыты unit/integration/property tests",
+          "Конкурентные и повторные запросы не создают дубли, частичные записи или расхождения",
+          "UI, API, export и analytics дают одинаковые результаты на контрольных наборах",
+          "Timezone, границы дня/смены и исторические изменения проверены отдельными сценариями"
+        ],
+        "github_workflow": "Контракт и миграционный план в Issue → отдельные schema/domain/API PR → обратная совместимость и data fixtures → совет и merge после проверки инвариантов."
+      },
+      {
+        "order": 4,
+        "id": "block-4-pilot-trust-boundary",
+        "title": "Контур доверия пилота: IAM, безопасность и приватность",
+        "objective": "Заменить демонстрационные механизмы доверия на пригодный для пилота контур идентификации, авторизации, аудита и защиты персональных данных.",
+        "scope": "Authentication, authorization, session lifecycle, identity provisioning, auditability, privacy controls and security boundary.",
+        "required_perspectives": [
+          "security",
+          "iam",
+          "privacy",
+          "architecture",
+          "operations",
+          "qa"
+        ],
+        "dependencies": [
+          "В блоке 1 согласованы legal/privacy basis, retention и authoritative identity source",
+          "Доменная модель и транзакционные границы блока 3 стабильны"
+        ],
+        "entry_criteria": [
+          "Утверждены IdP/HR authority, stable identifiers, deprovisioning SLA и kiosk/individual operating model",
+          "Privacy inventory, purposes, recipients, retention и legal-hold rules приняты",
+          "Threat model и перечень privileged actions согласованы"
+        ],
+        "finding_ids": [
+          "RAF-ARCH-002",
+          "RAF-AUDIT-001",
+          "RAF-IAM-001",
+          "RAF-IAM-002",
+          "RAF-IAM-003",
+          "RAF-IAM-004",
+          "RAF-IAM-005",
+          "RAF-IAM-006",
+          "RAF-PRIV-003",
+          "RAF-SEC-001"
+        ],
+        "exit_evidence": [
+          "Ни один privileged action не доверяет role, user или warehouse из клиента",
+          "Session, MFA/SSO decision, provisioning/deprovisioning и emergency access проверены",
+          "Audit trail защищён от незаметного изменения и связывает действие с подтверждённой личностью",
+          "Threat model, abuse tests, dependency scan и privacy controls не имеют незакрытых P0/P1",
+          "Реальные данные сотрудников запрещены до принятия этого шлюза"
+        ],
+        "github_workflow": "Threat model и ADR → изолированные security PR → security tests и red-team evidence → повторный совет → pilot-data gate только после merge."
+      },
+      {
+        "order": 5,
+        "id": "block-5-warehouse-service-workflow",
+        "title": "Складской сервис и операционный процесс",
+        "objective": "Проверить и довести сквозной рабочий процесс склада, включая исключения, поддержку, ответственность и восстановление обслуживания.",
+        "scope": "Operational service blueprint, warehouse exceptions, support ownership, escalation and continuity of critical workflows.",
+        "required_perspectives": [
+          "operations",
+          "product",
+          "ux",
+          "qa",
+          "support"
+        ],
+        "dependencies": [
+          "Product decisions блока 1 и pilot trust boundary блока 4 приняты"
+        ],
+        "entry_criteria": [
+          "Определены реальные роли, площадка и representative operating scenarios",
+          "Назначены владельцы сервиса, поддержки и эскалации",
+          "Staging безопасно отделён от production data"
+        ],
+        "finding_ids": [
+          "RAF-OPS-001"
+        ],
+        "exit_evidence": [
+          "Service blueprint подтверждён представителями реальных ролей склада",
+          "Happy path, late/missing employee, connectivity loss, correction, cancellation и escalation отработаны",
+          "Назначены SLA/SLO, support owner и runbooks для критических сбоев"
+        ],
+        "github_workflow": "Service-blueprint Issue → workflow PR и runbooks → сценарная приёмка на staging → совет → merge."
+      },
+      {
+        "order": 6,
+        "id": "block-6-platform-release-operations",
+        "title": "Платформа, релиз и эксплуатация",
+        "objective": "Подготовить воспроизводимую, наблюдаемую и обратимо разворачиваемую среду для пилота.",
+        "scope": "Configuration, migrations, observability, backups, deployment, rollback, resilience and operational ownership.",
+        "required_perspectives": [
+          "architecture",
+          "database",
+          "operations",
+          "reliability",
+          "security",
+          "qa"
+        ],
+        "dependencies": [
+          "Стабильные domain/data и trust boundaries блоков 3–4"
+        ],
+        "entry_criteria": [
+          "Canonical migration ledger блока 3 принят",
+          "Определены environments, release owner, SLO и recovery targets",
+          "Доступна изолированная staging-среда без реальных данных сотрудников"
+        ],
+        "finding_ids": [
+          "RAF-ARCH-003",
+          "RAF-OPS-002",
+          "RAF-OPS-003",
+          "RAF-OPS-004",
+          "RAF-REL-001"
+        ],
+        "exit_evidence": [
+          "Environment configuration и secrets не смешаны с кодом или demo defaults",
+          "Миграции, backup/restore, rollback и disaster scenario доказаны на staging",
+          "Определены SLI/SLO, dashboards, alerts и on-call ownership",
+          "Повторный deploy из чистой среды воспроизводим и документирован"
+        ],
+        "github_workflow": "ADR/runbook Issue → infra/config PR → staging deployment evidence → rollback drill → совет → merge/release candidate."
+      },
+      {
+        "order": 7,
+        "id": "block-7-quality-performance-assurance",
+        "title": "Качество, производительность и сквозная проверка",
+        "objective": "Подтвердить критические сценарии, объёмы и нефункциональные свойства до допуска пилота.",
+        "scope": "Test architecture, E2E coverage, data-volume performance experiment, regression, failure injection and acceptance traceability.",
+        "required_perspectives": [
+          "qa",
+          "performance",
+          "reliability",
+          "operations",
+          "product"
+        ],
+        "dependencies": [
+          "Функциональные блоки 2–6 собраны на staging"
+        ],
+        "entry_criteria": [
+          "Release candidate и immutable commit SHA зафиксированы",
+          "Согласованы объём, concurrency, browser/device matrix и performance budgets",
+          "Все acceptance criteria предыдущих блоков трассируются к тестам или явным GAP"
+        ],
+        "finding_ids": [
+          "RAF-PERF-001",
+          "RAF-QA-002",
+          "RAF-QA-003",
+          "RAF-QA-004"
+        ],
+        "exit_evidence": [
+          "Критические роли и workflows покрыты независимыми E2E сценариями",
+          "Performance experiment проведён на согласованном объёме и имеет измеряемый verdict",
+          "Regression, concurrency, network/error и recovery сценарии зелёные",
+          "Каждый принятый RAF имеет ссылку на проверяемое acceptance evidence"
+        ],
+        "github_workflow": "Test-plan Issue → test/performance PR → CI artifacts и benchmark report → совет → merge только при доказанном exit criteria."
+      },
+      {
+        "order": 8,
+        "id": "block-8-code-simplicity-backlog",
+        "title": "Простота кода и управляемый технический долг",
+        "objective": "Снизить стоимость сопровождения точечными рефакторингами после стабилизации поведения, не переписывая продукт заново.",
+        "scope": "Targeted frontend decomposition, duplication removal and maintainability improvements with invariant behavior.",
+        "required_perspectives": [
+          "frontend",
+          "architecture",
+          "simplicity",
+          "qa"
+        ],
+        "dependencies": [
+          "Поведение и визуальные контракты блоков 2–7 зафиксированы тестами"
+        ],
+        "entry_criteria": [
+          "Есть измеримые hotspots сложности или дублирования",
+          "Characterization, visual и accessibility tests защищают текущее принятое поведение",
+          "Каждый refactor имеет ограниченный scope и не является скрытым rewrite"
+        ],
+        "finding_ids": [
+          "RAF-FE-001",
+          "RAF-SIM-002"
+        ],
+        "exit_evidence": [
+          "Рефакторинг ограничен доказанными hotspots и не превращён в полный rewrite",
+          "Поведение, accessibility и visual regression остаются зелёными",
+          "Сложность и дубли измеримо снижены; новые абстракции имеют реальных потребителей"
+        ],
+        "github_workflow": "Backlog Issue с измеримой причиной → малые refactor PR → regression evidence → review и merge без функционального scope creep."
+      },
+      {
+        "order": 9,
+        "id": "block-9-final-council-verification",
+        "title": "Финальная проверка совета и решение о пилоте",
+        "objective": "Повторить независимый полный аудит собранного release candidate и принять детерминированное решение DEMO/PILOT/NO-GO.",
+        "scope": "All mandatory perspectives, regression evidence, residual risk, operating readiness, user acceptance and launch decision.",
+        "required_perspectives": [
+          "all-mandatory-council-perspectives"
+        ],
+        "dependencies": [
+          "Exit criteria блоков 1–8 приняты и доступны в GitHub"
+        ],
+        "entry_criteria": [
+          "Release candidate развёрнут на staging из чистой среды",
+          "Все GitHub Issues/PR/evidence связаны с RAF и exact release SHA",
+          "Назначены владельцы остаточных рисков и участники независимой проверки"
+        ],
+        "finding_ids": [],
+        "exit_evidence": [
+          "Новый независимый аудит не имеет незакрытых P0/P1",
+          "Блок 2 сохраняет оценку ≥9/10 и визуальные доказательства после интеграции",
+          "Pilot checklist, data protection, operations, rollback и user acceptance приняты",
+          "Council Decision фиксирует GO, CONDITIONAL GO или NO-GO, остаточные риски и владельцев"
+        ],
+        "github_workflow": "Release-candidate PR → независимый повторный совет → финальный audit report и Council Decision → merge/tag только при GO или формально принятом CONDITIONAL GO."
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "TASK-001",
+      "source_finding": "RAF-PRIV-001",
+      "source_submissions": [
+        "privacy-specialist#1"
+      ],
+      "severity": "P1",
+      "block": "block-1-decisions-and-baseline",
+      "owner_council": "security",
+      "action": "В DEMO отключить изменение phone или разрешить только явно зарезервированные synthetic fixtures; заменить free-text reason/comment на кодированные варианты там, где текст не обязателен. На оставшихся полях дать явный notice и server-side защиту.",
+      "estimated_effort": "2–4 рабочих дня плюс privacy incident review данных",
+      "acceptance_evidence": "Real-like fixtures are rejected and absent from database, exports, logs and backups; D1 privacy scan passes.",
+      "decision": "APPROVED",
+      "priority_score": 2.2275
+    },
+    {
+      "id": "TASK-002",
+      "source_finding": "RAF-PROD-002",
+      "source_submissions": [
+        "product-manager#4"
+      ],
+      "severity": "P2",
+      "block": "block-1-decisions-and-baseline",
+      "owner_council": "product",
+      "action": "Создать одностраничный Pilot Charter до любых реальных данных: accountable owner, одна точка/когорта/период, baseline существующего процесса, 5–8 outcome и guardrail metrics, источники, целевые/stop thresholds, ежедневный владелец разбора и дата go/no-go. Минимальный набор.",
+      "estimated_effort": "2–4 рабочих дня с владельцами процесса; сбор baseline — 1–2 недели в shadow mode",
+      "acceptance_evidence": "Signed charter names cohort, 5–8 metrics, thresholds and owners and yields a dated evidence-backed go/no-go.",
+      "decision": "APPROVED",
+      "priority_score": 2.2275
+    },
+    {
+      "id": "TASK-003",
+      "source_finding": "RAF-QA-005",
+      "source_submissions": [
+        "devils-advocate#6",
+        "qa-lead#6"
+      ],
+      "severity": "P1",
+      "block": "block-1-decisions-and-baseline",
+      "owner_council": "qa-operations",
+      "action": "Хранить versioned trace manifest со stable BR/DEC/API/UX ID, risk, positive и negative test ID, expected result, immutable evidence URL, commit и artifact digest, environment/device, owner, expiry и явным GAP. CI проверяет ссылки и freshness; DEMO exit/pilot entry подписываются только против exact release SHA, а просроченный evidence автоматически возвращается в owned GAP.",
+      "estimated_effort": "3-6 инженерных/QA дней для baseline matrix; далее поддержка в каждом PR",
+      "acceptance_evidence": "Every mandatory decision maps to positive/negative evidence or an owned GAP; DEMO/pilot gates are signed against release SHA.",
+      "decision": "APPROVED",
+      "priority_score": 1.25
+    },
+    {
+      "id": "TASK-004",
+      "source_finding": "RAF-OPS-005",
+      "source_submissions": [
+        "software-architect#5"
+      ],
+      "severity": "P2",
+      "block": "block-1-decisions-and-baseline",
+      "owner_council": "engineering",
+      "action": "Жёстко отключить endpoint вне demo mode. Для DEMO добавить maintenance lock/generation fence и fault-injection/concurrency test; безопаснее готовить и валидировать новый snapshot до переключения binding.",
+      "estimated_effort": "3–6 дней для DEMO fence; 8–15 дней плюс инфраструктура для pilot backup/restore",
+      "acceptance_evidence": "The route is unreachable outside DEMO; fault/concurrency tests never expose partially deleted or seeded state.",
+      "decision": "APPROVED",
+      "priority_score": 1.1314
+    },
+    {
+      "id": "TASK-005",
+      "source_finding": "RAF-PROD-005",
+      "source_submissions": [
+        "devils-advocate#1",
+        "product-manager#6"
+      ],
+      "severity": "P1",
+      "block": "block-1-decisions-and-baseline",
+      "owner_council": "product",
+      "action": "Понизить RAF-PROD-005 до P2 program-governance и использовать его как индекс, не дополнительный blocker: thin pilot scope, non-goals, assumptions, owner/due date и ссылки на каждый конкретный RAF gate. Порядок остаётся DEMO truth→Pilot Charter/decisions→service flows→technical P1 gates→shadow/limited pilot; go/no-go запрещён, пока любой индексированный P1 не закрыт доказательством или явным owner decision там, где это допустимо.",
+      "estimated_effort": "1–3 рабочих дня на dependency map и переприоритизацию; реализация идёт отдельными принятыми блоками",
+      "acceptance_evidence": "A signed dependency map and thin pilot scope name owners, non-goals, blocking assumptions and go/no-go evidence.",
+      "decision": "APPROVED",
+      "priority_score": 1.1
+    },
+    {
+      "id": "TASK-006",
+      "source_finding": "RAF-UI-002",
+      "source_submissions": [
+        "ui-design-system#2",
+        "ux-accessibility#1"
+      ],
+      "severity": "P1",
+      "block": "block-2-ux-ui-design",
+      "owner_council": "design",
+      "action": "Убрать прямое принятие решения из компактной строки. Нажатие должно открывать существующий подробный review с полным «Было → Станет», сотрудником, датами и последствиями; финальные кнопки — видимые текстовые, минимум 44×44px, разнесённые и с уникальными accessible names.",
+      "estimated_effort": "Небольшой–средний: 2–4 дня на переиспользование review, размеры controls и E2E.",
+      "acceptance_evidence": "Accessible names are unique, targets 44×44, duplicate submit is blocked, and consequence-aware confirmation/undo is tested.",
+      "decision": "APPROVED",
+      "priority_score": 2.475
+    },
+    {
+      "id": "TASK-007",
+      "source_finding": "RAF-A11Y-003",
+      "source_submissions": [
+        "ux-accessibility#6"
+      ],
+      "severity": "P2",
+      "block": "block-2-ux-ui-design",
+      "owner_council": "design",
+      "action": "Сохранить scanner/input focus contract; success/duplicate объявлять один раз через polite status, denial/error — через assertive alert. Последний результат оставлять доступным в журнале и по явной команде открывать детали; автоочистку приостанавливать при focus/hover/AT interaction и дать pause/continue control. Acceptance совместно проверяет HID scanning, keyboard и screen reader: нет повторного announcement, focus loss или недоступного результата.",
+      "estimated_effort": "Небольшой–средний: 2–4 дня на state/focus feedback и тесты.",
+      "acceptance_evidence": "Success, duplicate, denial and error are announced once; focus lands correctly; timeout pause/continue is tested.",
+      "decision": "APPROVED",
+      "priority_score": 1.96
+    },
+    {
+      "id": "TASK-008",
+      "source_finding": "RAF-A11Y-002",
+      "source_submissions": [
+        "ux-accessibility#4"
+      ],
+      "severity": "P2",
+      "block": "block-2-ux-ui-design",
+      "owner_council": "design",
+      "action": "В закрытом состоянии unmount sidebar либо применять inert и aria-hidden с гарантированным исключением controls из tab order. Кнопке меню добавить aria-expanded/aria-controls.",
+      "estimated_effort": "Небольшой: 1–3 дня на drawer primitive и тесты.",
+      "acceptance_evidence": "Closed drawer has no tab stops/landmark exposure; aria-expanded and focus lifecycle pass keyboard tests.",
+      "decision": "APPROVED",
+      "priority_score": 1.7325
+    },
+    {
+      "id": "TASK-009",
+      "source_finding": "RAF-PROD-003",
+      "source_submissions": [
+        "devils-advocate#2",
+        "product-manager#5",
+        "ux-architect#3"
+      ],
+      "severity": "P1",
+      "block": "block-2-ux-ui-design",
+      "owner_council": "product",
+      "action": "Сохранить фиксированный seed, но на всех executive/operator/НС экранах показывать «Сценарий на 10.08.2026 · синтетические данные»; заменить «сегодня/живые/фактические/актуально» на точное «server-backed DEMO» или фактическое значение источника. Создать три golden journeys с.",
+      "estimated_effort": "3–5 рабочих дней на микрокопию, demo contract и три сквозных сценария; диагностика упавшего теста отдельно",
+      "acceptance_evidence": "All screens/exports show scenario date and synthetic status; one BusinessClock drives date logic; false current/immutable labels are absent.",
+      "decision": "APPROVED",
+      "priority_score": 1.6667
+    },
+    {
+      "id": "TASK-010",
+      "source_finding": "RAF-UX-001",
+      "source_submissions": [
+        "ui-design-system#4",
+        "ux-accessibility#2",
+        "ux-architect#2"
+      ],
+      "severity": "P1",
+      "block": "block-2-ux-ui-design",
+      "owner_council": "design",
+      "action": "Ввести общий контракт async-state: initial-loading, refreshing-with-last-good-data, partial-error, blocking-error, verified-empty. Никогда не подставлять бизнес-значение вместо неизвестного.",
+      "estimated_effort": "Средний: 3–5 дней на общий компонент состояния, внедрение в критичные экраны и негативные E2E.",
+      "acceptance_evidence": "Every endpoint failure shows unavailable/partial, last-updated and retry; unknown never becomes a valid zero/online state.",
+      "decision": "APPROVED",
+      "priority_score": 1.65
+    },
+    {
+      "id": "TASK-011",
+      "source_finding": "RAF-A11Y-001",
+      "source_submissions": [
+        "frontend-engineer#5",
+        "ui-design-system#3",
+        "ux-accessibility#5",
+        "ux-architect#6"
+      ],
+      "severity": "P2",
+      "block": "block-2-ux-ui-design",
+      "owner_council": "design",
+      "action": "Инвентаризировать overlays по типу. ModalDialog: aria-labelledby/aria-describedby, deterministic initial focus, containment/inert background, Escape с busy guard и возврат trigger. Popover/MenuSurface: связь с trigger, предсказуемый reading/tab order, Escape/outside close и return focus без обязательного trap. Keyboard E2E для каждого экземпляра проверяет open, task-appropriate focus, traversal, submit/cancel/error и return.",
+      "estimated_effort": "Средний: 3–5 дней на primitive, миграцию и проверки.",
+      "acceptance_evidence": "Keyboard E2E covers open, initial focus, traversal, submit, cancel, Escape and return for every overlay.",
+      "decision": "APPROVED",
+      "priority_score": 1.32
+    },
+    {
+      "id": "TASK-012",
+      "source_finding": "RAF-UX-002",
+      "source_submissions": [
+        "ui-design-system#6",
+        "ux-architect#4"
+      ],
+      "severity": "P2",
+      "block": "block-2-ux-ui-design",
+      "owner_council": "design",
+      "action": "Сначала составить per-role task inventory и проверить его с НС/руководителем в складском контексте; затем оставить persistent только подтверждённые high-frequency/urgent destinations, остальные поместить в доступный role hub/«Ещё» с context links из dashboard/notifications. Shift+click заменить явным touch range flow. Acceptance: journeys на 360/390/768px завершаются без скрытого horizontal discovery, keyboard-only action, потери back/resume или пропуска срочной задачи.",
+      "estimated_effort": "Средний–крупный: 4–7 дней с исследованием приоритетов, адаптацией IA и E2E.",
+      "acceptance_evidence": "Role journeys pass at 360/390/768 px with no required horizontal scroll or keyboard-only range action.",
+      "decision": "EXPERIMENT",
+      "priority_score": 1.2933
+    },
+    {
+      "id": "TASK-013",
+      "source_finding": "RAF-UI-001",
+      "source_submissions": [
+        "frontend-engineer#4",
+        "ui-design-system#1",
+        "ux-accessibility#3",
+        "ux-architect#5"
+      ],
+      "severity": "P1",
+      "block": "block-2-ux-ui-design",
+      "owner_council": "design",
+      "action": "Убрать жёсткий глобальный минимум шрифта и разделить remediation inventory: (A) P1 — подтверждённые нарушения в login, approval/revoke, QR/scanner и иных критичных journeys; (B) P2 — системная типографика/плотность без blocker. Для каждой записи измерять text contrast ≥4.5:1, non-text/focus ≥3:1, 200% zoom/reflow и forced colors; внутренний warehouse target 44×44 сохранять для ключевых controls, с документированными исключениями и альтернативным detail view для плотных матриц.",
+      "estimated_effort": "5–8 рабочих дней на токены, миграцию критичных экранов и автоматизированную проверку",
+      "acceptance_evidence": "Text contrast ≥4.5:1, UI/focus ≥3:1, targets 44×44 CSS px; 200% zoom and forced-colors pass.",
+      "decision": "APPROVED",
+      "priority_score": 1.2857
+    },
+    {
+      "id": "TASK-014",
+      "source_finding": "RAF-QA-007",
+      "source_submissions": [
+        "qa-experience-performance#6"
+      ],
+      "severity": "P1",
+      "block": "block-2-ux-ui-design",
+      "owner_council": "qa-operations",
+      "action": "Зафиксировать применимый стандарт и support AT matrix (как минимум рассмотреть WCAG 2.2 AA). Запускать axe/эквивалент на основных экранах и состояниях всех ролей; вручную пройти полные journeys только клавиатурой, NVDA+Chrome и VoiceOver+Safari либо утверждёнными корпоративными.",
+      "estimated_effort": "1–2 спринта на первый аудит и исправления; automated scan и ручной checklist затем входят в каждый релиз",
+      "acceptance_evidence": "Zero critical/serious automated violations and keyboard blockers; reviewed manual AT/zoom report covers all roles.",
+      "decision": "APPROVED",
+      "priority_score": 1.2375
+    },
+    {
+      "id": "TASK-015",
+      "source_finding": "RAF-UI-003",
+      "source_submissions": [
+        "simplicity-advocate#6",
+        "ui-design-system#5"
+      ],
+      "severity": "P2",
+      "block": "block-2-ux-ui-design",
+      "owner_council": "design",
+      "action": "После требуемого Council Decision сначала механически устранить undefined tokens и точные дубли, затем консолидировать реально повторяемые Button/IconButton, Field, Status, Modal/Popover, AsyncState, Panel и DataTable styles в текущей системе. Разносить CSS по feature layers только при затронутом изменении, не менять visual identity; acceptance — zero undefined variables, style lint и reviewed key-state screenshots без незапланированного visual delta.",
+      "estimated_effort": "8–12 рабочих дней поэтапно, без остановки функциональной разработки",
+      "acceptance_evidence": "Recorded Council Decision defines tokens/primitives; no undefined vars remain; lint and key-state visual regressions pass.",
+      "decision": "APPROVED",
+      "priority_score": 0.8662
+    },
+    {
+      "id": "TASK-016",
+      "source_finding": "RAF-BI-003",
+      "source_submissions": [
+        "data-bi-analyst#5"
+      ],
+      "severity": "P2",
+      "block": "block-3-domain-data-integrity",
+      "owner_council": "data-ai",
+      "action": "Создать metric dictionary с владельцем, grain, числителем, знаменателем, исключениями, timezone и обработкой null/zero. «В смене» считать COUNT(DISTINCT employeeId), а overtime показывать отдельным числом записей/людей.",
+      "estimated_effort": "2–4 рабочих дня после решения владельца метрик",
+      "acceptance_evidence": "Tests prove distinct-person counting, approved critical classification and explicit null/empty behavior.",
+      "decision": "APPROVED",
+      "priority_score": 1.98
+    },
+    {
+      "id": "TASK-017",
+      "source_finding": "RAF-DATA-002",
+      "source_submissions": [
+        "database-data-engineer#2",
+        "simplicity-advocate#2"
+      ],
+      "severity": "P1",
+      "block": "block-3-domain-data-integrity",
+      "owner_council": "engineering",
+      "action": "Сделать read-path чистым. Шаблонные смены либо вычислять как view без записи, либо материализовать отдельной идемпотентной командой с template_version.",
+      "estimated_effort": "3–6 рабочих дней",
+      "acceptance_evidence": "Repeated GET produces zero writes and preserves overrides; explicit materialization is idempotent under retry/concurrency.",
+      "decision": "APPROVED",
+      "priority_score": 1.6667
+    },
+    {
+      "id": "TASK-018",
+      "source_finding": "RAF-BI-001",
+      "source_submissions": [
+        "data-bi-analyst#1"
+      ],
+      "severity": "P1",
+      "block": "block-3-domain-data-integrity",
+      "owner_council": "data-ai",
+      "action": "Утвердить зерно метрики заказа и считать спрос по правам на питание на дату обслуживания: отдельно показать базовые, overtime и ручные additional права, исключая отменённые/отозванные по согласованному правилу. Вместо clamp вывести signed variance/«выдано сверх плана».",
+      "estimated_effort": "3–5 рабочих дней на доменное определение, запросы, UI/экспорт и интеграционные тесты",
+      "acceptance_evidence": "Base, overtime and additional-right fixtures reconcile to the displayed order total; variance remains signed.",
+      "decision": "APPROVED",
+      "priority_score": 1.65
+    },
+    {
+      "id": "TASK-019",
+      "source_finding": "RAF-DATA-005",
+      "source_submissions": [
+        "data-bi-analyst#2",
+        "database-data-engineer#6"
+      ],
+      "severity": "P1",
+      "block": "block-3-domain-data-integrity",
+      "owner_council": "data-ai",
+      "action": "Разделить preview и export: preview должен возвращать totalCount/returnedCount/truncated/cursor, а выгрузка — потоково или пакетно включать все строки либо завершаться явной ошибкой. Summary считать отдельными aggregate queries по полному набору.",
+      "estimated_effort": "3–6 рабочих дней, включая API-контракт, UI предупреждения и объёмные интеграционные тесты",
+      "acceptance_evidence": "301/501-row fixtures export fully; preview reports total, returned, truncated and cursor values.",
+      "decision": "APPROVED",
+      "priority_score": 1.65
+    },
+    {
+      "id": "TASK-020",
+      "source_finding": "RAF-SIM-001",
+      "source_submissions": [
+        "simplicity-advocate#3"
+      ],
+      "severity": "P1",
+      "block": "block-3-domain-data-integrity",
+      "owner_council": "adversarial",
+      "action": "Сохранить текущие API и UI, но выделить небольшой набор доменных команд issuePermanent, reissuePermanent, issueTemporary, addEntitlement, blockMeal, cancelIssue. Команды должны владеть проверками, транзакцией и audit, а route handlers — scope, HTTP validation и представлением.",
+      "estimated_effort": "5–8 рабочих дней поэтапно, начиная с permanent/temporary issuance",
+      "acceptance_evidence": "All role/API entry points use the same commands and pass identical success, retry, conflict and denial contracts.",
+      "decision": "APPROVED",
+      "priority_score": 1.4143
+    },
+    {
+      "id": "TASK-021",
+      "source_finding": "RAF-BI-004",
+      "source_submissions": [
+        "data-bi-analyst#6"
+      ],
+      "severity": "P2",
+      "block": "block-3-domain-data-integrity",
+      "owner_council": "data-ai",
+      "action": "Показывать overtime-часовку по датам отдельной строкой/колонкой или объединённой ячейкой с явной расшифровкой primary+overtime; отдельно определить plan/fact overtime. Добавить инвариант: сумма видимой детализации равна строковому и общему итогу для CSV, Excel и JSON во всех.",
+      "estimated_effort": "2–4 рабочих дня на формат, экспорт и интеграционные проверки",
+      "acceptance_evidence": "Visible details sum exactly to totals for boundary fixtures in JSON, CSV and XLSX.",
+      "decision": "APPROVED",
+      "priority_score": 1.32
+    },
+    {
+      "id": "TASK-022",
+      "source_finding": "RAF-ARCH-001",
+      "source_submissions": [
+        "application-security#4",
+        "database-data-engineer#4",
+        "software-architect#1"
+      ],
+      "severity": "P1",
+      "block": "block-3-domain-data-integrity",
+      "owner_council": "engineering",
+      "action": "Ввести application-service/unit-of-work для каждого критичного сценария. Решение по заявке, доменные эффекты, уведомление/outbox и аудит выполнять одним атомарным batch.",
+      "estimated_effort": "7–12 рабочих дней",
+      "acceptance_evidence": "Fault injection at each step gives complete rollback or a resumable operation with a complete correlated audit/outbox.",
+      "decision": "APPROVED",
+      "priority_score": 1.2375
+    },
+    {
+      "id": "TASK-023",
+      "source_finding": "RAF-DATA-004",
+      "source_submissions": [
+        "data-bi-analyst#3",
+        "database-data-engineer#5"
+      ],
+      "severity": "P1",
+      "block": "block-3-domain-data-integrity",
+      "owner_council": "engineering",
+      "action": "Ввести effective-dated assignment/status dimension либо снапшоты team_id, job_title/position_id и eligibility_reason на момент смены/entitlement/event. Для фактов использовать event/shift team, а не текущую карточку; разделить отчёты current-state и as-of.",
+      "estimated_effort": "8–15 рабочих дней",
+      "acceptance_evidence": "Transfer/profile-change fixtures do not change closed-period team totals or access scope.",
+      "decision": "APPROVED",
+      "priority_score": 1.2375
+    },
+    {
+      "id": "TASK-024",
+      "source_finding": "RAF-DATA-003",
+      "source_submissions": [
+        "database-data-engineer#3"
+      ],
+      "severity": "P2",
+      "block": "block-3-domain-data-integrity",
+      "owner_council": "engineering",
+      "action": "В block-2 утвердить state machine issue→active→reversed и реализовать отдельный meal_claims (или эквивалентный current-state record) с entitlement_id, active/reversed, version и storage-level uniqueness только для active claim; meal_events оставить append-only, связав reversal_event_id с исходной выдачей. Cancel атомарно закрывает active claim, создаёт reversal event и освобождает entitlement по утверждённому правилу. Acceptance: issue→cancel→reissue succeeds exactly once; two cancels, two reissues и scan/cancel race дают один детерминированный итог; historical totals сохраняют исходную выдачу и её reversal.",
+      "estimated_effort": "3–6 рабочих дней",
+      "acceptance_evidence": "Issue→cancel→reissue succeeds exactly once under policy; repeated/concurrent cancel and scan stay consistent.",
+      "decision": "APPROVED",
+      "priority_score": 1.12
+    },
+    {
+      "id": "TASK-025",
+      "source_finding": "RAF-DATA-001",
+      "source_submissions": [
+        "database-data-engineer#1",
+        "operations-release#2",
+        "simplicity-advocate#1",
+        "software-architect#2",
+        "devils-advocate#4"
+      ],
+      "severity": "P1",
+      "block": "block-3-domain-data-integrity",
+      "owner_council": "engineering",
+      "action": "Сформировать один канонический migration ledger, устранить конфликт ordinal 0002 и зафиксировать baseline текущей схемы. Миграции выполнять отдельным release step с CI-сценариями empty→latest, N-1→latest, schema diff и forward/rollback rehearsal; runtime должен только проверять.",
+      "estimated_effort": "7–12 рабочих дней плюс инфраструктура backup",
+      "acceptance_evidence": "CI proves empty→latest, N-1→latest, interrupted/retried migration, schema diff and roll-forward rehearsal.",
+      "decision": "APPROVED",
+      "priority_score": 1.1111
+    },
+    {
+      "id": "TASK-026",
+      "source_finding": "RAF-BI-002",
+      "source_submissions": [
+        "data-bi-analyst#4"
+      ],
+      "severity": "P2",
+      "block": "block-3-domain-data-integrity",
+      "owner_council": "data-ai",
+      "action": "Для каждой выгрузки формировать компактный manifest: reportId, generatedAt/dataCutoff, timezone/service-day rule, filters/scope, source и formula versions, row counts и SHA-256. Live view при изменении источников получает новую revision и ссылку на superseded report. Полный immutable snapshot хранить только для formally published decision/order по утверждённым retention, access и legal-hold правилам; warehouse вводить лишь при отдельном доказанном требовании.",
+      "estimated_effort": "5–10 рабочих дней для manifest и ревизий; хранение полных снимков может потребовать отдельного решения архитектуры/retention",
+      "acceptance_evidence": "A prior export remains uniquely identifiable and reproducible after later mutations, or records an explicit approved revision.",
+      "decision": "APPROVED",
+      "priority_score": 0.97
+    },
+    {
+      "id": "TASK-027",
+      "source_finding": "RAF-IAM-004",
+      "source_submissions": [
+        "frontend-engineer#1",
+        "iam-specialist#4"
+      ],
+      "severity": "P1",
+      "block": "block-4-pilot-trust-boundary",
+      "owner_council": "security",
+      "action": "Cookie на клиенте можно очистить fail-safe, но API должен вернуть явный 503/incomplete logout, записать/поставить в очередь retry и предложить пользователю повторить отзыв всех сессий. Для pilot добавить account/session revocation epoch либо denylist cache, позволяющий.",
+      "estimated_effort": "1-3 инженерных дня; до 5 дней с revocation epoch/retry",
+      "acceptance_evidence": "Storage/network failure never shows success; the old token is unusable or logout is explicitly incomplete; remote revoke clears the shell.",
+      "decision": "APPROVED",
+      "priority_score": 2.0
+    },
+    {
+      "id": "TASK-028",
+      "source_finding": "RAF-IAM-002",
+      "source_submissions": [
+        "application-security#1",
+        "iam-specialist#2"
+      ],
+      "severity": "P1",
+      "block": "block-4-pilot-trust-boundary",
+      "owner_council": "security",
+      "action": "Сделать claim кода единственным условием всей операции: атомарный UPDATE/transaction должен проверить exactly-one changed row до изменения account и выдачи session. Добавить idempotency/nonce, единообразный внешний ответ, лимиты на code+employee+source/gateway и security alert.",
+      "estimated_effort": "2-4 инженерных дня",
+      "acceptance_evidence": "Two simultaneous activation requests yield exactly one success, one final password and one valid session; the loser changes no state.",
+      "decision": "APPROVED",
+      "priority_score": 1.98
+    },
+    {
+      "id": "TASK-029",
+      "source_finding": "RAF-IAM-003",
+      "source_submissions": [
+        "application-security#5",
+        "iam-specialist#3"
+      ],
+      "severity": "P1",
+      "block": "block-4-pilot-trust-boundary",
+      "owner_council": "security",
+      "action": "Заменить snapshot update на атомарный SQL increment/conditional lock с одним серверным временем и проверяемым результатом; определить окно и разблокировку как явный state machine. Перед пилотом добавить IdP/gateway/WAF throttling по account, source и поведенческому сигналу без.",
+      "estimated_effort": "1-3 инженерных дня для D1-механики; 2-5 дней для pilot gateway policy",
+      "acceptance_evidence": "One hundred parallel failures throttle at the threshold; gateway tests cover route, account, source and global limits.",
+      "decision": "APPROVED",
+      "priority_score": 1.65
+    },
+    {
+      "id": "TASK-030",
+      "source_finding": "RAF-PRIV-003",
+      "source_submissions": [
+        "privacy-specialist#3"
+      ],
+      "severity": "P1",
+      "block": "block-4-pilot-trust-boundary",
+      "owner_council": "security",
+      "action": "Разделить API DTO и permissions на schedule, contact, HR eligibility, meal administration и security; по умолчанию возвращать минимум. Для руководителя линии заменить точный hrStatus на целевой eligibility/absence code, если более детальный код не доказанно необходим; свободные.",
+      "estimated_effort": "1–2 спринта с пересмотром role model",
+      "acceptance_evidence": "Role DTO snapshots prove sensitive fields absent without explicit permission and recorded purpose.",
+      "decision": "APPROVED",
+      "priority_score": 1.485
+    },
+    {
+      "id": "TASK-031",
+      "source_finding": "RAF-IAM-006",
+      "source_submissions": [
+        "iam-specialist#6"
+      ],
+      "severity": "P1",
+      "block": "block-4-pilot-trust-boundary",
+      "owner_council": "security",
+      "action": "Сделать grant идемпотентной доменной командой с каноническим grant key/version и enforceable DB uniqueness либо сериализованной транзакцией. Revoke должен атомарно закрывать все эквивалентные активные grants, увеличивать role/account authorization version и.",
+      "estimated_effort": "3-6 инженерных дней с миграцией и конкурентными тестами",
+      "acceptance_evidence": "Concurrent identical grants leave one active record; one revoke removes permission from all sessions.",
+      "decision": "APPROVED",
+      "priority_score": 1.47
+    },
+    {
+      "id": "TASK-032",
+      "source_finding": "RAF-SEC-001",
+      "source_submissions": [
+        "application-security#6"
+      ],
+      "severity": "P2",
+      "block": "block-4-pilot-trust-boundary",
+      "owner_council": "security",
+      "action": "В report-only режиме собрать необходимые origins, затем включить явный default-src 'none'/'self', nonce- или hash-based script-src, узкие connect/img/style/font и environment-specific frame-ancestors. Добавить integration-тест заголовков и DAST в pilot gate; не допускать.",
+      "estimated_effort": "2–4 рабочих дня плюс цикл report-only",
+      "acceptance_evidence": "A reviewed report-only inventory precedes enforced CSP; negative header/DAST tests reject unsafe script, frame and connection sources.",
+      "decision": "APPROVED",
+      "priority_score": 1.386
+    },
+    {
+      "id": "TASK-033",
+      "source_finding": "RAF-AUDIT-001",
+      "source_submissions": [
+        "legal-compliance#5",
+        "software-architect#4"
+      ],
+      "severity": "P1",
+      "block": "block-4-pilot-trust-boundary",
+      "owner_council": "engineering",
+      "action": "Немедленно заменить DEMO copy на «resettable scenario audit». Для pilot: (1) вместе с доменной мутацией атомарно записывать minimal transactional outbox event; (2) утвердить event schema с pseudonymous references, purpose, access separation, retention, deletion/anonymization и legal-hold rules; (3) доставлять в один approved managed append-only sink с acknowledgement, monotonic sequence/gap alarm, observable lag и reconciliation; (4) вычислять critical classification из event type/severity, не из константы. Не строить bespoke blockchain/hash-chain; добавлять cryptographic chaining только если выбранный sink или утверждённый compliance contract не даёт требуемого tamper/gap evidence.",
+      "estimated_effort": "8–15 рабочих дней плюс инфраструктура",
+      "acceptance_evidence": "Copy is truthful; an external append-only sink detects gaps/mutation, applies retention and computes event classification.",
+      "decision": "APPROVED",
+      "priority_score": 1.25
+    },
+    {
+      "id": "TASK-034",
+      "source_finding": "RAF-IAM-005",
+      "source_submissions": [
+        "application-security#2",
+        "iam-specialist#5"
+      ],
+      "severity": "P1",
+      "block": "block-4-pilot-trust-boundary",
+      "owner_council": "security",
+      "action": "Сохранить P1 pilot gate. Ввести auth_time, acr/amr, credential_version и authorization_version; reset, grant, revoke, restore и security/identifiable export обязаны server-side требовать recent step-up с approved strength и отклонять pre-grant/stale bearer sessions. До реализации owner утверждает action-policy matrix: допустимый auth age по действию, required acr/amr, где нужен dual approval, break-glass и post-event review. Не передавать новую credential через сессию инициатора. Acceptance отдельно доказывает stale-session denial, successful approved step-up, replay rejection и выбранные dual-approval/break-glass paths.",
+      "estimated_effort": "8-15 инженерных дней после выбора корпоративного IdP и внешнего канала",
+      "acceptance_evidence": "A pre-grant or stolen session cannot elevate; reset, grant, revoke and restore reject requests without fresh step-up.",
+      "decision": "APPROVED",
+      "priority_score": 1.2375
+    },
+    {
+      "id": "TASK-035",
+      "source_finding": "RAF-ARCH-002",
+      "source_submissions": [
+        "application-security#3",
+        "frontend-engineer#2",
+        "operations-release#3",
+        "privacy-specialist#6",
+        "software-architect#3"
+      ],
+      "severity": "P1",
+      "block": "block-4-pilot-trust-boundary",
+      "owner_council": "engineering",
+      "action": "Фаза 1, обязательный block-3 gate: отдельные pilot artifact/project/database/credentials; pilot build не содержит DEMO login/seed/restore/scenario routes и отвечает 404 на DEMO paths; startup fail closed при signed mode/data-class/binding marker mismatch; negative deployment test проверяет route and binding inventory. Фаза 2: после owner selection каждого реального IdP, HR source, AuditSink, BlobStorage или notification channel извлекать только соответствующий узкий adapter за characterization/contract tests. Не создавать общий integration framework или неиспользуемые ports заранее.",
+      "estimated_effort": "10–20 рабочих дней поэтапно",
+      "acceptance_evidence": "Pilot uses separate artifact/project/database/credentials, returns 404 for DEMO routes, contains no seed accounts, and fails startup on mode-marker mismatch.",
+      "decision": "APPROVED",
+      "priority_score": 1.0
+    },
+    {
+      "id": "TASK-036",
+      "source_finding": "RAF-IAM-001",
+      "source_submissions": [
+        "iam-specialist#1"
+      ],
+      "severity": "P1",
+      "block": "block-4-pilot-trust-boundary",
+      "owner_council": "security",
+      "action": "До пилота ввести provider-independent IdentityProvider/WorkforceDirectory boundary: уникальный ключ issuer+subject и стабильный HR employee ID, утверждённый mapping групп в роли/зоны, event-driven и периодическое reconciliation provisioning/deprovisioning, fail-closed при.",
+      "estimated_effort": "15-25 инженерных дней плюс согласование и настройка корпоративного IdP/HR/ИБ",
+      "acceptance_evidence": "IdP+HR mapping is tested; disablement revokes within SLA, reconciliation reports drift, and pilot blocks local DEMO authentication.",
+      "decision": "APPROVED",
+      "priority_score": 0.99
+    },
+    {
+      "id": "TASK-037",
+      "source_finding": "RAF-OPS-001",
+      "source_submissions": [
+        "devils-advocate#3",
+        "product-manager#2",
+        "qa-experience-performance#3"
+      ],
+      "severity": "P1",
+      "block": "block-5-warehouse-service-workflow",
+      "owner_council": "product",
+      "action": "Создать блок «Рабочее место и непрерывность точки»: индивидуальная/kiosk identity policy, открытие–handover–закрытие смены, spare scanner/device, резервный канал связи, support owner/SLA и сценарии phone unavailable. Сохранить DEC-004 до отдельного решения: либо обеспечить.",
+      "estimated_effort": "5–8 дней на service blueprint, регламент и полевой прогон; техническое резервирование оценивается отдельно",
+      "acceptance_evidence": "Network/5xx/lost-response game day causes no double issue and records bounded result/lookup, escalation and reconciliation.",
+      "decision": "APPROVED",
+      "priority_score": 1.2375
+    },
+    {
+      "id": "TASK-038",
+      "source_finding": "RAF-ARCH-003",
+      "source_submissions": [
+        "software-architect#6"
+      ],
+      "severity": "P1",
+      "block": "block-6-platform-release-operations",
+      "owner_council": "engineering",
+      "action": "Для текущего DEMO немедленно запретить arbitrary/user-provided uploads server-side и разрешить только versioned synthetic built-in assets с size/type allowlist; UI и API test должны отклонять иной файл. До первого pilot или недоверенного upload внедрить BlobStorage adapter: D1 хранит object id/hash/metadata/status, list endpoints не возвращают body; upload проверяет size, magic bytes, decode, malware scan и quarantine/approved/rejected lifecycle. Acceptance выполняется на spoofed MIME, malicious fixture, oversized file, quarantined delivery denial и metadata-only listing.",
+      "estimated_effort": "5–10 рабочих дней плюс инфраструктура",
+      "acceptance_evidence": "Spoofed/malicious uploads are rejected or quarantined; D1 stores metadata only and list responses exclude image bodies.",
+      "decision": "APPROVED",
+      "priority_score": 1.485
+    },
+    {
+      "id": "TASK-039",
+      "source_finding": "RAF-OPS-004",
+      "source_submissions": [
+        "operations-release#6"
+      ],
+      "severity": "P1",
+      "block": "block-6-platform-release-operations",
+      "owner_council": "qa-operations",
+      "action": "До ограниченного пилота утвердить RACI/on-call и поддержку по уровням severity с 24/7 или согласованным покрытием смены, внешними контактами, response targets и правом остановить rollout. Подготовить короткие runbooks: Worker rollback, D1 degradation/restore, failed migration.",
+      "estimated_effort": "1 спринт на RACI/runbooks/training плюс 1–2 дня на tabletop и recovery game day",
+      "acceptance_evidence": "Signed RACI and reachable escalation exist; a timed exercise demonstrates detection through recovery and communication.",
+      "decision": "APPROVED",
+      "priority_score": 1.485
+    },
+    {
+      "id": "TASK-040",
+      "source_finding": "RAF-OPS-002",
+      "source_submissions": [
+        "operations-release#4"
+      ],
+      "severity": "P1",
+      "block": "block-6-platform-release-operations",
+      "owner_council": "qa-operations",
+      "action": "Владелец операции утверждает классы данных, retention, RPO/RTO и роли доступа. Реализовать encrypted independent backup с мониторингом и recovery point перед migration/deploy; затем восстановить его в изолированный контур и проверить integrity, golden reads, permissions и измеренное время. Только успешный drill закрывает RAF-OPS-002; DEMO reset не считается backup.",
+      "estimated_effort": "1–2 спринта на политику и автоматизацию, затем регулярный квартальный или согласованный restore drill",
+      "acceptance_evidence": "An encrypted independent backup restores in isolation within RTO/RPO and passes integrity and golden-read checks.",
+      "decision": "APPROVED",
+      "priority_score": 1.25
+    },
+    {
+      "id": "TASK-041",
+      "source_finding": "RAF-OPS-003",
+      "source_submissions": [
+        "operations-release#5"
+      ],
+      "severity": "P1",
+      "block": "block-6-platform-release-operations",
+      "owner_council": "qa-operations",
+      "action": "Первый pilot gate: redacted structured logs с request/correlation/operation ID, SLIs/SLO и простые alerts/synthetic probes для login/session, employee home, meal scan и schedule mutation; зафиксировать baseline и error budgets. Reports, security events, distributed tracing и расширенные dashboards добавлять по подтверждённому pilot scope и инцидентам, без преждевременной observability-платформизации.",
+      "estimated_effort": "1–2 спринта на telemetry contract, dashboards, alerts и synthetic monitors; tuning продолжается в пилоте",
+      "acceptance_evidence": "Redacted correlated telemetry, dashboards, alerts and synthetic paths measure approved SLO/error budget.",
+      "decision": "APPROVED",
+      "priority_score": 1.2375
+    },
+    {
+      "id": "TASK-042",
+      "source_finding": "RAF-REL-001",
+      "source_submissions": [
+        "operations-release#1",
+        "qa-lead#5"
+      ],
+      "severity": "P1",
+      "block": "block-6-platform-release-operations",
+      "owner_council": "qa-operations",
+      "action": "В защищённом workflow один раз собирать immutable artifact через pinned runtime и npm ci; manifest связывает commit, lock digest, artifact hash, migration version, checks и approvals. Продвигать те же bytes между раздельными DEMO/staging/pilot projects и DB bindings, запретить rebuild/bypass, выполнить post-deploy smoke и rollback rehearsal по тому же manifest.",
+      "estimated_effort": "1–2 спринта на environments, release manifest, deploy/smoke/rollback automation и branch protection",
+      "acceptance_evidence": "Manifest ties commit, artifact digest, dependencies, checks, approvals, environment, smoke and rollback to promoted bytes.",
+      "decision": "APPROVED",
+      "priority_score": 1.2375
+    },
+    {
+      "id": "TASK-043",
+      "source_finding": "RAF-QA-002",
+      "source_submissions": [
+        "qa-lead#2"
+      ],
+      "severity": "P1",
+      "block": "block-7-quality-performance-assurance",
+      "owner_council": "qa-operations",
+      "action": "Разбить файл на независимые suites по auth/scope, directory, roles/transfer, meals/QR, reports/import, sessions и restore. Каждая suite должна создавать свою in-memory D1 из версии fixture и очищаться в afterEach; общие login/request helpers вынести без общего mutable state.",
+      "estimated_effort": "4-7 инженерных дней",
+      "acceptance_evidence": "When one suite is intentionally failed, unrelated auth, authorization, schedule, meal and audit suites still run.",
+      "decision": "APPROVED",
+      "priority_score": 1.6667
+    },
+    {
+      "id": "TASK-044",
+      "source_finding": "RAF-QA-004",
+      "source_submissions": [
+        "frontend-engineer#6",
+        "qa-experience-performance#2",
+        "qa-lead#4"
+      ],
+      "severity": "P1",
+      "block": "block-7-quality-performance-assurance",
+      "owner_council": "qa-operations",
+      "action": "Установить dual gate. DEMO: зелёный critical smoke и опубликованный список непокрытых рисков. Pilot: настоящие UI happy+negative+retry/recovery journeys с server effect, начиная с operator scan/lost response, supervisor request/approval или transfer, manager schedule/timesheet mutation и employee QR/session recovery; затем расширять по pilot scope и дефектам.",
+      "estimated_effort": "8-14 инженерных дней для критического набора; device matrix уточняется после пилотного оборудования",
+      "acceptance_evidence": "Role UI journeys verify rendered state, server effect, denial, retry and recovery for employee, supervisor, manager and operator.",
+      "decision": "APPROVED",
+      "priority_score": 1.25
+    },
+    {
+      "id": "TASK-045",
+      "source_finding": "RAF-QA-003",
+      "source_submissions": [
+        "qa-lead#3"
+      ],
+      "severity": "P1",
+      "block": "block-7-quality-performance-assurance",
+      "owner_council": "qa-operations",
+      "action": "Сохранить static checks только как дешёвый lint-layer, но для каждого обязательного DEC/бизнес-инварианта добавить API/domain integration contract: positive, wrong-role/wrong-team, boundary, malformed input, replay, concurrent request и storage failure/rollback. Критерий:.",
+      "estimated_effort": "8-15 инженерных дней поэтапно, начиная с auth/roles/transfer/restore",
+      "acceptance_evidence": "Runtime-branch mutations are caught by positive, negative, boundary, replay, concurrency and storage-failure tests.",
+      "decision": "APPROVED",
+      "priority_score": 1.2375
+    },
+    {
+      "id": "TASK-046",
+      "source_finding": "RAF-PERF-001",
+      "source_submissions": [
+        "qa-experience-performance#4"
+      ],
+      "severity": "P1",
+      "block": "block-7-quality-performance-assurance",
+      "owner_council": "qa-operations",
+      "action": "Сначала зафиксировать support device/network и peak workload, затем снять cold/warm baseline для login/home, QR open, scan round-trip, schedule matrix и export, публикуя bundle, p50/p95/p99 и error rate. Для DEMO gate достаточно baseline и owned gaps; до pilot Operations утверждает thresholds и concurrency/data profile, после чего staged scan/report load обязан их пройти.",
+      "estimated_effort": "1–2 спринта на budgets, instrumentation, bundle split и первый load profile; дальнейшее наблюдение постоянно",
+      "acceptance_evidence": "Release evidence reports bundle and p50/p95/p99/error rates; staged scan/report load meets approved budgets.",
+      "decision": "EXPERIMENT",
+      "priority_score": 1.0913
+    },
+    {
+      "id": "TASK-047",
+      "source_finding": "RAF-SIM-002",
+      "source_submissions": [
+        "simplicity-advocate#5"
+      ],
+      "severity": "P2",
+      "block": "block-8-code-simplicity-backlog",
+      "owner_council": "adversarial",
+      "action": "Создать один небольшой shared contract module только для критичных auth, schedule mutation и meal/QR request/response. Для каждой переносимой endpoint-группы схема или узкий hand-written guard выполняет runtime parse, из него выводится TypeScript type, а positive/negative contract tests должны падать при incompatible nullable/enum/error-shape drift. Мигрировать endpoint-by-endpoint; не вводить тотальную codegen, новый API framework или schemas для низкорисковых read routes без отдельного evidence.",
+      "estimated_effort": "5–9 рабочих дней по критичным endpoint-группам",
+      "acceptance_evidence": "Critical auth, schedule and meal request/response schema tests fail on incompatible drift.",
+      "decision": "APPROVED",
+      "priority_score": 1.3067
+    }
+  ]
+}

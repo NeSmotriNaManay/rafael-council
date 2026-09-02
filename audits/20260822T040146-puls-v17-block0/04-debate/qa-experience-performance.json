@@ -1,0 +1,125 @@
+{
+  "responses": [
+    {
+      "finding_id": "RAF-PERF-001",
+      "position": "AGREE",
+      "argument": "Build PASS не является evidence latency или capacity. Нужны отдельные budgets для initial UI, scan и тяжёлых reports; один средний показатель скроет tail latency и конкуренцию.",
+      "evidence": [
+        "package.json:8-20 не содержит bundle, Web Vitals, Lighthouse или load-test scripts.",
+        "docs/ROADMAP.md:35 оставляет performance budget и bundle analysis открытыми.",
+        "app/page.tsx:1-53 делает всю страницу client module и синхронно импортирует QR/icons/features."
+      ],
+      "proposed_change": "Снять cold/warm baseline на минимальном целевом устройстве и складской сети; утвердить p75 UI, p95/p99 API, error rate, concurrency и volumes; pre-release load смешивает scans, reads и report generation и публикует regression deltas."
+    },
+    {
+      "finding_id": "RAF-QA-006",
+      "position": "ALTERNATIVE",
+      "argument": "Полная матрица всех браузеров до ближайшего DEMO непропорциональна. Допустим явно объявленный Chrome-only DEMO, но corporate pilot обязан следовать утверждённой support matrix и реальным scanner/printer/device checks.",
+      "evidence": [
+        "playwright.config.ts:18-28 содержит только chromium-desktop и chromium-mobile Pixel 7.",
+        ".github/workflows/quality.yml:37-43 устанавливает только Chromium.",
+        "playwright.config.ts:12-17 создаёт screenshots только при failure, без утверждаемого visual baseline."
+      ],
+      "proposed_change": "Для DEMO зафиксировать supported browser/device и проверить critical states на нём. До pilot добавить только утверждённые Edge/Chrome/Firefox/WebKit targets, real phone/kiosk/HID scanner/print checks и reviewable visual diffs на ключевых widths/zoom."
+    },
+    {
+      "finding_id": "RAF-QA-007",
+      "position": "AGREE",
+      "argument": "Role/name selectors — позитивный сигнал семантики, но не заменяют keyboard, AT, zoom, contrast и failure-state evidence. Gate должен сочетать automation и ручные проверки, потому что каждый слой ловит разные классы дефектов.",
+      "evidence": [
+        "package.json:30-50 содержит Playwright tooling, но нет accessibility runner.",
+        "e2e/critical-flows.spec.ts:26-61 не проходит Tab/focus/AT/zoom journeys.",
+        "docs/ROADMAP.md:30-36 оставляет accessibility scan и связанные quality gates незавершёнными."
+      ],
+      "proposed_change": "Утвердить стандарт и AT/browser matrix; axe-equivalent запускается по главным состояниям всех ролей, а manual report покрывает keyboard, focus, NVDA/VoiceOver либо корпоративные AT, 200–400% zoom, contrast и touch."
+    },
+    {
+      "finding_id": "RAF-QA-001",
+      "position": "EXTEND",
+      "argument": "Clock coupling влияет не только на один count: expiry, QR, sessions и scenario date также нуждаются в едином TestClock. Локальный stub одного route создаст новые расхождения.",
+      "evidence": [
+        "app/api/demo/directory/route.ts:17-27 использует wall-clock new Date().",
+        "db/demo-seed.ts:203-214 содержит истекающую 2026-08-18 fixture.",
+        "tests/v08-worker.integration.test.mjs:155-161 ожидает фиксированные 13 items."
+      ],
+      "proposed_change": "Ввести общий versioned TestClock для unit/Worker/E2E и boundary table для validFrom/validUntil/expiry; owner отдельно утверждает visible count, а suite проходит при разных host dates/timezones."
+    },
+    {
+      "finding_id": "RAF-QA-004",
+      "position": "AGREE",
+      "argument": "Текущие 7 Playwright tests доказывают smoke, но не завершение критических tasks и recovery. Риск-ориентированный слой важнее увеличения количества shallow screenshots.",
+      "evidence": [
+        "e2e/critical-flows.spec.ts:26-83 ограничен role navigation, одним 403 и success/duplicate API checks.",
+        "e2e/mobile.spec.ts:3-10 покрывает один employee mobile path.",
+        "docs/ROADMAP.md:29-36 отмечает expanded negative paths, visual, accessibility и performance незавершёнными."
+      ],
+      "proposed_change": "Приоритетно добавить UI+server assertions для activation/reset/revoke, transfer decide, timesheet mutation и real scan success/duplicate/denied; каждый journey имеет timeout/5xx/retry/recovery variant. Smoke остаётся быстрым PR subset."
+    },
+    {
+      "finding_id": "RAF-OPS-001",
+      "position": "EXTEND",
+      "argument": "Browser offline — не единственная деградация. Наиболее рискован unknown outcome после server commit: оператор не знает, повторять ли scan. DEC-004 сохраняет online authorization, поэтому recovery должен быть server-reconciled.",
+      "evidence": [
+        "app/pwa-client.tsx:16-34 полагается на navigator.onLine без API health.",
+        "app/page.tsx:1689-1707 выполняет scan fetch без AbortController/timeout.",
+        "public/sw.js:23-45 не кэширует API и даёт fallback только navigation/static."
+      ],
+      "proposed_change": "Создать reusable network-chaos fixture: slow, timeout, 429, 5xx, abort/lost response after commit и reconnect. UI удерживает unknown state, выполняет lookup по operation id и разрешает duplicate-safe retry только после reconciliation."
+    },
+    {
+      "finding_id": "RAF-FE-001",
+      "position": "CHALLENGE",
+      "argument": "После adjudication это структурный maintainability finding, но area всё ещё содержит performance-budget, а acceptance требует role chunks/bundle deltas. Модульность и measured performance могут пройти независимо; нельзя считать refactor доказательством скорости.",
+      "evidence": [
+        "RAF-FE-001 source_submissions содержит frontend-engineer#3 и simplicity-advocate#4, тогда как performance source выделен в RAF-PERF-001.",
+        "app/page.tsx:1 объявляет весь module use client.",
+        "app/page.tsx:3497-3510 выбирает role views внутри одного module; измеренного bundle regression в repo нет."
+      ],
+      "proposed_change": "Переименовать area в frontend-client-feature-boundaries и принимать по независимым module/API/regression contracts. Bundle deltas публиковать как наблюдение; pass/fail budgets и target-device load остаются только RAF-PERF-001."
+    },
+    {
+      "finding_id": "RAF-UX-001",
+      "position": "AGREE",
+      "argument": "Toast-only failure не сохраняет операционный контекст и не различает unknown, stale и verified zero. Для складской работы last-good snapshot полезен, но mutations должны блокироваться, если свежесть/доступность не подтверждена.",
+      "evidence": [
+        "app/page.tsx:3240-3243 сводит failure загрузки reports к warning toast.",
+        "app/page.tsx:3354-3360 сводит audit failure к toast без persistent state.",
+        "app/pwa-client.tsx:52-58 показывает global offline banner только при navigator online=false."
+      ],
+      "proposed_change": "Ввести state contract initial-loading/refreshing/partial/blocking-error/verified-empty/stale с timestamp и retry. Last-good data разрешено для read-only context; mutation controls блокируются при unknown authorization/outcome."
+    },
+    {
+      "finding_id": "RAF-A11Y-003",
+      "position": "EXTEND",
+      "argument": "Announcement acceptance должна учитывать реальный scanner loop: автофокус на результате не должен ломать следующий HID input, а восьмисекундное исчезновение не подходит всем пользователям. Нужны проверяемые режимы, не только aria-live.",
+      "evidence": [
+        "app/page.tsx:1676 запускает countdown при появлении scanResult.",
+        "app/page.tsx:1680 автоматически удаляет результат примерно через восемь секунд.",
+        "RAF-A11Y-003 acceptance требует success/duplicate/denial/error announcement и timeout behavior."
+      ],
+      "proposed_change": "Тестировать live-region announcement ровно один раз, retention/pause, focus и возврат к scanner input для success/duplicate/denied/error; длительность и звуковой/вибро feedback применять только после утверждения warehouse/AT профиля."
+    },
+    {
+      "finding_id": "RAF-REL-001",
+      "position": "EXTEND",
+      "argument": "Immutable artifact manifest должен связывать не только functional checks, но и именно те performance/browser/accessibility evidence, которые относятся к promoted bytes. Иначе отчёт может быть от другого build.",
+      "evidence": [
+        ".github/workflows/build-sites.yml:46-84 загружает artifact и публикует status без E2E/performance/accessibility bundle.",
+        ".github/workflows/quality.yml:42-48 запускает Chromium E2E отдельно и сохраняет artifacts только при failure.",
+        "playwright.config.ts:12-17 сохраняет trace/screenshot/video только при failure."
+      ],
+      "proposed_change": "Release evidence bundle для exact digest включает functional tests, support-matrix runs, reviewed visual diffs, accessibility report, bundle/Web Vitals/load percentiles и approved waivers; promotion блокируется только gates соответствующего DEMO/pilot scope."
+    },
+    {
+      "finding_id": "RAF-OPS-003",
+      "position": "EXTEND",
+      "argument": "CI load test и production observability решают разные задачи. Даже прошедший benchmark не обнаружит drift после deploy; нужен synthetic path с безопасными данными и release markers.",
+      "evidence": [
+        "docs/ROADMAP.md:51-64 оставляет ежедневный metrics review, support и SLA открытыми.",
+        "package.json:8-20 не содержит synthetic monitoring command.",
+        "RAF-OPS-003 acceptance требует dashboards, alerts и synthetic paths по approved SLO."
+      ],
+      "proposed_change": "Добавить synthetic login, employee QR open и operator scan/readback на отдельном synthetic account/data set, correlation IDs и release markers; сравнивать latency/error до/после deploy и связывать alert с runbook."
+    }
+  ]
+}

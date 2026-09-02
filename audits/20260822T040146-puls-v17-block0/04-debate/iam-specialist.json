@@ -1,0 +1,134 @@
+{
+  "responses": [
+    {
+      "finding_id": "RAF-IAM-001",
+      "position": "EXTEND",
+      "argument": "P1 pilot gate подтверждён. SSO само по себе недостаточно: устойчивое issuer+subject должно однозначно связываться с HR employee id, а mover/leaver — пересчитывать scopes и отзывать sessions/grants.",
+      "evidence": [
+        "docs/ROADMAP.md:39-45 — SSO, provisioning/deprovisioning, MFA и kiosk policy открыты.",
+        "docs/CONTRADICTIONS.md:7,18-24 — корпоративный SSO и кадровый источник не выбраны."
+      ],
+      "proposed_change": "Acceptance расширить joiner/mover/leaver и orphan reconciliation: disable/transfer event отзывает sessions и устаревшие grants в SLA; pilot не принимает local DEMO identity."
+    },
+    {
+      "finding_id": "RAF-IAM-002",
+      "position": "AGREE",
+      "argument": "One-time code должен потребляться в той же атомарной операции, которая меняет credential и создаёт session; иначе exactly-once не доказан.",
+      "evidence": [
+        "lib/demo-auth.ts:263-280 — used_at читается и code hash проверяется до записи.",
+        "Две независимые submissions фиксируют один activation TOCTOU."
+      ],
+      "proposed_change": "Оставить P1 в block-3; тест synchronized activation обязан показать exactly one changed row, один credential version и одну valid session."
+    },
+    {
+      "finding_id": "RAF-IAM-003",
+      "position": "EXTEND",
+      "argument": "P1 корректен для переносимого pilot-механизма. Локальный atomic counter и IdP/gateway throttling имеют разные владельцев и должны проверяться раздельно.",
+      "evidence": [
+        "lib/demo-auth.ts:205-216 — counter строится из snapshot.",
+        "docs/SECURITY.md:92 — D1-only limiter и отсутствие gateway/WAF названы P1."
+      ],
+      "proposed_change": "Разделить acceptance: D1 concurrency/lock state machine для DEMO; IdP/edge account+source+global policy для pilot с generic response, controlled unlock и alert."
+    },
+    {
+      "finding_id": "RAF-IAM-004",
+      "position": "EXTEND",
+      "argument": "Logout обязан честно разделять local sign-out и authoritative revoke. Скрывать ошибку нельзя, но сохранение cookie также может оставить пользователя в защищённом shell.",
+      "evidence": [
+        "lib/demo-auth.ts:382-388 — server revoke зависит от UPDATE.",
+        "app/page.tsx:3454-3466 — authenticated shell не имеет централизованного revalidation."
+      ],
+      "proposed_change": "Клиент немедленно закрывает shell и показывает revoke pending/failed; server использует revocation epoch или denylist и retry. Тестировать old-token denial и удалённый revoke без reload."
+    },
+    {
+      "finding_id": "RAF-IAM-005",
+      "position": "CHALLENGE",
+      "argument": "Fresh step-up и authorization version обязательны; универсальный dual approval и конкретные 5 минут пока являются недоказанной policy. Их следует выбрать по риску каждого действия и операционной доступности.",
+      "evidence": [
+        "db/schema.ts:85-100 — нет auth_time/acr/amr.",
+        "lib/demo-auth.ts:168-193 — session не содержит role/authorization snapshot."
+      ],
+      "proposed_change": "Разделить на mandatory technical gate (fresh approved acr/amr, auth/credential versions) и owner decision matrix для dual approval, break-glass и допустимого auth age."
+    },
+    {
+      "finding_id": "RAF-IAM-006",
+      "position": "AGREE",
+      "argument": "Видимый revoke одной строки не гарантирует отзыв полномочия при duplicate grants; storage uniqueness и authorization cache invalidation нужны вместе.",
+      "evidence": [
+        "db/schema.ts:59-73 — уникальный active grant key отсутствует.",
+        "app/api/demo/roles/route.ts:268-307 — revoke адресует один assignmentId."
+      ],
+      "proposed_change": "Канонический grant key + partial unique active constraint; idempotent retry; revoke закрывает эквивалентные grants, увеличивает authorization_version и лишает доступа на следующем request."
+    },
+    {
+      "finding_id": "RAF-ARCH-002",
+      "position": "AGREE",
+      "argument": "Физическая DEMO/pilot изоляция — prerequisite IAM: pilot artifact не должен иметь local credential ceremony или seed accounts. Но она не заменяет corporate identity lifecycle.",
+      "evidence": [
+        "worker/index.ts:29-45 — единый Env без mode gate.",
+        "Сохранённое tension запрещает сводить separation к APP_MODE."
+      ],
+      "proposed_change": "В block-3 сделать два независимых gates: environment inventory/route absence и IAM provider/HR lifecycle. Оба должны fail closed до real data."
+    },
+    {
+      "finding_id": "RAF-PRIV-003",
+      "position": "EXTEND",
+      "argument": "Field-level least privilege зависит от permission taxonomy и organizational scopes. Простые роли team/all не выражают будущую zone/object/shift hierarchy.",
+      "evidence": [
+        "app/api/demo/employees/route.ts:68-91 — schedule-reader получает широкий DTO.",
+        "docs/CONTRADICTIONS.md:12 — manager/zone model не решён."
+      ],
+      "proposed_change": "Добавить resource+action+field+scope grants и deny-by-default DTO projection. Owner утверждает zone/object mapping; IAM tests проверяют wrong-role, wrong-zone и stale-scope after transfer."
+    },
+    {
+      "finding_id": "RAF-UX-003",
+      "position": "ALTERNATIVE",
+      "argument": "Operator work session и authentication session нельзя автоматически считать одним объектом. На shared kiosk полный logout может быть правильным, на individual device — отдельная server work-session; оба требуют attribution.",
+      "evidence": [
+        "app/page.tsx:1796 — finish делает только setActive(false).",
+        "Сохранённое tension отделяет operator work session от IAM logout."
+      ],
+      "proposed_change": "Записать owner decision individual versus kiosk. Реализовать server work_session_id/operator_id/point_id, короткий idle, handover/close и scan gate; при выбранном полном logout отзывать auth atomарно."
+    },
+    {
+      "finding_id": "RAF-PROD-004",
+      "position": "EXTEND",
+      "argument": "Data authority matrix должна включать identity authority: immutable HR employee id, IdP issuer+subject, group-to-role owner и effective-date semantics. Иначе mover может получить две активные личности или stale scope.",
+      "evidence": [
+        "docs/PRODUCT.md:12 — единой версии данных нет.",
+        "RAF-IAM-001 фиксирует нерешённые IdP/HR bindings."
+      ],
+      "proposed_change": "Перед integration зафиксировать identity keys, authoritative lifecycle event, conflict handling и reconciliation owner рядом с business field matrix."
+    },
+    {
+      "finding_id": "RAF-QA-003",
+      "position": "EXTEND",
+      "argument": "IAM свойства нельзя доказывать regex: fixation, expiry, revocation, elevation и concurrency являются runtime contracts.",
+      "evidence": [
+        "tests/v13-profiles-roles-exports.test.mjs:5-33 — role checks основаны на исходном тексте.",
+        "tests/v14-transfers.test.mjs:5-25 — transfer authorization также проверяется source patterns."
+      ],
+      "proposed_change": "Первыми behavior tests сделать activation race, duplicate grant/revoke, old-session elevation, HR disable, remote revoke, wrong-scope and storage failure."
+    },
+    {
+      "finding_id": "RAF-UI-002",
+      "position": "EXTEND",
+      "argument": "Confirmation снижает accidental error, но не заменяет reauthorization. Для reset/grant/revoke critical-action UI должен получать server challenge, а не считать старую session достаточной.",
+      "evidence": [
+        "app/page.tsx:1878 — решение отправляется немедленно.",
+        "RAF-IAM-005 доказывает отсутствие auth_time/acr/amr."
+      ],
+      "proposed_change": "Связать review dialog с server-issued step-up requirement и one-time action nonce; duplicate submit/replay должны отвергаться независимо от UI."
+    },
+    {
+      "finding_id": "RAF-AUDIT-001",
+      "position": "EXTEND",
+      "argument": "IAM аудит должен фиксировать identity subject, actor, target, scope, authorization/credential version и step-up context, но не хранить credentials или избыточные HR fields.",
+      "evidence": [
+        "docs/API.md:68-75 — audit contract не описывает integrity/context proof.",
+        "RAF-AUDIT-001 требует external append-only sink."
+      ],
+      "proposed_change": "Утвердить минимальный IAM event schema и корреляцию grant/revoke/reset/session actions; acceptance включает completeness, no-secret scan и retention-aware pseudonymization."
+    }
+  ]
+}

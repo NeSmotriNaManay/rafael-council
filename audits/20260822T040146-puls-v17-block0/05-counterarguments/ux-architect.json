@@ -1,0 +1,16 @@
+{
+  "responses": [
+    {
+      "finding_id": "RAF-UX-002",
+      "response": "ACCEPT",
+      "argument": "Критика справедливо отвергает механический одинаковый лимит навигации для всех ролей. Подтверждены horizontal discovery и touch-only gap, но состав persistent destinations должен выводиться из срочности/частоты задач, а не быть заранее задан числом.",
+      "revised_recommendation": "Сначала составить per-role task inventory и проверить его с НС/руководителем в складском контексте; затем оставить persistent только подтверждённые high-frequency/urgent destinations, остальные поместить в доступный role hub/«Ещё» с context links из dashboard/notifications. Shift+click заменить явным touch range flow. Acceptance: journeys на 360/390/768px завершаются без скрытого horizontal discovery, keyboard-only action, потери back/resume или пропуска срочной задачи."
+    },
+    {
+      "finding_id": "RAF-UX-003",
+      "response": "PARTIAL",
+      "argument": "Все возражения подтверждают P1 server-state defect, но справедливо отделяют work session от authentication session. Полный logout/401 — один вариант для kiosk/owner policy, а не универсальное acceptance; обязательный инвариант — после Finish сканирование невозможно до явной re-entry ceremony.",
+      "revised_recommendation": "Owner сначала выбирает individual или shared-kiosk contract. Реализовать server work_session_id с operator_id, point_id и состояниями Active→Finishing→Finished/Handover; finish атомарно закрывает work session и пишет audit. Scan требует Active и после finish возвращает machine-readable session_inactive (либо 401/403, если выбран auth logout). UI предлагает явный start/handover/re-login; E2E проверяет отсутствие post-finish issue, корректную attribution и audit chronology для выбранного режима."
+    }
+  ]
+}

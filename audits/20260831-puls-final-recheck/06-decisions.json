@@ -1,0 +1,72 @@
+{
+  "record_type": "partial_manual_recheck_decision_record",
+  "formal_decision": "NEEDS_RESEARCH",
+  "reason": "The originally selected 17-role panel has no verified independent quorum. Three real reviewer processes cannot be counted as 17 independent voters.",
+  "stable_release_approved": false,
+  "owner_merge_decision": "PENDING",
+  "validated_vetoes": [],
+  "veto_note": "QA NO-GO was a release recommendation, not a configured formal veto. No formal veto is certified by this partial record.",
+  "specialist_rechecks": [
+    {
+      "reviewer": "blind_security_arch",
+      "finding": "RAF-SEC-101",
+      "scope": "dependency remediation for synthetic loopback DEMO",
+      "position": "APPROVED",
+      "release_approval": false,
+      "evidence": "Full audit high/critical=0; production audit=0; patched runtime and official Node archive checksum; moderate tooling risks remain explicit."
+    },
+    {
+      "reviewer": "blind_security_arch",
+      "finding": "RAF-OPS-101",
+      "scope": "START/STOP process identity remediation",
+      "position": "APPROVED",
+      "release_approval": false,
+      "evidence": "Root/PID/start-time/executable/script identity checks and foreign HTTP rejection. Launcher smoke evidence supplied by implementer."
+    },
+    {
+      "reviewer": "blind_security_arch",
+      "finding": "RAF-REL-101",
+      "scope": "release workflow tag-race remediation only",
+      "position": "APPROVED",
+      "confidence": 0.99,
+      "release_approval": false,
+      "evidence": "Atomic POST git/refs, exact SHA verification, gh release --verify-tag without tag/asset replacement; sanitized PATH smoke implementation reviewed, smoke not independently rerun by reviewer."
+    }
+  ],
+  "preserved_dissent": [
+    {
+      "finding": "RAF-QA-101",
+      "qa_position": "WebKit CI plus one real iPhone/Safari install/reopen smoke is pass/fail acceptance, not an experiment.",
+      "other_positions": "Some cost/innovation/simplicity perspectives proposed EXPERIMENT. These were positions within one reviewer response, not independent ballots.",
+      "resolution": "Real iPhone check remains open. Emulation is not substituted."
+    },
+    {
+      "finding": "RAF-PERF-101",
+      "positions": ["EXPERIMENT", "BACKLOG"],
+      "resolution": "Revised P4: archive size alone does not demonstrate a release defect."
+    },
+    {
+      "finding": "RAF-GH-101",
+      "positions": ["Improve presentation now", "Defer until P1 remediation"],
+      "resolution": "README/release instructions/About improved; old PRs retained until final PR acceptance."
+    }
+  ],
+  "severity_revisions": [
+    {"finding": "RAF-OPS-101", "from": "P1", "to": "P2", "reason": "Unsafe stale-PID path was confirmed, but material harm from PID reuse was not reproduced; acceptance still required."},
+    {"finding": "RAF-PWA-101", "from": "P1", "to": "P2", "reason": "Historic production 500 is not reproduced after dependency remediation. SW/offline verification gap treated separately."},
+    {"finding": "RAF-PERF-101", "to": "P4", "reason": "Size alone is not proof of a defect; measure before redesigning distribution."}
+  ],
+  "open_gates": [
+    {"id": "RAF-REL-101", "severity": "P1", "requirement": "Owner approval to merge; green accepted source SHA; immutable release tag; packaged source/BUILD-INFO/checksum/provenance align; published asset downloaded and verified."},
+    {"id": "RAF-QA-101", "severity": "P2", "requirement": "Real iPhone/Safari install, standalone reopen, login, QR/profile and recovery acceptance with device/OS evidence."},
+    {"id": "RAF-QA-102", "severity": "P2", "requirement": "Bounded critical control-to-evidence matrix, without claiming every UI control was manually exercised."},
+    {"id": "RAF-LEGAL-101", "severity": "P2", "requirement": "Licensing/distribution review; SBOM and included upstream licenses are evidence, not legal clearance."}
+  ],
+  "before_pilot": [
+    {"id": "RAF-SEC-102", "severity": "P2", "topic": "Streaming request-body size limit"},
+    {"id": "RAF-SEC-103", "severity": "P2", "topic": "Raw token in QR element id"},
+    {"id": "RAF-SEC-104", "severity": "P2", "topic": "CSP hardening"},
+    {"id": "RAF-PROD-101", "severity": "P3", "topic": "Supervisor initial home versus Team navigation requires product decision"}
+  ],
+  "data_boundary": "Synthetic DEMO only. No real employee data; PILOT_GATE remains closed."
+}

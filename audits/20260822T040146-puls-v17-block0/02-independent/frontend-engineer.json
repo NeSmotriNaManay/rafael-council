@@ -1,0 +1,142 @@
+{
+  "summary": "Независимая frontend-оценка: 6,7/10. Версия v1.7 уже выглядит убедительно как DEMO: четыре роли получают разную навигацию, большинство полей и иконок имеют семантические подписи, employee-layout адаптирован к 390 px, а service worker не кеширует API и запрещает операционные действия офлайн. До оценки 9/10 не позволяют подняться два P1 pilot-gate и четыре P2: клиент не закрывает сессию fail-closed при сетевой ошибке/удалённом отзыве, DEMO и будущий pilot не разделены техническим режимом, весь продукт собран в одном крупном client-component, интерфейс системно использует текст и touch-targets меньше собственных норм, модальные окна не управляют клавиатурным фокусом, а E2E остаётся smoke-набором. Полное переписывание не требуется: риски устраняются последовательным выделением session/API shell, pilot-mode seams и feature-модулей с сохранением текущих контрактов.",
+  "findings": [
+    {
+      "area": "frontend-security-session-lifecycle",
+      "problem": "Клиентский shell не ведёт себя fail-closed при неудачном выходе, истечении или удалённом отзыве сессии: визуальный выход может произойти без подтверждённого удаления HttpOnly-cookie, а 401/403 не переводят приложение в экран повторной аутентификации.",
+      "evidence": [
+        "app/page.tsx:3454-3466 проверяет /api/demo/auth/session только один раз при монтировании App; периодической или visibility/pageshow-проверки действительности сессии нет.",
+        "app/page.tsx:3468-3474 подавляет ошибку POST /api/demo/auth/logout и в любом случае очищает только React-state. Если запрос не дошёл до сервера, HttpOnly-cookie остаётся, поэтому перезагрузка может восстановить ту же сессию.",
+        "Статический просмотр app/page.tsx и app/components обнаружил 74 вызова fetch и ни одной ветки response.status === 401/403; обработка истёкшей/отозванной сессии распределена по локальным toast/error-состояниям.",
+        "docs/SECURITY.md:85-96 отдельно отмечает shared-terminal/kiosk как P1-риск до пилота, поэтому достоверный выход и немедленная реакция UI на отзыв сессии являются обязательным pilot-gate."
+      ],
+      "impact": "На общем складском терминале сотрудник может увидеть экран входа и считать, что вышел, хотя серверная сессия продолжает действовать; после reset/lock уже показанные график, QR-статус и профиль остаются на экране до перезагрузки.",
+      "risk": "Несанкционированный доступ следующего пользователя устройства и раскрытие рабочих/персональных данных в пилоте; сервер блокирует новые операции, но клиент создаёт ложное ощущение завершённой сессии.",
+      "severity": "P1",
+      "recommendation": "Ввести единый authenticated API client и session boundary: централизованно обрабатывать 401/403, очищать чувствительный state и показывать блокирующий re-auth экран; выход считать завершённым только после 2xx, а при сетевой ошибке блокировать shell сообщением «сессия ещё не завершена», автоматически повторять запрос после online и не обещать безопасный выход. Добавить проверки session на pageshow/visibility и небольшой heartbeat для shared-terminal режима. Acceptance: E2E воспроизводит offline logout, expiry и удалённый revoke/reset; ни в одном случае старый shell не остаётся доступным и интерфейс не сообщает об успешном выходе без серверного подтверждения.",
+      "estimated_effort": "3–5 инженерных дней",
+      "confidence": 0.99,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 2,
+      "complexity_score": 3
+    },
+    {
+      "area": "frontend-demo-pilot-boundary",
+      "problem": "DEMO-поведение не отделено от будущего pilot-режима явной конфигурационной границей: публичные аккаунты и пароли, role-picker, namespace /api/demo и контрольная дата вшиты непосредственно в основной клиентский bundle.",
+      "evidence": [
+        "app/page.tsx:97-136 содержит четыре открытых логина и пароля, а app/page.tsx:550-578 всегда показывает выбор тестовой роли и автоматически подставляет DEMO-реквизиты.",
+        "В app/page.tsx и app/components имеется 74 прямых ссылки на /api/demo; общего API adapter/base URL или identity-provider interface нет.",
+        "lib/runtime-env.ts:1-14 описывает только DB binding, а .env.example:1-5 не содержит APP_MODE/identity/config признака, способного fail-closed отключить DEMO UI в pilot deployment.",
+        "app/page.tsx:871, 902-905, 1049-1066, 1395, 3181 и 3354-3367 привязывает dashboard, «Сегодня», формы, отчёты и аудит к августу 2026; docs/ARCHITECTURE.md:63-68 подтверждает контрольную дату и отсутствие production identity provider.",
+        "docs/SECURITY.md:85-96 классифицирует corporate identity/deprovisioning и отдельный контур ПДн как P0 pilot-gates; текущий frontend не имеет технического предохранителя от запуска DEMO affordances в таком контуре."
+      ],
+      "impact": "Переход в пилот сейчас потребует массово менять auth, URL и даты по всему монолиту вместо переключения заранее подготовленных adapters; календарь, дашборды и отчёты станут устаревшими сразу после контрольного периода.",
+      "risk": "Ошибочная pilot-сборка может опубликовать DEMO-вход, сценарные кнопки или фиксированные данные рядом с реальными данными; даже без инцидента это создаёт задержку и высокий regression-risk перед согласованным пилотом.",
+      "severity": "P1",
+      "recommendation": "Не внедряя SSO преждевременно, создать узкий seam: обязательный APP_MODE=demo|pilot с fail-closed default, отдельные deploy-профили, AuthProvider/API client/BusinessClock interfaces и mode-specific login routes. Детерминированную дату оставить только в DemoClock, а рабочие экраны получать business date/range с сервера. Pilot-build test должен падать, если bundle/DOM содержит demoAccounts, DEMO scenario controls, /api/demo hardcode или тестовые пароли; demo-build сохраняет нынешний воспроизводимый сценарий.",
+      "estimated_effort": "5–8 инженерных дней",
+      "confidence": 0.99,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 3,
+      "complexity_score": 4
+    },
+    {
+      "area": "frontend-architecture-performance",
+      "problem": "Практически весь UI четырёх ролей и его сетевое состояние находятся в одном 3 535-строчном client-component без feature boundaries и lazy loading.",
+      "evidence": [
+        "app/page.tsx:1 объявляет весь файл client-side; файл имеет 3 535 строк и 240 107 байт, статический просмотр показывает 159 useState, 30 useEffect и 74 fetch-вызова.",
+        "app/page.tsx:3-53 сразу импортирует общий набор иконок, QR renderer, справочник и account-security компоненты, независимо от вошедшей роли.",
+        "app/page.tsx:3446-3535 содержит App и условно переключает все employee/operator/supervisor/manager views, но в app/page.tsx, app/components и app/pwa-client.tsx нет dynamic(), React.lazy или Suspense.",
+        "docs/ARCHITECTURE.md:63-68 уже фиксирует app/page.tsx как известный архитектурный долг и рекомендует поэтапные feature-модули без изменения поведения.",
+        "docs/ROADMAP.md:27-36 оставляет performance budget и bundle analysis невыполненными, поэтому влияние монолита на startup пока не измерено."
+      ],
+      "impact": "Любая финальная правка календаря, питания, профилей или ролей затрагивает общий файл и повышает стоимость review; все роли, вероятно, платят parse/execute cost за недоступные им экраны, но точный размер bundle пока неизвестен.",
+      "risk": "Кросс-ролевые регрессии, merge-конфликты и замедление последующих блоков Совета; без budget нельзя доказать приемлемую работу на складских телефонах и терминалах.",
+      "severity": "P2",
+      "recommendation": "Провести инкрементальное извлечение без переписывания: сначала session/API shell, затем schedule, meals, people/roles и reports в feature-модули с локальными hooks и typed API adapters; тяжёлые role-only views/QR/report code подключать динамически. Зафиксировать baseline bundle/LCP/INP и budgets в CI до первой миграции, сохранять DOM и API contracts, переносить по одному feature в отдельном PR с E2E до/после.",
+      "estimated_effort": "8–15 инженерных дней серией небольших PR",
+      "confidence": 0.99,
+      "impact_score": 4,
+      "risk_score": 4,
+      "cost_score": 4,
+      "complexity_score": 4
+    },
+    {
+      "area": "ui-accessibility-legibility",
+      "problem": "Важные складские таблицы, подписи и действия системно уменьшены ниже собственной дизайн-нормы: встречаются тексты 6–10 px и интерактивные зоны 30–40 px.",
+      "evidence": [
+        "docs/DESIGN_SYSTEM.md:29-38 задаёт основной текст 12–13 px, ключевой мобильный минимум 14 px и разрешает значения ниже 9 px только как исключение в плотных таблицах после Council review.",
+        "Статический разбор app/globals.css нашёл 270 из 366 деклараций font-size ниже 12 px: 2×6 px, 19×7 px, 70×8 px, 85×9 px, 63×10 px и 31×11 px.",
+        "app/globals.css:709-731 задаёт фильтры/помощь табеля 9–10 px, заголовки строк 7–9 px, часы ячейки 6 px и саму ячейку 40×40 px; app/globals.css:782-806 задаёт meal actions 30–32 px с текстом 7–8 px.",
+        "docs/DESIGN_SYSTEM.md:119-124 требует ключевую touch-зону не меньше 44 px, что не выполняется для ячеек табеля и управляющих кнопок питания.",
+        "app/globals.css:134-175 использует #97a39f на белом для 11 px login footnote (расчётный contrast 2,61:1) и #8a9893 на #f3faf6 для 10 px footer (2,83:1), ниже 4,5:1 для обычного текста.",
+        "browser/employee-home.png и browser/manager-home.png визуально подтверждают, что пояснения, легенды, временные отметки и строки решений читаются значительно слабее основных карточек; на складе это рабочие, а не декоративные данные."
+      ],
+      "impact": "Сотрудникам и руководителям труднее быстро различать часы, код дня, статус питания и последствия действия, особенно на удалённом мониторе, недорогом телефоне, при ярком свете или снижении зрения.",
+      "risk": "Ошибочное изменение табеля/питания и недоступность для части пользователей; визуально сильный DEMO не проходит собственный accessibility gate.",
+      "severity": "P2",
+      "recommendation": "Провести токенизированную миграцию, не редизайн: основной операционный текст сделать минимум 12 px desktop/14 px mobile, вторичный — минимум 11–12 px с AA-контрастом; 6–9 px оставить только для некритичных декоративных меток. Все действия и selectable cells довести до 44×44 CSS px (можно расширенной hit-area без раздувания матрицы). Проверять каждую группу компонентов скриншотами desktop/mobile, contrast script и ручным тестом 200% zoom.",
+      "estimated_effort": "5–8 инженерных дней",
+      "confidence": 1.0,
+      "impact_score": 4,
+      "risk_score": 4,
+      "cost_score": 3,
+      "complexity_score": 3
+    },
+    {
+      "area": "accessibility-keyboard-focus",
+      "problem": "Модальные окна имеют role=dialog и aria-modal, но не реализуют фактическое modal focus behavior: нет начального фокуса, focus trap, Escape и возврата фокуса инициатору.",
+      "evidence": [
+        "app/page.tsx:407-421 реализует DemoDialog только как backdrop + form и закрытие мышью; keyboard/focus lifecycle отсутствует.",
+        "app/components/AccountSecurityPanel.tsx:99-111 и app/components/DirectoryView.tsx:405-423 повторяют тот же паттерн для критичных security-форм и деталей маршрута.",
+        "В разрешённых frontend-файлах найдено пять role=dialog/aria-modal, но нет onKeyDown, Escape, activeElement или tabIndex; единственный программный focus находится в сканере app/page.tsx:1647 и 1673.",
+        "e2e/mobile.spec.ts и e2e/critical-flows.spec.ts выполняют только pointer/API сценарии и не проверяют Tab, Escape, сохранение/возврат фокуса или screen-reader relationships."
+      ],
+      "impact": "Пользователь клавиатуры или screen reader может уйти фокусом под backdrop, потерять контекст при закрытии или не суметь быстро покинуть окно; особенно затронуты смена пароля, блокировка, reset, график и справочник.",
+      "risk": "Недоступные или ошибочно подтверждённые критичные операции и несоответствие заявленному keyboard/focus gate.",
+      "severity": "P2",
+      "recommendation": "Создать один переиспользуемый Dialog primitive и перевести на него существующие окна: aria-labelledby/aria-describedby, initial focus, циклический Tab, Escape с запретом закрытия во время критической операции, inert/aria-hidden background и восстановление фокуса инициатору. Для notification popover применить отдельный popover/menu focus pattern. Acceptance: Playwright проходит keyboard-only сценарии открытия, полного обхода, submit/cancel, Escape и возврата фокуса для обычного и security dialog.",
+      "estimated_effort": "3–5 инженерных дней",
+      "confidence": 0.99,
+      "impact_score": 4,
+      "risk_score": 3,
+      "cost_score": 2,
+      "complexity_score": 3
+    },
+    {
+      "area": "frontend-qa-regression",
+      "problem": "Зелёный Playwright baseline подтверждает только семь smoke/API сценариев и не покрывает наиболее рискованные frontend-взаимодействия, которые предстоит менять Совету.",
+      "evidence": [
+        "e2e/critical-flows.spec.ts содержит четыре UI smoke-сценария ролей и два API-теста; e2e/mobile.spec.ts содержит один employee-only тест, который проверяет видимость mobile nav и переход к QR.",
+        "В e2e нет сценариев logout failure/session expiry, reset/lock UI, transfer, multi-select табеля, отчётных загрузок, operator keyboard scan, manager/supervisor mobile navigation или ошибок сети.",
+        "docs/ROADMAP.md:27-36 прямо оставляет незавершёнными negative paths reset/transfer/табеля, accessibility scan, visual regression, performance budget и полный ручной QA checklist.",
+        "Запрос контрольной точки фиксирует 7/7 PASS, но также 33/34 unit/integration PASS; зелёный E2E поэтому нельзя трактовать как доказательство полной готовности frontend."
+      ],
+      "impact": "Совет не сможет безопасно менять кнопки, формы, шрифты и модули по правилу 9/10 без быстрого обнаружения визуальных, клавиатурных, мобильных и session regressions.",
+      "risk": "DEMO останется внешне убедительным, но критическая цепочка может сломаться между smoke-точками; дефект обнаружится на показе или во время короткого перехода к пилоту.",
+      "severity": "P2",
+      "recommendation": "До крупных UI PR зафиксировать risk-based frontend verification contract: Playwright positive/negative flows для каждого изменяемого блока и роли, axe scan, desktop/mobile visual snapshots, keyboard suite, offline/session cases и bundle/performance budget. Не стремиться покрыть весь продукт сразу: первым PR закрыть session/auth, schedule multi-select, reset/transfer и operator scan, затем расширять по блокам Совета.",
+      "estimated_effort": "5–10 инженерных дней поэтапно",
+      "confidence": 1.0,
+      "impact_score": 5,
+      "risk_score": 4,
+      "cost_score": 3,
+      "complexity_score": 3
+    }
+  ],
+  "missed_opportunities": [
+    "Сохранить безопасную PWA-основу public/sw.js: она уже исключает /api из кеширования и показывает отдельный offline screen; в пилоте её можно усилить session-aware lock, versioned cache и проверкой обновления клиента, не добавляя offline-операции.",
+    "Использовать существующие roleNavigation и typed domain shapes как точки извлечения feature modules, а не переписывать UI с нуля; это позволит Совету улучшать блоки независимо и сохранять доказанное серверное поведение.",
+    "Добавить обезличенную client observability для pilot: Web Vitals, тип экрана/роль без employeeId, коды frontend ошибок и release version. Это даст измеримый ответ, какие экраны ниже 9/10 в реальной складской среде.",
+    "Создать из текущих panel/button/form/dialog patterns небольшой component harness для визуальной и accessibility-проверки всех состояний loading/empty/error/disabled/focus до интеграции в большие экраны."
+  ],
+  "questions": [
+    "Какой identity provider и URL/API namespace предполагаются в пилоте, и кто имеет право включать APP_MODE=pilot в deployment environment?",
+    "Будут ли supervisor/operator работать на общих терминалах; какой idle timeout, kiosk policy и обязательный сценарий физической передачи смены нужны?",
+    "Какие минимальные устройства и браузеры являются целевыми: разрешение терминала, модели телефонов, использование в перчатках, расстояние до экрана и требования к 200% zoom?",
+    "Какой измеримый frontend performance budget принять до декомпозиции: JS transfer, LCP, INP и время открытия QR/табеля на целевом устройстве?",
+    "Должна ли контрольная DEMO-дата оставаться строго 10.08.2026 для показов или нужен переключаемый сценарный день при сохранении детерминированных fixtures?"
+  ]
+}

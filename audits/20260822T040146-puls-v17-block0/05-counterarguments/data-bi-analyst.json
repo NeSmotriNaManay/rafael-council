@@ -1,0 +1,10 @@
+{
+  "responses": [
+    {
+      "finding_id": "RAF-BI-002",
+      "response": "ACCEPT",
+      "argument": "Обе альтернативы справедливо отвергают бессрочные полные snapshots и отдельный warehouse как обязательное решение. Цель finding — доказуемая идентичность и история изменения отчёта, а не максимальное хранение персональных данных. Следует разделить published evidence для формальных решений и изменяемый live view с явной revision, соблюдая retention/minimization.",
+      "revised_recommendation": "Для каждой выгрузки формировать компактный manifest: reportId, generatedAt/dataCutoff, timezone/service-day rule, filters/scope, source и formula versions, row counts и SHA-256. Live view при изменении источников получает новую revision и ссылку на superseded report. Полный immutable snapshot хранить только для formally published decision/order по утверждённым retention, access и legal-hold правилам; warehouse вводить лишь при отдельном доказанном требовании."
+    }
+  ]
+}

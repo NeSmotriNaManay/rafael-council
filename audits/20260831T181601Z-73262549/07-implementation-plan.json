@@ -1,0 +1,104 @@
+{
+  "tasks": [
+    {
+      "id": "TASK-001",
+      "source_finding": "RAF-QA-001",
+      "owner_council": "adversarial",
+      "action": "Добавить интеграционную проверку собранного private-entry с фактической конфигурацией и smoke-проверку каждого назначенного адреса. Критерий: без cookie недоступны существующий статический файл, SW, HTML и API; после входа доступны ожидаемые ресурсы; после ротации старый cookie отвергается. Отдельно подтвердить установку, запуск и повторный вход после истечения сессии в PWA на iPhone.",
+      "estimated_effort": "0,5–1 день",
+      "acceptance_evidence": "Reproduce evidence for RAF-QA-001 and show the stated risk is removed or bounded.",
+      "decision": "APPROVED",
+      "priority_score": 1.782
+    },
+    {
+      "id": "TASK-003",
+      "source_finding": "RAF-DEPLOY-001",
+      "owner_council": "adversarial",
+      "action": "Choose one approved routing path and provide one short, repeatable deployment procedure. Acceptance criteria: the owner can reach the gated DEMO on iPhone, the route targets private-entry.mjs, anonymous application requests are denied, and no payment method is required. Keep routes disabled until that path is explicitly approved.",
+      "estimated_effort": "Small once hostname availability is established; otherwise unresolved.",
+      "acceptance_evidence": "Reproduce evidence for RAF-DEPLOY-001 and show the stated risk is removed or bounded.",
+      "decision": "APPROVED",
+      "priority_score": 1.6625
+    },
+    {
+      "id": "TASK-004",
+      "source_finding": "RAF-VALIDA-001",
+      "owner_council": "adversarial",
+      "action": "Add an asset-404-to-application test and perform one bounded iPhone smoke journey: unlock, open a warehouse page, install, reopen, and recover after gate expiry. Acceptance criteria: pages reach the application, static assets load, and reauthentication restores usable navigation. Avoid adding session stores, account management, or broader IAM features for this single-owner DEMO.",
+      "estimated_effort": "Half a day, assuming an approved reachable deployment.",
+      "acceptance_evidence": "Reproduce evidence for RAF-VALIDA-001 and show the stated risk is removed or bounded.",
+      "decision": "APPROVED",
+      "priority_score": 1.61
+    },
+    {
+      "id": "TASK-007",
+      "source_finding": "RAF-EVALUA-001",
+      "owner_council": "data-ai",
+      "action": "Before deployment approval, test the generated artifact in a local Worker runtime with real asset routing and application boundaries. Acceptance criteria: anonymous page/API/asset/SW requests are denied; a valid perimeter cookie without warehouse authentication cannot authorize protected operations; missing secrets and both secret rotations fail closed. Record an iPhone Safari and installed-PWA check covering unlock, restart, expiry, and recovery.",
+      "estimated_effort": "1–2 days",
+      "acceptance_evidence": "Reproduce evidence for RAF-EVALUA-001 and show the stated risk is removed or bounded.",
+      "decision": "APPROVED",
+      "priority_score": 1.568
+    },
+    {
+      "id": "TASK-009",
+      "source_finding": "RAF-DEPLOY-002",
+      "owner_council": "qa-operations",
+      "action": "Add an isolated generated-artifact integration test using synthetic identifiers and secrets. Acceptance: generated main wraps the actual application; worker-first routing is enabled; anonymous HTML, API, HEAD and static requests never reach protected handlers; authenticated assets resolve and asset 404s reach application routes; a gate cookie alone does not authorize warehouse operations. Retain existing unit tests. No change to warehouse permissions is required.",
+      "estimated_effort": "1–2 days",
+      "acceptance_evidence": "Reproduce evidence for RAF-DEPLOY-002 and show the stated risk is removed or bounded.",
+      "decision": "APPROVED",
+      "priority_score": 1.47
+    },
+    {
+      "id": "TASK-005",
+      "source_finding": "RAF-ARCHIT-003",
+      "owner_council": "engineering",
+      "action": "Add a deployment-artifact integration check using the generated private configuration and real asset directory. Acceptance: anonymous HTML, API, manifest and SW requests never return protected content; authenticated assets succeed; missing assets reach the application; key rotation rejects an existing session. Verify expiry and re-entry in an installed iPhone PWA before approving deployment.",
+      "estimated_effort": "1–2 days",
+      "acceptance_evidence": "Reproduce evidence for RAF-ARCHIT-003 and show the stated risk is removed or bounded.",
+      "decision": "APPROVED",
+      "priority_score": 1.386
+    },
+    {
+      "id": "TASK-010",
+      "source_finding": "RAF-IPHONE-001",
+      "owner_council": "qa-operations",
+      "action": "Define permitted offline content and revocation expectations, then record an iPhone acceptance run covering unlock, separate warehouse login, installation, standalone relaunch, expiry, rotation, offline mode and recovery. Add deterministic service-worker tests for cache hits after revocation. Acceptance: protected operations always require both applicable gates, re-entry works after expiry, and offline content stays within the explicitly approved synthetic shell.",
+      "estimated_effort": "1–2 days, with an iPhone available",
+      "acceptance_evidence": "Reproduce evidence for RAF-IPHONE-001 and show the stated risk is removed or bounded.",
+      "decision": "APPROVED",
+      "priority_score": 1.12
+    },
+    {
+      "id": "TASK-002",
+      "source_finding": "RAF-SECURI-001",
+      "owner_council": "adversarial",
+      "action": "Явно определить, допускается ли сохранение оболочки демо после отзыва. Проверить содержимое итоговых кэшируемых ресурсов на данные и добавить сценарий «вход → кэширование → отзыв → offline». Если нужен полный локальный выход, предусмотреть очистку кэшей и объяснить ограничения удалённого отзыва на отключённом устройстве.",
+      "estimated_effort": "0,5 дня",
+      "acceptance_evidence": "Reproduce evidence for RAF-SECURI-001 and show the stated risk is removed or bounded.",
+      "decision": "APPROVED",
+      "priority_score": 0.98
+    },
+    {
+      "id": "TASK-008",
+      "source_finding": "RAF-REVOCA-001",
+      "owner_council": "data-ai",
+      "action": "Document that revocation blocks subsequent server access but cannot recall downloaded content. Acceptance criteria: warm-cache tests after expiry and rotation confirm that no operational records or authenticated pages are available offline, protected API calls fail, and reconnecting provides a clear route to unlock again. Restrict caching further if offline shell access is unacceptable.",
+      "estimated_effort": "0.5–1 day",
+      "acceptance_evidence": "Reproduce evidence for RAF-REVOCA-001 and show the stated risk is removed or bounded.",
+      "decision": "APPROVED",
+      "priority_score": 0.97
+    },
+    {
+      "id": "TASK-006",
+      "source_finding": "RAF-SECURI-002",
+      "owner_council": "security",
+      "action": "Apply an explicit private/no-store policy to protected HTML and data responses. Define which static assets may intentionally remain available offline, then align service-worker caching with that policy. Acceptance: browser tests verify expired and rotated sessions cannot retrieve protected pages or records from caches, while documenting any permitted offline shell.",
+      "estimated_effort": "1–2 engineer-days including browser verification",
+      "acceptance_evidence": "Reproduce evidence for RAF-SECURI-002 and show the stated risk is removed or bounded.",
+      "decision": "APPROVED",
+      "priority_score": 0.96
+    }
+  ]
+}

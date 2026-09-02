@@ -1,0 +1,64 @@
+{
+  "responses": [
+    {
+      "finding_id": "RAF-UI-002",
+      "position": "EXTEND",
+      "argument": "Риск ошибки подтверждён не только размером target: две соседние icon-only команды немедленно меняют серверное состояние и затем исчезают из списка. Для когнитивной доступности пользователь должен понимать объект, последствие и возможность восстановления до принятия решения.",
+      "evidence": [
+        "app/page.tsx:1875-1891 и 1911-1914 — approve/reject сразу отправляют PATCH, после успеха удаляют строку и сообщают результат временным toast.",
+        "app/globals.css:1342-1344 — revoke control внутри role chip имеет размер 19×19px."
+      ],
+      "proposed_change": "Добавить доступную review step с явными именами, «Было → Стало», consequence copy и разнесёнными 44×44 targets; блокировать double submit. Для обратимых действий дать устойчивый undo/recovery, для необратимых — подтверждение; протестировать keyboard, touch и screen reader."
+    },
+    {
+      "finding_id": "RAF-UX-001",
+      "position": "AGREE",
+      "argument": "Unknown, empty и zero обязаны различаться семантически, иначе assistive technology озвучит ложные показатели без признака сбоя. Временный status toast не заменяет привязанный к региону error с повтором и сведениями о свежести.",
+      "evidence": [
+        "app/page.tsx:356-385 — warning показывается role=status и удаляется через 3.2 секунды.",
+        "app/page.tsx:3351-3378 — failed audit load оставляет summary, где null превращается в 0 событий и 100% авторства."
+      ],
+      "proposed_change": "Сделать для каждого data region programmatic state/name: busy, partial/stale with last-updated, blocking alert, verified empty и retry. Focus переводить на blocking error только когда действие не завершено; background refresh announcements не должны прерывать текущую задачу."
+    },
+    {
+      "finding_id": "RAF-UI-001",
+      "position": "CHALLENGE",
+      "argument": "Нарушения реальны, но единый P1 и глобальный минимум размера шрифта смешивают conformance и warehouse ergonomics. Малый текст требует проверки zoom/contrast/читаемости, тогда как недоступный focus или 19px critical control может прямо блокировать действие; severity должна следовать пользовательскому impact по потоку.",
+      "evidence": [
+        "app/globals.css:31,51 — focus indicator использует полупрозрачный общий token, для которого не приведено измерение по поверхностям.",
+        "app/globals.css:795-806 и 1342-1344 — встречаются 7px operational text, 30px action rows и 19×19px destructive control."
+      ],
+      "proposed_change": "Разложить audit matrix по WCAG outcome: text/non-text contrast, visible focus, target size, 200% zoom/reflow и forced colors; отдельно сохранить более строгий 44×44 warehouse target. P1 назначать подтверждённым blockers/critical-error risks, системные non-blocking deviations — P2."
+    },
+    {
+      "finding_id": "RAF-A11Y-002",
+      "position": "AGREE",
+      "argument": "Закрытый drawer визуально вынесен transform, но остаётся в DOM рядом со вторым navigation landmark. Это создаёт невидимые tab stops и дублирующий маршрут; исправление локально и должно предшествовать мобильному pilot testing.",
+      "evidence": [
+        "app/page.tsx:3518-3528 — Sidebar рендерится всегда, а MobileNav одновременно присутствует отдельно.",
+        "app/globals.css:522-525 — закрытие sidebar выполняется только transform: translateX(-100%)."
+      ],
+      "proposed_change": "В закрытом mobile state unmount drawer либо гарантировать inert+aria-hidden; trigger получает aria-expanded/aria-controls. При открытии focus идёт в drawer, Escape/close возвращает его trigger; keyboard/AT test подтверждает один доступный navigation route в каждом состоянии."
+    },
+    {
+      "finding_id": "RAF-A11Y-001",
+      "position": "ALTERNATIVE",
+      "argument": "Focus containment нужен только modal dialog; требование trap для каждого popover может само создать барьер. Acceptance должен классифицировать overlays и проверять ожидаемое поведение, а не механически применять один contract.",
+      "evidence": [
+        "app/page.tsx:390-421 — DemoDialog имеет aria-modal, но не initial focus, Escape, containment и return focus.",
+        "app/page.tsx:751-762 — уведомления реализованы как соседний non-modal popover без явного keyboard close/return behavior."
+      ],
+      "proposed_change": "Для modal: labelled/described, initial focus, containment/inert, Escape/busy guard, return focus. Для popover: trigger relationship, управляемый reading/tab order, Escape/outside close и return focus без обязательного trap. Пройти inventory всех overlays keyboard+screen reader."
+    },
+    {
+      "finding_id": "RAF-A11Y-003",
+      "position": "ALTERNATIVE",
+      "argument": "Автоматически переводить focus на заголовок после каждого scan может нарушить непрерывный поток USB/HID-сканера и вынудить оператора возвращаться в input. Результат нужно надёжно объявлять, но focus strategy должна сохранять скорость точки и позволять осознанно открыть детали.",
+      "evidence": [
+        "app/page.tsx:1671-1687 — результат автоматически удаляется через восемь секунд, после чего focus возвращается input.",
+        "app/page.tsx:1728-1748 — input заменяется result view без live-region semantics; result имеет ручную и автоматическую очистку."
+      ],
+      "proposed_change": "Сохранять scanner/input focus contract, объявлять success/duplicate через polite status, denial/error через assertive alert один раз; удерживать последний результат в доступном журнале. Таймер ставить на pause при focus/hover/AT interaction и добавить пользовательскую команду продолжения; проверить HID и screen reader совместно."
+    }
+  ]
+}

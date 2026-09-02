@@ -1,0 +1,154 @@
+{
+  "summary": "Сильнейший evidence-based вывод против текущего плана таков: v1.7 — ценный функциональный сценарный прототип, но не «почти пилот». Успешная демонстрация доказывает, что заранее созданные роли, фиксированная дата, синтетический seed и happy-path API складываются в убедительный экран; она не доказывает жизненный цикл реального сотрудника, соответствие организационной структуре, работу при сетевой деградации, безопасную миграцию/восстановление или эксплуатационную ответственность. Формулировка «быстро переключить на рабочую версию» опасно сжимает отдельную программу Corporate pilot design до подключения SSO и данных. P0 в текущем закрытом синтетическом DEMO не выявлено, но все шесть P1 ниже должны блокировать обещание быстрого pilot conversion и решение руководства, основанное только на polished demo.",
+  "findings": [
+    {
+      "area": "strategy / DEMO-to-pilot premise",
+      "problem": "План трактует пилот как быстрое подключение SSO, кадрового источника и инфраструктуры к готовой базе, хотя собственный roadmap показывает, что ещё не определены владельцы, модель доступа, operator identity, database/backup, external alerts, storage, legal status, support и acceptance. Это не набор финальных настроек, а отдельный operating model и новый защищённый контур.",
+      "evidence": [
+        "docs/PRODUCT.md:49-60 — продукт называет себя готовой базой для пилота после SSO/HR/ИБ, но одновременно исключает официальный табель, payroll, corporate access и утверждённые emergency materials.",
+        "docs/ROADMAP.md:39-49 — весь Corporate pilot design остаётся незавершённым: owners, SSO/deprovisioning, MFA, zones, operator policy, database/backup, file storage, external alerts/SIEM и утверждённый контент.",
+        "docs/ROADMAP.md:51-66 — даже ограниченный пилот требует device testing, training, rollback/incident channel и daily review; production дополнительно требует acceptance signatures, load/security tests, SLA, backup/retention и legal status.",
+        "docs/SECURITY.md:85-98 — отсутствие corporate identity и пригодного контура ПДн уже классифицировано как P0 до пилота; MFA, distributed protection, external notification, immutable audit и kiosk policy остаются P1.",
+        "docs/ARCHITECTURE.md:63-69 — production migration strategy, identity provider, background jobs, object storage и immutable audit прямо отмечены как архитектурный долг.",
+        "docs/CONTRADICTIONS.md:18-26 — семь организационных и правовых решений названы критичными до пилота."
+      ],
+      "impact": "Руководство может одобрить срок и бюджет как для технического переключателя, а команда поздно обнаружит, что должна спроектировать идентичность, данные, поддержку и складской процесс одновременно.",
+      "risk": "Сжатый срок стимулирует подключить реальные данные к DEMO-механизмам, принять широкие роли и внутренние уведомления как временное решение и отложить backup/retention/identity controls уже после начала эксплуатации.",
+      "severity": "P1",
+      "recommendation": "Переименовать следующий этап в «pilot design and qualification», а не «conversion». Зафиксировать dependency map и go/no-go gates по identity, data/legal, operations, database/recovery, observability/support и device/network validation. Оценивать срок только после решений владельцев и thin-slice spike: отдельный контур, одна точка питания, одна согласованная смена, минимальный HR feed и SSO, без официального payroll/timekeeping. Полный rewrite не нужен; нужен честный новый контур вокруг сохранённой доменной логики и UI-компонентов.",
+      "estimated_effort": "2–4 недели на design/qualification до оценки реализации; сама pilot enablement — отдельная многоспринтовая программа",
+      "confidence": 0.99,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 4,
+      "complexity_score": 5
+    },
+    {
+      "area": "leadership demo integrity / false guarantees",
+      "problem": "Интерфейс смешивает честную маркировку DEMO с языком актуального production-состояния: фиксированный сценарий 10 августа называется «сегодня», «актуально», «живые данные», «фактические операции», «сессия активна» и «неизменяемая история». Поэтому polished walkthrough способен создать более сильную гарантию, чем фактически поддерживает система.",
+      "evidence": [
+        "db/demo-seed.ts:66 — DEMO_REFERENCE_DATE жёстко равна 2026-08-10.",
+        "docs/DATABASE.md:52-58 — фиксированная reference date и детерминированный seed намеренно используются для воспроизводимого сценария.",
+        "app/page.tsx:860-905 — employee home запрашивает август 2026 и фильтрует будущие смены относительно жёстко заданного 2026-08-10.",
+        "app/page.tsx:1902-1918 — supervisor screen говорит «Сегодня, 10 августа», «синхронизированы» и показывает статус «Актуально».",
+        "app/page.tsx:2871-2888 — management dashboard называет fixed seed «живыми данными демобазы» и «фактическими операциями», подчёркивая «Данные с сервера».",
+        "app/page.tsx:3372-3377 — audit screen заявляет «Неизменяемая история» и жёстко показывает 0 критичных ошибок.",
+        "docs/SECURITY.md:85-98 — собственная документация признаёт, что аудит изменяем DB administrator и не имеет external append-only/SIEM."
+      ],
+      "impact": "Лицо, принимающее решение, увидит визуально законченную управленческую систему с живой операцией и неизменяемым аудитом, хотя реально наблюдает подготовленную историческую сцену и изменяемую таблицу.",
+      "risk": "Одобрение пилота, бюджета или сроков будет основано на theatrical certainty, а не на доказательствах freshness, failure handling, integrity и production controls; последующее уточнение границ будет выглядеть как регресс или срыв обещания.",
+      "severity": "P1",
+      "recommendation": "Сделать leadership demo проверкой решений, а не спектаклем готовности. На каждом executive screen показывать «Сценарная дата 10.08.2026 · синтетический snapshot», заменить «живые/актуально/неизменяемая» на точные статусы и убрать константу критических ошибок. Перед walkthrough выдать one-page readiness matrix: implemented, simulated/fixed, not tested, pilot-only, prohibited. Обязательно показать один network/server failure, один conflict/denial и список pilot gates; решение руководства должно ссылаться на эту матрицу, а не только на визуальную демонстрацию.",
+      "estimated_effort": "2–4 дня на truthful labels/readiness sheet и обновление demo script; production controls оцениваются отдельно",
+      "confidence": 1.0,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 2,
+      "complexity_score": 2
+    },
+    {
+      "area": "warehouse continuity / network dependency",
+      "problem": "Критическая ценность питания построена на абсолютной доступности сервера: DEC запрещает offline issuance, PWA не показывает stale data, а scanner POST не имеет timeout/reconciliation и экран всё равно заявляет активную operator session. В warehouse reality даже краткий WAN/D1/Worker сбой останавливает очередь, а утверждённого continuity process нет.",
+      "evidence": [
+        "docs/DECISIONS.md:32-39 — любое сканирование требует сервера, offline issuance запрещена утверждённым решением.",
+        "public/offline.html:19-25 — при отсутствии связи портал не показывает графики и не разрешает QR/meal operation; единственное действие — reload.",
+        "app/pwa-client.tsx:52-58 — offline banner подтверждает, что schedule, scan и QR недоступны до подключения.",
+        "app/page.tsx:1689-1707 — scan использует fetch без bounded timeout или operation id reconciliation; failure сводится к краткому notification и снимает busy.",
+        "app/page.tsx:1723-1725 — scanner безусловно показывает «Операторская сессия активна», даже если API недоступен.",
+        "docs/ROADMAP.md:51-58 — реальные devices, training, rollback и critical incident channel ещё не проверены/утверждены."
+      ],
+      "impact": "На пике выдачи оператор не сможет определить, ждать ли зависший запрос, повторять ли скан и был ли meal entitlement уже списан; сотрудники формируют физическую очередь, которую UI happy path не моделирует.",
+      "risk": "Повтор после потерянного ответа создаст споры duplicate/issued, а импровизированный ручной обход нарушит DEC и разрушит доказательность журнала. Даже fail-closed безопасность может дать неприемлемый операционный простой.",
+      "severity": "P1",
+      "recommendation": "Не менять DEC на offline authorization без нового решения. До пилота измерить реальную сеть/устройства в точке питания и провести game day: timeout, 5xx, response lost after commit, reconnect и очередь. Добавить bounded timeout, idempotent operation id/status lookup, persistent degraded state, сохранение scan input и безопасную инструкцию оператору. Совместно со складом утвердить fail-closed continuity process, максимальное время простоя, escalation channel и критерий остановки/возобновления выдачи.",
+      "estimated_effort": "1–2 спринта на протокол и UI плюс 1–2 дня field test/game day",
+      "confidence": 0.99,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 4,
+      "complexity_score": 4
+    },
+    {
+      "area": "pilot data plane / destructive DEMO inheritance",
+      "problem": "Быстрое подключение pilot DB к текущему runtime опасно буквально: первый request выполняет runtime DDL и seed-version logic, а system restore удаляет все operational tables и создаёт DEMO seed заново. Одновременно Drizzle journal не содержит однозначной migration chain: существуют два разных файла 0002, не отражённые в journal.",
+      "evidence": [
+        "db/runtime.ts:288-370 — initialize на runtime выполняет schema creation, PRAGMA checks, ALTER TABLE и backfill до обслуживания запросов.",
+        "db/runtime.ts:372-405,520-537 — seed_version определяет выполнение DEMO upserts, а ensureDemoDatabase запускает initialize из runtime.",
+        "db/runtime.ts:540-564 — restore последовательно DELETE-ит meal, audit, session, request, schedule, accounts и employees/teams, после чего повторно запускает seed.",
+        "app/api/demo/system/restore/route.ts:6-26 — destructive reset доступен через API technical administrator после фиксированной контрольной фразы.",
+        "drizzle/meta/_journal.json:4-19 — journal содержит только migrations 0000 и 0001.",
+        "drizzle/0002_shocking_songbird.sql:1-16 и drizzle/0002_operational_timesheet_meals.sql:1-24 — каталог содержит два различных 0002 schema change files.",
+        "docs/DATABASE.md:66-76 — production destructive migration требует rollback plan, а текущий restore прямо не является backup."
+      ],
+      "impact": "Нельзя безопасно получить pilot, просто заменив binding и данные: неизменённый artifact сохраняет capability загрязнить реальную БД синтетическими записями или полностью её очистить.",
+      "risk": "Ошибочная конфигурация, seed version bump, concurrent cold starts или компрометация technical account могут привести к schema drift, частичной миграции, DEMO-data contamination или катастрофической потере pilot records без проверенной копии.",
+      "severity": "P1",
+      "recommendation": "Не переписывать домен, но отделить data plane. Создать физически отдельные pilot project/DB/credentials; pilot artifact должен fail closed при DEMO binding, не содержать seed и возвращать 404 на restore route. Свести migrations к одной versioned journal chain, применять их отдельным release job после backup и на production-like clone, использовать expand/contract и post-migration integrity checks. Recovery вынести из приложения в multi-party break-glass runbook с проверенным backup/restore drill.",
+      "estimated_effort": "1–2 спринта на environment isolation/migration consolidation плюс инфраструктурный backup/restore этап",
+      "confidence": 1.0,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 4,
+      "complexity_score": 5
+    },
+    {
+      "area": "operating model / source of truth / accountability",
+      "problem": "DEMO уже выглядит как authoritative workforce system, но три определяющих правила остаются нерешёнными: является ли «табель» официальным, должен ли manager видеть весь склад и кто персонально отвечает за operator scans. Если перенести текущие defaults в пилот, временные упрощения станут кадровыми правами и источниками решений.",
+      "evidence": [
+        "docs/PRODUCT.md:20-37 — продукт объединяет график/табель, питание, роли, approvals, reports и audit в одно рабочее пространство.",
+        "docs/ROLES_AND_PERMISSIONS.md:15-25 — supervisor редактирует team hours, manager имеет all scope и все reports/audit, а system administrator сохраняет destructive technical capability.",
+        "docs/CONTRADICTIONS.md:12-14 — zone model, individual/shared operator accounts и official timesheet status прямо не решены.",
+        "docs/ROADMAP.md:68-75 — запрещено превращать operational schedule в official timesheet/payroll source до Council decision.",
+        "app/page.tsx:1325-1351 — UI продолжает называть матрицу «График и табель», позволяет manager сравнивать весь склад и исправлять ячейки.",
+        "app/page.tsx:3189-3193 — reports предлагают «Табель за период» и идентифицируемый «Кто питался и когда».",
+        "docs/SECURITY.md:70-75,85-96 — реальные HR/meal logs запрещены до classification, lawful basis, minimization, retention/rights; shared terminal остаётся P1 risk."
+      ],
+      "impact": "Пилот может незаметно стать shadow HR/timekeeping/benefits system: руководители используют выгрузки для зарплаты или дисциплины, manager получает чрезмерный охват, а scan нельзя надёжно приписать человеку.",
+      "risk": "Ошибочные выплаты и attendance decisions, чрезмерный доступ к employee history, disputes по meal entitlement и audit trail без персональной operator accountability возникнут не из бага, а из неверно утверждённой operating model.",
+      "severity": "P1",
+      "recommendation": "До build работ провести короткий service blueprint с HR/Legal/warehouse/security: официальный source of truth, purpose каждого dataset, zone/team hierarchy, named operator или approved kiosk accountability, correction/dispute flow и правила downstream use. В thin pilot оставить schedule явно operational/read-only относительно HR/payroll, ограничить manager согласованной зоной и использовать индивидуальные operator identities. Каждый CSV/XLSX маркировать source/status/scope и запретом official use до отдельной acceptance.",
+      "estimated_effort": "1–2 недели на решения и service blueprint, затем 1–2 спринта локальных role/report changes",
+      "confidence": 0.99,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 3,
+      "complexity_score": 4
+    },
+    {
+      "area": "assurance / evidence quality / optimistic acceptance",
+      "problem": "Зелёные headline checks создают ложное ощущение покрытия: единственный полный test command красный 33/34, 7 browser tests в основном проверяют вход/видимость, а scan duplicate вызывается напрямую через API. Accessibility, visual regression, performance budget, real negative journeys и manual QA официально ещё не выполнены.",
+      "evidence": [
+        "baseline-evidence.md:13-21 — lint/build/artifact и 7/7 E2E прошли, но npm test воспроизводимо завершился 33/34; причина drift 12/13 directory items не установлена.",
+        "e2e/critical-flows.spec.ts:26-61 — UI checks ограничены открытием profile/scanner/team/manager screens и visibility assertions.",
+        "e2e/critical-flows.spec.ts:63-84 — report denial и scan success/duplicate проверяются direct API calls, минуя operator UI, focus, pending, error и recovery.",
+        "e2e/mobile.spec.ts:3-10 — единственный mobile scenario проверяет вход, нижнюю навигацию и открытие meal page.",
+        "docs/ROADMAP.md:27-36 — extended negative E2E, accessibility scan, visual regression, API schemas, critical coverage, performance budget и full manual QA остаются открытыми.",
+        "baseline-evidence.md:23-36 — browser evidence охватывает только home screens четырёх desktop roles и один employee viewport; screenshots прямо названы observational evidence."
+      ],
+      "impact": "Совет или руководство могут принять 7/7 E2E и чистые screenshots за подтверждение всех заявленных workflows, хотя самые рискованные mutations, failures, devices и accessibility фактически не исполнялись end-to-end.",
+      "risk": "Неизвестные дефекты обнаружатся только в пилоте, а команда будет защищать optimistic 9/10 score ссылкой на тесты, которые не проверяют соответствующее утверждение.",
+      "severity": "P1",
+      "recommendation": "Запретить readiness claim без claim-to-evidence matrix. Для каждого обещания demo/pilot указать тест, environment, device/network и owner. Перед leadership sign-off: закрыть 33/34 без угадывания стороны, выполнить UI journeys request→approval→schedule/audit, scan→duplicate/timeout/reconciliation, role/transfer/reset, reports/import; добавить accessibility, visual, supported browsers/devices и performance/load baseline. Оценка 9/10 допустима только для функции с выполненным acceptance evidence, а не для всей polished поверхности.",
+      "estimated_effort": "1–2 спринта на risk-based evidence pack; performance/device/load qualification может потребовать дополнительный pilot-design этап",
+      "confidence": 1.0,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 4,
+      "complexity_score": 4
+    }
+  ],
+  "missed_opportunities": [
+    "Использовать leadership demo как pre-mortem: после happy path показать потерю сети, уволенного сотрудника, duplicate scan, конфликт approval и честно измерить, где требуется человек или внешний system owner.",
+    "Ввести две независимые оценки на каждый блок: DEMO evidence score и pilot qualification score, чтобы визуальная законченность не повышала автоматически production readiness.",
+    "Сделать первый пилот deliberately narrow: одна точка, одна смена, минимальный HR feed, operational schedule без payroll authority и заранее сформулированные stop/exit criteria.",
+    "Сохранить проверенную доменную логику QR/permissions, но окружить её environment interlocks, source-of-truth adapters и observability вместо полного rewrite или опасного прямого подключения данных."
+  ],
+  "questions": [
+    "Какое конкретное решение должно принять руководство после демонстрации: продолжить discovery, профинансировать pilot design или разрешить загрузку реальных данных?",
+    "Какой срок сейчас подразумевается под «быстро перейти в пилот» и какие из этапов identity/data/legal/operations/recovery команда ошибочно считает простой конфигурацией?",
+    "Какие функции пилота будут официальным source of truth, а какие обязаны оставаться advisory/read-only относительно HR, payroll и питания?",
+    "Какова фактическая zone/manager/operator структура склада и допускаются ли shared terminals с персональной ответственностью за каждую выдачу?",
+    "Какой network SLA и утверждённый physical continuity process действуют на точке питания при недоступности Worker/D1, если offline authorization запрещена?",
+    "Какие измеримые go/no-go и stop criteria позволят завершить пилот без sunk-cost escalation, если identity integration, data quality или warehouse throughput не подтвердятся?"
+  ]
+}

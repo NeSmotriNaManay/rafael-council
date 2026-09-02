@@ -1,0 +1,153 @@
+{
+  "summary": "Commit и ветка совпадают с контрольной точкой, worktree чистый; build и artifact validation прошли, а детерминированный seed и закрытый Sites-контур дают приемлемую основу для управляемой демонстрации на синтетических данных. При этом текущий commit не проходит полный npm test (33/34), а automation только проверяет и упаковывает артефакт: формального deployment/promotion/rollback процесса нет. Корпоративный пилот операционно заблокирован шестью воротами: разделение окружений и управляемый release, единая D1 migration chain, физическое отключение DEMO seed/restore, backup/DR, production observability/SLO и incident/support runbooks. P0 для текущего синтетического DEMO не выявлено; все P1 ниже относятся к недопустимому риску перехода к пилоту без предварительного закрытия.",
+  "findings": [
+    {
+      "area": "release pipeline / environment promotion / rollback",
+      "problem": "В репозитории нет воспроизводимого процесса продвижения одного проверенного артефакта через отдельные DEMO/staging/pilot окружения и отката на предыдущую версию. Manual workflow пересобирает произвольный checkout, упаковывает dist и публикует commit status, но не выполняет deployment, environment approval, post-deploy smoke или rollback; при этом документация одновременно называет main защищённым и отмечает branch protection как незавершённую.",
+      "evidence": [
+        ".github/workflows/build-sites.yml:5-15 — workflow запускается только вручную и содержит один build job без GitHub Environment или approval gate.",
+        ".github/workflows/build-sites.yml:26-44 — workflow использует npm install, заново строит артефакт и не запускает E2E перед упаковкой dist.",
+        ".github/workflows/build-sites.yml:46-84 — результат только загружается как artifact на 7 дней и получает commit status; deployment, smoke и rollback steps отсутствуют.",
+        ".openai/hosting.json:1-5 — описан один project_id и один D1 binding DB без разделения окружений.",
+        "AGENTS.md:76-84 — main объявлен production-ready/protected и merge разрешён после зелёных checks/review.",
+        "docs/ROADMAP.md:16-25 — branch protection, обязательный PR review и ownership остаются незавершёнными.",
+        "baseline-evidence.md:15-21 — артефакт собирается, но полный npm test воспроизводимо красный 33/34, поэтому текущий commit не удовлетворяет собственному green gate."
+      ],
+      "impact": "Нельзя доказать, какой именно immutable artifact, конфигурация и миграция попали в конкретный контур, кто разрешил выпуск, прошёл ли он smoke и на что безопасно откатываться.",
+      "risk": "Ручная пересборка или публикация не той ветки/конфигурации может дать неповторимый релиз; отсутствие проверенного rollback увеличит простой, а единичный hosting target повышает шанс воздействия DEMO-операции на будущий pilot-контур.",
+      "severity": "P1",
+      "recommendation": "Создать отдельные Cloudflare/Sites projects, D1 bindings и credentials для DEMO, staging и pilot; запретить общий DB. На merge в защищённую ветку один раз собирать immutable artifact через npm ci, сохранять commit, dependency lock digest, artifact hash, migration version и результаты lint/test/E2E. Продвигать тот же digest через GitHub Environments с named approvals, preflight, deployment и role-based post-deploy smoke. Хранить pointer на предыдущий совместимый artifact и автоматизированный rollback Worker; database rollback/roll-forward описывать отдельно. Включить branch protection и запрет deploy при любом красном обязательном check.",
+      "estimated_effort": "1–2 спринта на environments, release manifest, deploy/smoke/rollback automation и branch protection",
+      "confidence": 0.99,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 4,
+      "complexity_score": 4
+    },
+    {
+      "area": "D1 migrations / schema rollout",
+      "problem": "Схема поддерживается двумя несогласованными механизмами: первый runtime request выполняет CREATE/PRAGMA/ALTER и seed, а каталог Drizzle не образует однозначную применяемую цепочку. Journal содержит только 0000 и 0001, тогда как в каталоге есть два разных файла с номером 0002; один из них не отражён в journal. Это допустимая DEMO-совместимость, но не production migration strategy.",
+      "evidence": [
+        "docs/ARCHITECTURE.md:51-57 — одновременно определены Drizzle SQL history и runtime создание/добавление колонок в DEMO.",
+        "docs/ARCHITECTURE.md:63-69 — необходимость свести runtime migrations и Drizzle SQL к одной production-стратегии прямо признана архитектурным долгом.",
+        "db/runtime.ts:288-370 — initialize на runtime выполняет schema batch, PRAGMA-проверки, последовательные ALTER TABLE и backfill change_requests.",
+        "db/runtime.ts:529-537 — миграция запускается лениво через ensureDemoDatabase и кэшируется только внутри текущего runtime instance.",
+        "drizzle/meta/_journal.json:4-19 — migration journal перечисляет только 0000_safe_thunderbird и 0001_strange_magus.",
+        "drizzle/0002_shocking_songbird.sql:1-16 и drizzle/0002_operational_timesheet_meals.sql:1-24 — существуют два разных 0002 migration files, включая изменения, отсутствующие в journal.",
+        "docs/DATABASE.md:60-72 — новая миграция обязана синхронизировать schema/runtime, проверяться на пустой и существующей БД и иметь rollback plan для destructive production change."
+      ],
+      "impact": "Нельзя воспроизводимо поднять новую pilot-БД или доказать, что существующая база прошла ровно тот же набор преобразований до старта нового Worker.",
+      "risk": "Параллельные cold starts могут конкурировать за runtime DDL, частично применённая последовательность оставит несовместимую схему, а неполный journal не позволит надёжно определить состояние и безопасный порядок отката/roll-forward.",
+      "severity": "P1",
+      "recommendation": "До пилота выбрать единственный versioned migration runner и построить уникальную линейную цепочку journal без повторяющихся номеров; сверить её с db/schema.ts и фактическим runtime schema. В pilot/production запретить DDL и seed на пользовательском request path. Release должен сначала сделать проверяемый backup, затем применить expand-compatible migration отдельным job с lock/idempotency, выполнить schema/version/integrity checks и только потом переключить Worker; contract/drop выполнять последующим релизом. Тестировать empty DB, production-like clone, повторное применение, interrupted migration и roll-forward/rollback procedure.",
+      "estimated_effort": "1–2 спринта на консолидацию цепочки и migration runner; дополнительные спринты по мере появления destructive changes",
+      "confidence": 1.0,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 4,
+      "complexity_score": 5
+    },
+    {
+      "area": "DEMO-to-pilot isolation / destructive controls",
+      "problem": "Текущий runtime по дизайну является DEMO: при несовпадении seed_version он upsert-ит синтетический baseline, а доступная system restore операция удаляет все рабочие таблицы и создаёт seed заново. В конфигурации нет environment marker или жёсткого interlock, который сделал бы эти пути невозможными в pilot deployment.",
+      "evidence": [
+        "db/runtime.ts:372-400 — seed_version определяет, будет ли initialize переходить к повторной загрузке DEMO seed.",
+        "db/runtime.ts:402-526 — при новой версии формируется и выполняется набор upsert/seed statements.",
+        "db/runtime.ts:540-564 — restoreDemoDatabase последовательно DELETE-ит meal, audit, session, request, schedule, account и employee/team data, затем заново запускает initialize.",
+        "app/api/demo/system/restore/route.ts:6-26 — destructive reset доступен system:manage после фиксированной контрольной фразы и выполняется внутри приложения.",
+        ".openai/hosting.json:1-5 и .env.example:1-5 — объявлен только общий DB binding; признак DEMO/pilot, отдельные binding identifiers и deny-start guard не документированы.",
+        "docs/DECISIONS.md:5-12 — DEC-001 однозначно ограничивает текущий контур синтетическим DEMO.",
+        "docs/ROADMAP.md:39-49 — отдельная production D1/database strategy остаётся незавершённым pilot gate."
+      ],
+      "impact": "Простого подключения реальной кадровой базы к существующему Worker недостаточно: тот же код сохраняет возможность автоматически внести DEMO-записи или полностью очистить данные через UI/API.",
+      "risk": "Ошибочная привязка binding, seed version change или компрометация system account в будущем pilot-контуре может привести к загрязнению либо полной потере реальных operational records.",
+      "severity": "P1",
+      "recommendation": "Сделать разделение физическим и проверяемым: отдельные project/database IDs и credentials; обязательный PULS_ENV/контурный marker, сверяемый с metadata самой БД; startup/deploy должен fail closed при несовпадении. В pilot build исключить DEMO seed и restore route либо гарантированно возвращать 404 независимо от роли; восстановление вынести в внешний break-glass runbook с multi-party approval и backup source. Добавить CI/deploy tests: pilot artifact не содержит demo reset capability, не запускает seed и не может подключиться к DEMO binding, и наоборот.",
+      "estimated_effort": "1 спринт на environment interlocks и удаление runtime capability плюс инфраструктурная настройка отдельных контуров",
+      "confidence": 1.0,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 3,
+      "complexity_score": 3
+    },
+    {
+      "area": "backup / disaster recovery / data retention",
+      "problem": "У продукта нет production backup и проверенного disaster-recovery процесса. system/restore — это необратимое удаление текущего DEMO-состояния с восстановлением исходного seed, а не резервная копия; RPO, RTO, периодичность, шифрование, retention, restore target и evidence успешного drill не определены.",
+      "evidence": [
+        "docs/DATABASE.md:74-76 — документация прямо говорит, что system/restore не является backup, а production backup, encryption, retention и restore verification остаются roadmap.",
+        "docs/SECURITY.md:85-98 — backup/restore только для синтетического seed классифицирован как открытый риск; отдельно не закрыта retention политика audit.",
+        "docs/ROADMAP.md:39-49 — encrypted backup и restore drill входят в незавершённый Corporate pilot design.",
+        "docs/ROADMAP.md:60-64 — support, SLA, backup и retention остаются условием решения о production.",
+        "db/runtime.ts:540-564 — текущая restore implementation сначала удаляет набор таблиц, затем повторно инициализирует seed; сохранённую точку реальных данных она не принимает."
+      ],
+      "impact": "После ошибочной миграции, удаления, повреждения или неверного релиза невозможно гарантированно восстановить графики, права питания, выдачи, заявки, роли и аудит к согласованному моменту.",
+      "risk": "Пилот может потерять operational history или длительно остановить сканирование и управление сменами; непроверенная копия создаёт ложную уверенность и обнаруживается непригодной только во время инцидента.",
+      "severity": "P1",
+      "recommendation": "Владелец операции должен утвердить RPO/RTO и классы retention по данным. Реализовать поддерживаемый D1 backup/export или иной утверждённый механизм с encryption, access separation, monitoring и независимым retention; перед migration/deploy делать recovery point. Автоматически проверять полноту копии и регулярно восстанавливать её в новый изолированный environment, запускать schema/integrity и критические read-only journeys, измерять фактический RTO. Хранить журнал drill, владельца, найденные дефекты и следующий срок; отдельно описать point-in-time, partial restore и legal-hold ограничения.",
+      "estimated_effort": "1–2 спринта на политику и автоматизацию, затем регулярный квартальный или согласованный restore drill",
+      "confidence": 1.0,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 4,
+      "complexity_score": 4
+    },
+    {
+      "area": "observability / SLO / alerting",
+      "problem": "Текущая наблюдаемость ориентирована на DEMO-интерфейс: privileged status endpoint по запросу считает записи и базовые integrity-инварианты, а Worker не создаёт request correlation, latency/error metrics или structured operational logs. Нет SLO, dashboards, external alerting и synthetic checks для login, DB, QR scan, reports и background integrations.",
+      "evidence": [
+        "worker/index.ts:29-65 — Worker передаёт запрос handler и добавляет security/cache headers, но не измеряет request duration, outcome, route, dependency errors или correlation id.",
+        "lib/demo-integrity.ts:12-50 — readiness вычисляется из seed version, counts, synthetic codes и orphaned records; это ручная DEMO integrity snapshot, а не service health/SLO telemetry.",
+        "app/api/demo/system/status/route.ts:5-15 — status доступен только после пользовательской аутентификации manager/system role и возвращает 503 лишь при интерактивном вызове.",
+        "app/api/demo/auth/login/route.ts:3-20 — единственный найденный runtime error log — console.error с локальным error code для login failure; общего structured logging contract нет.",
+        "docs/SECURITY.md:85-96 — внешний security notification channel и SIEM остаются P1-рисками до пилота.",
+        "docs/ROADMAP.md:51-64 — ежедневный разбор метрик, support и SLA не реализованы."
+      ],
+      "impact": "Команда не узнает вовремя о росте 5xx/latency, недоступности D1, сбоях входа или деградации scan path и не сможет быстро связать жалобу пользователя с конкретным запросом и релизом.",
+      "risk": "Инцидент будет обнаружен очередью на точке питания или сообщением руководителя; без baseline и alert thresholds невозможно отличить единичную ошибку от системной деградации и проверить эффект rollback.",
+      "severity": "P1",
+      "recommendation": "Определить SLIs/SLO для availability, p95/p99 latency и error rate отдельно для login/session, employee home, QR/meal scan, schedule mutations и reports; согласовать error budgets. Добавить redacted structured logs с request/correlation id, route template, release/environment/migration version, status, duration и dependency result без token/QR/ПДн. Экспортировать metrics/traces в утверждённый корпоративный контур, создать dashboards и multi-window alerts, внешний channel и synthetic DEMO-data journeys. Отдельный unauthenticated/minimal health endpoint должен проверять только runtime readiness без раскрытия данных; business integrity остаётся защищённой проверкой.",
+      "estimated_effort": "1–2 спринта на telemetry contract, dashboards, alerts и synthetic monitors; tuning продолжается в пилоте",
+      "confidence": 0.99,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 4,
+      "complexity_score": 4
+    },
+    {
+      "area": "incident response / support / operational ownership",
+      "problem": "До пилота не назначены эксплуатационные владельцы и не описаны runbooks: кто принимает alert, классифицирует severity, останавливает rollout, запускает Worker rollback или DB recovery, сообщает складу и сопровождает сотрудников. Встроенные уведомления и operator issue action находятся в том же приложении/D1 и не являются out-of-band каналом при его недоступности.",
+      "evidence": [
+        "docs/ROADMAP.md:39-49 — product, IT, security, HR/ПДн owners и внешний notification/SIEM ещё не назначены/реализованы.",
+        "docs/ROADMAP.md:51-58 — обучение, pilot rollback plan, critical incident channel и ежедневный разбор ошибок остаются незавершёнными.",
+        "docs/ROADMAP.md:60-64 — acceptance signatures, support regulation и SLA не определены.",
+        "docs/SECURITY.md:91-96 — внешний канал при compromise и формализованный shared-terminal/kiosk policy отмечены как P1-риски.",
+        "docs/DECISIONS.md:95-102 — при потере доступа пользователь должен обращаться к НС/manager, но production identity-verification process и внешний канал только требуются.",
+        "docs/CONTRADICTIONS.md:18-26 — identity reset, operator accounts и другие операционные решения перечислены как критичные до пилота."
+      ],
+      "impact": "Даже обнаруженный инцидент не имеет предсказуемого владельца, времени реакции, полномочий и безопасного запасного процесса для точки питания, смены и доступа сотрудников.",
+      "risk": "Команда будет импровизировать во время простоя или компрометации, использовать недоступный внутренний канал, слишком поздно откатит релиз либо выполнит опасное восстановление без подтверждённой копии и коммуникации.",
+      "severity": "P1",
+      "recommendation": "До ограниченного пилота утвердить RACI/on-call и поддержку по уровням severity с 24/7 или согласованным покрытием смены, внешними контактами, response targets и правом остановить rollout. Подготовить короткие runbooks: Worker rollback, D1 degradation/restore, failed migration, login/SSO outage, compromised account, QR/scan outage, lost scanner/device, privacy incident и supplier escalation. Для питания определить заранее согласованный fail-closed continuity process, не ослабляющий запрет офлайн-авторизации. Обучить роли, провести tabletop и технический game day, зафиксировать timings/gaps, обновить runbooks и повторить до pilot go/no-go.",
+      "estimated_effort": "1 спринт на RACI/runbooks/training плюс 1–2 дня на tabletop и recovery game day",
+      "confidence": 0.99,
+      "impact_score": 5,
+      "risk_score": 4,
+      "cost_score": 3,
+      "complexity_score": 3
+    }
+  ],
+  "missed_opportunities": [
+    "Формировать для каждого релиза machine-readable manifest: commit, artifact hash, dependency lock digest, environment/project/binding identifiers, migration versions, approvals, test evidence, deploy time, smoke result и rollback target.",
+    "Поддерживать постоянно изолированный restore-canary environment, куда автоматически восстанавливается последняя резервная копия и запускаются integrity checks без ожидания квартального drill.",
+    "Добавить release markers на dashboards и автоматическое сравнение latency/error/scan success до и после deploy с возможностью остановить progressive rollout.",
+    "Хранить runbooks рядом с эксплуатационной системой в versioned форме и проверять команды безопасным dry-run/chaos exercise, чтобы документация не расходилась с реальным доступом и tooling."
+  ],
+  "questions": [
+    "Кто владеет Cloudflare/Sites account, D1, GitHub Environments, deploy approval, on-call и окончательным pilot go/no-go?",
+    "Будут ли DEMO, staging и pilot физически отдельными Cloudflare projects/databases и какие правила запрещают cross-environment binding?",
+    "Какие RPO, RTO, availability и latency SLO требуются для графика, входа и особенно выдачи питания в часы пикового потока?",
+    "Какой утверждённый механизм backup/export/point-in-time recovery доступен в корпоративном Cloudflare-контуре и где разрешено хранить зашифрованные копии?",
+    "После schema change предпочтителен database rollback или forward-fix; какие изменения считаются backward-compatible с предыдущим Worker artifact?",
+    "Какой заранее утверждённый складской процесс действует при полной недоступности сервера/сети, если офлайн-проверка QR по DEC-004 запрещена?"
+  ]
+}

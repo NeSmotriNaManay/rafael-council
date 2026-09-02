@@ -1,0 +1,135 @@
+{
+  "summary": "Независимая security-оценка: текущая синтетическая DEMO-версия — 6/10, готовность к пилоту — 2/10 как отдельная оценка, а не дефект DEMO. В текущем закрытом контуре с вымышленными данными P0 не выявлено. Сильную часть нужно сохранить: QR хешируется, проверяет expiry/revocation/entitlement, а успешная выдача защищена условным claim, уникальным индексом и concurrency-тестом (lib/demo-meals.ts:474-517; db/schema.ts:194-206; tests/v08-worker.integration.test.mjs:344-358). Ниже 9/10 держат пять P1: race одноразовой активации, отсутствие step-up и границы сессии при повышении прав, неотделённые DEMO-мутаторы, неатомарный audit trail и обходимый rate limit. До устранения P1 и завершения уже задокументированных ворот SSO/deprovisioning, MFA, отдельного контура ПДн и внешнего append-only аудита перевод этого артефакта на реальные данные должен оставаться запрещён.",
+  "findings": [
+    {
+      "area": "authentication / account recovery",
+      "problem": "Одноразовый activation code можно использовать дважды при параллельных запросах: условный UPDATE не является проверяемым claim перед сменой пароля.",
+      "evidence": [
+        "lib/demo-auth.ts:261-280 сначала читает used_at и проверяет код вне критической операции.",
+        "lib/demo-auth.ts:290-322 меняет пароль и прочие данные в одном batch; UPDATE activation_codes ... AND used_at IS NULL на строке 298 может изменить 0 строк, но результат не проверяется.",
+        "lib/demo-auth.ts:323-326 после любого успешного batch создаёт новую сессию, даже если код уже claimed конкурирующим запросом.",
+        "AGENTS.md:62 требует integration-тест для race/replay, но имеющийся concurrency-тест покрывает QR, а не activation (tests/v08-worker.integration.test.mjs:344-358)."
+      ],
+      "impact": "Злоумышленник, получивший или перехвативший тот же одноразовый код, может в race подменить пароль и получить сессию; последняя запись пароля побеждает.",
+      "risk": "Нарушен обещанный one-time invariant в границе аутентификации; в пилоте это прямой путь к account takeover.",
+      "severity": "P1",
+      "recommendation": "Сделать атомарный claim с уникальным claim nonce и условиями used_at IS NULL + expires_at > now; изменять account и выдавать session только если claim принадлежит этому запросу. Добавить Promise.all integration-тест: два запроса с одним кодом и разными паролями дают ровно один успех и ровно одну валидную сессию.",
+      "estimated_effort": "2–4 рабочих дня",
+      "confidence": 0.99,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 2,
+      "complexity_score": 3
+    },
+    {
+      "area": "authorization / privileged sessions",
+      "problem": "Повышение прав не создаёт новую security-границу: уже выданная bearer-session автоматически получает наивысшую новую роль; высокорисковые действия не требуют step-up/recent authentication.",
+      "evidence": [
+        "lib/demo-auth.ts:168-193 создаёт session только с account_id и token; в записи нет role assignment, authz_version или признака step-up.",
+        "lib/demo-auth.ts:337-360 на каждом запросе join-ит текущие role_assignments и выбирает самую высокую роль, поэтому старый токен повышается без перевхода.",
+        "app/api/demo/roles/route.ts:218-262 выдаёт supervisor/operator и сообщает, что полномочия уже действуют, но не отзывает/не ротирует сессии и не требует step-up.",
+        "app/api/demo/system/restore/route.ts:6-23 защищает уничтожающее восстановление только обычной сессией, permission и статической контрольной фразой; docs/SECURITY.md:91 явно фиксирует отсутствие MFA как P1 до пилота."
+      ],
+      "impact": "Кража низкопривилегированной сессии до назначения её владельца на роль даёт атакующему новые права без кражи нового credential; компрометация admin-session позволяет role grant, password reset или DEMO restore без повторного подтверждения личности.",
+      "risk": "Повышение привилегий не ротирует security context, а пилотные привилегированные операции будут опираться на один долгоживущий bearer-token.",
+      "severity": "P1",
+      "recommendation": "Добавить authz_version/role snapshot в session; при выдаче или отзыве привилегированной роли атомарно повышать version, отзывать старые сессии и требовать новый вход. Для role grant/revoke, account reset, export sensitive data и restore перед пилотом ввести recent-auth + MFA step-up. Проверка: украденная сессия, выданная до role grant, получает 401/step-up, а не новые permissions.",
+      "estimated_effort": "1–2 спринта с интеграцией IdP/MFA",
+      "confidence": 0.96,
+      "impact_score": 5,
+      "risk_score": 4,
+      "cost_score": 4,
+      "complexity_score": 4
+    },
+    {
+      "area": "security architecture / DEMO-to-pilot isolation",
+      "problem": "DEMO-мутаторы и разрушающий restore всегда входят в runtime; нет fail-closed деления артефактов/маршрутов DEMO и pilot.",
+      "evidence": [
+        "app/api/demo/meals/scan/route.ts:26-39 принимает из обычного operator-запроса demoScenario и запускает мутирующий сценарий.",
+        "lib/demo-meals.ts:563-690 сценарий создаёт/изменяет смены, entitlements, QR и meal events для жёстко заданных employees и подставляет служебных actors.",
+        "app/api/demo/system/restore/route.ts:12-23 разрешает полную замену базы по публичной статической фразе после одной permission-проверки.",
+        "lib/runtime-env.ts:1-14 и worker/index.ts:6-16 описывают bindings без deployment mode; worker/index.ts:29-65 не отклоняет DEMO routes в ином окружении."
+      ],
+      "impact": "Если при быстром переходе к пилоту заменить identity/данные, но оставить тот же Worker, легитимный оператор сможет сфабриковать смены/питание, а компрометированный system admin — восстановить synthetic seed поверх реальных данных.",
+      "risk": "Это не дефект согласованной synthetic DEMO, но P1 pilot gate: текущая архитектура позволяет опасную ошибку конфигурации вместо невозможности её совершить.",
+      "severity": "P1",
+      "recommendation": "Выпускать разные DEMO и pilot artifacts/entry points: в pilot build физически не компилировать scenario, seed и demo restore. Добавить immutable deployment mode и startup fail-closed при несовместимых bindings, разные DB credentials и CI-проверку, что pilot artifact не содержит demoScenario, deterministic seed, synthetic credentials и /system/restore. Критерий: при любой pilot-конфигурации эти маршруты отсутствуют (404), а не просто скрыты UI.",
+      "estimated_effort": "1–2 недели",
+      "confidence": 0.99,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 3,
+      "complexity_score": 4
+    },
+    {
+      "area": "audit / transaction integrity",
+      "problem": "Критическое изменение и audit event не являются одним атомарным инвариантом; batch-операции над несколькими сотрудниками могут частично примениться и вернуть ошибку без аудита.",
+      "evidence": [
+        "app/api/demo/meals/team/route.ts:210-335 мутирует сотрудников по одному и имеет early return на поздних элементах; например, additional/temporary/cancel могут успеть для первого и вернуть 409 на втором.",
+        "app/api/demo/meals/team/route.ts:337-349 пишет единственный audit event только после завершения всего цикла; при early return журнала нет.",
+        "lib/demo-meals.ts:474-523 завершает atomic meal claim в db.batch, но записывает meal.issued отдельным запросом после коммита.",
+        "db/schema.ts:238-251 хранит audit_events как обычную таблицу без tamper-evidence; docs/ARCHITECTURE.md:69 прямо признаёт, что журнал не внешне неизменяемый."
+      ],
+      "impact": "Система может сообщить об ошибке, хотя часть QR/entitlement/выдачи уже изменилась; аудит не объяснит это изменение. Сбой между meal claim и audit insert оставит выдачу без критической audit-записи.",
+      "risk": "В пилоте журнал нельзя использовать для расследований, споров о питании или контроля злоупотреблений, если он не полон, не связан с транзакцией и изменяем администратором БД.",
+      "severity": "P1",
+      "recommendation": "До мутаций превалидировать весь multi-target request; применять все state changes и детальные per-target audit events в одной транзакции/сериализованном Durable Object. Для пилота зеркалить события в append-only SIEM/WORM с retention и мониторингом разрывов. Добавить failure-injection и multi-select integration-тесты: отклонённый запрос меняет 0 строк; успешная критическая операция имеет ровно один связанный audit event.",
+      "estimated_effort": "1–2 недели для атомарности; внешний SIEM — отдельный pilot workstream",
+      "confidence": 0.99,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 4,
+      "complexity_score": 4
+    },
+    {
+      "area": "authentication / abuse prevention",
+      "problem": "Защита входа от brute force обходима параллельными запросами и не покрывает источник/global/activation abuse.",
+      "evidence": [
+        "lib/demo-auth.ts:205-216 вычисляет failedLoginCount из ранее прочитанного AccountRow и записывает готовое число; много concurrent failures могут все записать одно и то же значение вместо атомарного increment.",
+        "lib/demo-auth.ts:232-255 ограничивает только известный account; запросы к неизвестным/неактивным login отклоняются до счётчика и audit.",
+        "app/api/demo/auth/activate/route.ts:3-21 проверяет только наличие трёх полей; на activation endpoint нет лимита по account/source/global budget.",
+        "docs/SECURITY.md:92 сам проект классифицирует per-account/D1-only rate limit и отсутствие gateway/WAF защиты как P1 до пилота."
+      ],
+      "impact": "Атакующий может проверить большое число паролей в concurrent burst, не доводя счётчик до 5; activation можно перебирать без маршрутного бюджета и без наблюдаемого агрегированного сигнала.",
+      "risk": "Для публично доступного или pilot контура это повышает вероятность credential stuffing, account takeover и вычислительного DoS; account-only lock одновременно позволяет злоумышленнику вызвать адресный DoS известному аккаунту.",
+      "severity": "P1",
+      "recommendation": "Заменить read-modify-write на атомарный счётчик/сериализованный limiter и добавить gateway/WAF budgets по route + account + privacy-preserving source для login, activation и recovery; использовать progressive backoff и алерты, не сохраняя raw IP в профиле. Критерий: 100 параллельных ошибок приводят к гарантированному throttle/lock не позже порога, а distributed-попытки видны в мониторинге.",
+      "estimated_effort": "3–5 рабочих дней плюс настройка WAF",
+      "confidence": 0.98,
+      "impact_score": 5,
+      "risk_score": 5,
+      "cost_score": 3,
+      "complexity_score": 3
+    },
+    {
+      "area": "web application security / browser containment",
+      "problem": "CSP задаёт лишь четыре точечные директивы и не ограничивает источники script, connect, style, image и font; такая policy почти не сдерживает будущую XSS/эксфильтрацию.",
+      "evidence": [
+        "worker/index.ts:45-53 выставляет object-src, base-uri, form-action и frame-ancestors, но не имеет default-src, script-src, connect-src, style-src, img-src и font-src.",
+        "worker/index.ts:51-53 разрешает framing широким wildcard https://*.chatgpt.com без отдельной environment policy.",
+        "docs/SECURITY.md:97 явно фиксирует отсутствие CSP nonce и полной security regression suite как открытый P2.",
+        "next.config.ts:1-7 не добавляет environment-specific headers или nonce на уровне приложения."
+      ],
+      "impact": "При появлении одной DOM/server injection браузер не получит полезного ограничения на исполнение скрипта или вывод данных; после перехода к ПДн последствия вырастут.",
+      "risk": "Сейчас React рендерит user content как текст, поэтому непосредственный exploit не доказан; риск — отсутствие defense-in-depth при будущей интеграции CMS, SSO, analytics и внешних ресурсов.",
+      "severity": "P2",
+      "recommendation": "В report-only режиме собрать необходимые origins, затем включить явный default-src 'none'/'self', nonce- или hash-based script-src, узкие connect/img/style/font и environment-specific frame-ancestors. Добавить integration-тест заголовков и DAST в pilot gate; не допускать unsafe-inline без зафиксированного исключения.",
+      "estimated_effort": "2–4 рабочих дня плюс цикл report-only",
+      "confidence": 0.99,
+      "impact_score": 4,
+      "risk_score": 3,
+      "cost_score": 2,
+      "complexity_score": 3
+    }
+  ],
+  "missed_opportunities": [
+    "Закрепить trust boundaries и DEMO/pilot deployment invariants в машиночитаемом ADR/CI policy: какие routes, bindings, identities, seed и restore допустимы в каждом artifact.",
+    "Заменить часть статических regex-проверок security-кода на attack-oriented integration tests: tests/v17-account-security-server.test.mjs:18-50 проверяет наличие строк в файлах, но не доказывает concurrency, session elevation и audit atomicity.",
+    "До изменения SameSite/embedding для corporate SSO добавить единый guard для state-changing routes: exact Origin/Host, JSON Content-Type, request-size limits и CSRF strategy. Текущий SameSite=Strict снижает CSRF, но эта гарантия может измениться в пилотном embedding-контракте (lib/demo-auth.ts:67-74)."
+  ],
+  "questions": [
+    "Пилот должен переиспользовать тот же Worker/D1 и /api/demo namespace или допустим отдельный pilot artifact и контур? Без этого нельзя закрепить техническую границу DEMO/pilot.",
+    "Какой corporate IdP/MFA планируется, каков максимальный SLA для HR-deprovisioning и какие действия должны требовать phishing-resistant step-up?",
+    "Будет ли operator-терминал общим kiosk и считается ли meal event финансово/трудовым доказательством? Ответ определяет idle timeout, привязку оператора, срок retention и требования к append-only аудиту."
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "responses": [
+    {
+      "finding_id": "RAF-IAM-004",
+      "position": "AGREE",
+      "argument": "Клиент сейчас подтверждает logout локальным переходом независимо от HTTP-результата и проверяет session только при mount. Это создаёт ложный success и оставляет любой последующий 401/403 на усмотрение отдельных экранов; P1 session-boundary gate обоснован.",
+      "evidence": [
+        "app/page.tsx:3454-3466 — /api/demo/auth/session запрашивается один раз при монтировании App.",
+        "app/page.tsx:3468-3473 — logout глотает network error и безусловно очищает user/view локально."
+      ],
+      "proposed_change": "Ввести единый authenticated fetch/session controller: проверять logout response, различать complete/incomplete revoke и централизованно очищать shell на удалённом 401/403. Frontend acceptance: ошибка хранения/сети не показывает success, а remote revoke немедленно переводит в явный re-auth state."
+    },
+    {
+      "finding_id": "RAF-ARCH-002",
+      "position": "ALTERNATIVE",
+      "argument": "Fail-closed разделение DEMO/pilot обязательно, но одновременное введение шести абстрактных ports может превратить gate в широкий architecture rewrite до подтверждённой интеграционной формы. Минимальная безопасная граница — отдельный build/runtime composition и отсутствие DEMO routes/artifacts; adapters следует извлекать по реальным pilot dependencies.",
+      "evidence": [
+        "app/api/demo/meals/scan/route.ts:26-39 — обычный operator endpoint принимает demoScenario и запускает synthetic mutation path.",
+        "docs/USER_FLOWS.md:3-10 — текущая DEMO activation прямо должна быть заменена SSO/HR provisioning для пилота."
+      ],
+      "proposed_change": "Сохранить P1 pilot gate, но принять инкрементальный порядок: отдельные pilot entrypoint/artifact/project/database и startup mode marker; DEMO routes не включаются в pilot bundle и дают 404. Затем вводить Identity/Personnel/Clock/Blob/Audit/Notification adapters только по утверждённым contracts и characterization tests."
+    },
+    {
+      "finding_id": "RAF-FE-001",
+      "position": "CHALLENGE",
+      "argument": "Многотысячный client module повышает change risk, но сам по себе не доказывает latency или необходимость dynamic imports; отдельный RAF-PERF-001 уже требует измерение. Ожидание Block 8 также ошибочно: безопаснее извлекать seams ровно перед изменениями более ранних блоков, иначе будет один большой поздний refactor.",
+      "evidence": [
+        "app/page.tsx:1 и 271-3533 — один use-client module содержит навигацию, role views, dialogs, data fetching и app shell.",
+        "docs/ROADMAP.md:30-36 — contract schemas, coverage и performance/bundle evidence ещё не завершены."
+      ],
+      "proposed_change": "Оставить P2, убрать из acceptance недоказанное обязательное lazy-loading. Добавить strangler-порядок по затрагиваемым findings: session/request adapter, Dialog/AsyncState, затем operator, schedule, meals и reports; каждый extract сопровождается characterization/E2E и опубликованным bundle delta."
+    },
+    {
+      "finding_id": "RAF-UI-001",
+      "position": "EXTEND",
+      "argument": "Исправление одними CSS overrides недостаточно: icon controls и dense cells должны получить семантические component contracts, иначе размеры и focus снова разойдутся. При этом нельзя глобально увеличить все матричные ячейки без проверки reflow — таблицы уже имеют специальные mobile dimensions.",
+      "evidence": [
+        "app/globals.css:31,51 — focus style задан одним полупрозрачным token для controls.",
+        "app/globals.css:717-726 и 822-826 — timesheet имеет отдельные размеры desktop/mobile, включая 36px интерактивную ячейку внутри 44px grid cell."
+      ],
+      "proposed_change": "Реализовать Button/IconButton/InteractiveCell contracts с минимумом target area, visible focus и accessible name; dense matrix сохранять только с 44px hit area и 200% reflow evidence. P1 принимать по критичным workflows, а не по визуальному diff всего сайта."
+    },
+    {
+      "finding_id": "RAF-A11Y-001",
+      "position": "AGREE",
+      "argument": "Текущая DemoDialog не имеет ни ref/state для focus lifecycle, ни IDs для title/description, ни keyboard/busy close policy. Это лучше исправить одним проверенным primitive до миграции форм, чем добавлять локальные effects в каждый вызов.",
+      "evidence": [
+        "app/page.tsx:390-421 — dialog задаёт aria-label и закрытие мышью по backdrop, но не initial focus, Tab containment, Escape или return focus.",
+        "docs/DESIGN_SYSTEM.md:98-102 — критичное подтверждение не должно закрываться во время server operation, что primitive сейчас не обеспечивает."
+      ],
+      "proposed_change": "Создать ModalDialog с aria-labelledby/aria-describedby, deterministic initial focus, inert/containment, Escape policy, busy guard и return-to-trigger; popover реализовать отдельно. До массовой миграции добавить component tests и Playwright keyboard contract."
+    },
+    {
+      "finding_id": "RAF-QA-004",
+      "position": "EXTEND",
+      "argument": "Нужны реальные UI mutations и recovery, но набор не должен превратиться в дублирование всех API combinations через браузер. E2E должен проверять несколько высокорисковых вертикальных срезов, а domain/API suites — гонки, матрицы прав и варианты правил.",
+      "evidence": [
+        "e2e/critical-flows.spec.ts:26-61 — четыре role tests в основном проверяют навигацию и видимость заголовков/пунктов.",
+        "e2e/critical-flows.spec.ts:63-83 — denial и duplicate проверяются напрямую через API, без UI result/recovery."
+      ],
+      "proposed_change": "Сформировать risk pyramid: UI E2E для login/re-auth, approve/reject consequence, operator success/duplicate/denial/lost response и failed-load retry; API/domain tests для permissions/concurrency. Каждый E2E фиксирует rendered state, server effect и recovery, без требования «по тесту на каждый endpoint»."
+    }
+  ]
+}

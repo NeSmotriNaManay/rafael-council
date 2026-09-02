@@ -1,0 +1,24 @@
+{
+  "status": "CONDITIONS_SATISFIED_FOR_PRIVATE_DEMO",
+  "verified_at": "2026-09-02",
+  "product_pull_request": "https://github.com/NeSmotriNaManay/puls-logistika-v0.1/pull/8",
+  "product_revision": "be04bcb",
+  "runtime_source_revision": "519e15b",
+  "worker_version": "ee1949ee-8f27-4599-88ba-4bf1a226c7a5",
+  "route": "https://puls-logistika-private-demo.vampal276.workers.dev",
+  "evidence": [
+    "Owner screenshot shows Workers Free, $0, Current plan.",
+    "A separate D1 database and Worker were created; no existing Worker was changed.",
+    "No Images, R2 or Zero Trust binding was added.",
+    "Anonymous HTML redirects to the access gate; API, service worker, manifest and icon return 401/no-store.",
+    "The perimeter key alone leaves the warehouse profile at 401; separate manager login changes it to 200/private,no-store.",
+    "Remote D1 contains 19 application tables after runtime initialization."
+  ],
+  "finding_update": {
+    "finding_id": "RAF-ARCHIT-001",
+    "status": "CLOSED_FOR_PRIVATE_DEMO",
+    "rationale": "The previously missing evidence now exists: a confirmed Workers Free account and a verified guarded workers.dev route."
+  },
+  "remaining_gate": "Physical iPhone installation and scenario acceptance remains required before calling this a final release.",
+  "limitations": "Synthetic DEMO data only; no approval for employee personal data or pilot production use."
+}

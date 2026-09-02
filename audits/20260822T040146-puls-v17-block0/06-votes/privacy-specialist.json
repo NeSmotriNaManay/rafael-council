@@ -1,0 +1,403 @@
+{
+  "votes": [
+    {
+      "finding_id": "RAF-A11Y-001",
+      "decision": "APPROVED",
+      "confidence": 0.84,
+      "rationale": "Purpose/minimization review (accessibility/accessibility-dialog-popover-focus-lifecycle): The author accepted separate ModalDialog and non-modal Popover keyboard contracts, removing the harmful universal focus-trap assumption. Evidence pointer: [ux-accessibility#5] app/page.tsx:409.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-A11Y-002",
+      "decision": "APPROVED",
+      "confidence": 0.83,
+      "rationale": "Purpose/minimization review (accessibility/accessibility-mobile-navigation-focus-order): The repository evidence supports the finding, debate leaves no unresolved contradiction, and the acceptance contract is testable. Evidence pointer: [ux-accessibility#4] app/page.tsx:3520.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-A11Y-003",
+      "decision": "APPROVED",
+      "confidence": 0.84,
+      "rationale": "Purpose/minimization review (accessibility/accessibility-operator-dynamic-feedback): The author accepted preserving HID input focus while announcing and retaining results accessibly, resolving the throughput objection. Evidence pointer: [ux-accessibility#6] app/page.tsx:1680.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-ARCH-001",
+      "decision": "APPROVED",
+      "confidence": 0.89,
+      "rationale": "Purpose/minimization review (architecture/architecture-transactional-unit-of-work): The repository evidence supports the finding, debate leaves no unresolved contradiction, and the acceptance contract is testable. Evidence pointer: [software-architect#1] app/api/demo/requests/[id]/route.ts:99-104 сначала отдельным run() переводит change_request из pending.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-ARCH-002",
+      "decision": "APPROVED",
+      "confidence": 0.9,
+      "rationale": "Purpose/minimization review (architecture/architecture-demo-pilot-isolation): The author partially accepted the objections: physical/build-time DEMO–pilot isolation comes first, and adapters are added only for selected integrations; this resolves the overengineering concern. Evidence pointer: [software-architect#3] worker/index.ts:29-45 без mode gate передаёт один и тот же Env приложению, а db/runtime.ts:529-537 при.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-ARCH-003",
+      "decision": "APPROVED",
+      "confidence": 0.9,
+      "rationale": "Purpose/minimization review (architecture/architecture-blob-storage-boundary): The author accepted the scope correction: DEMO must reject arbitrary uploads now, while blob scanning/quarantine remains a P1 gate before any untrusted upload or pilot use. Evidence pointer: [software-architect#6] app/components/DirectoryView.tsx:452-485 читает загруженные файлы через FileReader.readAsDataURL() и.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-AUDIT-001",
+      "decision": "APPROVED",
+      "confidence": 0.95,
+      "rationale": "Purpose/minimization review (compliance/audit-evidentiary-integrity): The author partially accepted the objections: truthful DEMO copy, atomic minimal outbox and privacy/retention design precede one managed append-only sink; no bespoke chain is required. Evidence pointer: [software-architect#4] db/runtime.ts:540-558 включает DELETE FROM audit_events в DEMO reset.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-BI-001",
+      "decision": "APPROVED",
+      "confidence": 0.89,
+      "rationale": "Purpose/minimization review (analytics/analytics-meal-demand): The repository evidence supports the finding, debate leaves no unresolved contradiction, and the acceptance contract is testable. Evidence pointer: [data-bi-analyst#1] docs/BUSINESS_RULES.md:57.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-BI-002",
+      "decision": "APPROVED",
+      "confidence": 0.84,
+      "rationale": "Purpose/minimization review (analytics/analytics-report-reproducibility-lineage): The author accepted a compact manifest/revision model and limited snapshots to formally published evidence under retention, resolving the warehouse/over-retention objection. Evidence pointer: [data-bi-analyst#4] docs/PRODUCT.md:55.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-BI-003",
+      "decision": "APPROVED",
+      "confidence": 0.83,
+      "rationale": "Purpose/minimization review (analytics/analytics-kpi-semantics): The repository evidence supports the finding, debate leaves no unresolved contradiction, and the acceptance contract is testable. Evidence pointer: [data-bi-analyst#5] app/page.tsx:3376.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-BI-004",
+      "decision": "APPROVED",
+      "confidence": 0.83,
+      "rationale": "Purpose/minimization review (analytics/analytics-timesheet-reconciliation): The repository evidence supports the finding, debate leaves no unresolved contradiction, and the acceptance contract is testable. Evidence pointer: [data-bi-analyst#6] lib/demo-reports.ts:471.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-DATA-001",
+      "decision": "APPROVED",
+      "confidence": 0.89,
+      "rationale": "Purpose/minimization review (database/data-schema-migration-lifecycle): The repository evidence supports the finding, debate leaves no unresolved contradiction, and the acceptance contract is testable. Evidence pointer: [database-data-engineer#1] drizzle/meta/_journal.json:4-18 регистрирует только 0000_safe_thunderbird и 0001_strange_magus.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-DATA-002",
+      "decision": "APPROVED",
+      "confidence": 0.89,
+      "rationale": "Purpose/minimization review (database/data-pure-read-schedule-materialization): The repository evidence supports the finding, debate leaves no unresolved contradiction, and the acceptance contract is testable. Evidence pointer: [database-data-engineer#2] app/api/demo/schedule/route.ts:4-11 обслуживает обычный GET через getDemoSchedule().",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-DATA-003",
+      "decision": "APPROVED",
+      "confidence": 0.84,
+      "rationale": "Purpose/minimization review (database/data-meal-reversal-invariant): The author accepted the split between immutable meal events and an active claim record, with deterministic reversal and concurrency tests. Evidence pointer: [database-data-engineer#3] tests/v07-operations.test.mjs:32-37 проверяет лишь наличие строки cancel-issue в исходнике.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-DATA-004",
+      "decision": "APPROVED",
+      "confidence": 0.89,
+      "rationale": "Purpose/minimization review (database/data-historical-event-time-attribution): The repository evidence supports the finding, debate leaves no unresolved contradiction, and the acceptance contract is testable. Evidence pointer: [database-data-engineer#5] docs/BUSINESS_RULES.md:30-37 требует, чтобы история до даты перевода оставалась связанной с исходной.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-DATA-005",
+      "decision": "APPROVED",
+      "confidence": 0.89,
+      "rationale": "Purpose/minimization review (database/data-report-export-completeness): The repository evidence supports the finding, debate leaves no unresolved contradiction, and the acceptance contract is testable. Evidence pointer: [data-bi-analyst#2] lib/demo-reports.ts:363.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-FE-001",
+      "decision": "BACKLOG",
+      "confidence": 0.78,
+      "rationale": "Purpose/minimization review (frontend/frontend-client-boundaries-performance-budget): The author accepted incremental feature extraction with characterization tests and removed an unmeasured performance/lazy-loading requirement. Evidence pointer: [frontend-engineer#3] docs/ROADMAP.md:27-36 оставляет performance budget и bundle analysis невыполненными, поэтому влияние.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-PERF-001",
+      "decision": "EXPERIMENT",
+      "confidence": 0.84,
+      "rationale": "Purpose/minimization review (performance/Performance / bundle and load budgets): No performance regression or valid threshold is yet measured; establish target devices, workload and baseline before owner-approved budgets. Evidence pointer: [qa-experience-performance#4] docs/ROADMAP.md:27-36.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-IAM-001",
+      "decision": "APPROVED",
+      "confidence": 0.94,
+      "rationale": "Purpose/minimization review (iam/iam-corporate-identity-lifecycle): The repository evidence supports the finding, debate leaves no unresolved contradiction, and the acceptance contract is testable. Evidence pointer: [iam-specialist#1] docs/ROADMAP.md:39-45 оставляет SSO, provisioning/deprovisioning, MFA и kiosk/individual operator.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-IAM-002",
+      "decision": "APPROVED",
+      "confidence": 0.89,
+      "rationale": "Purpose/minimization review (authentication/iam-activation-recovery-race): The repository evidence supports the finding, debate leaves no unresolved contradiction, and the acceptance contract is testable. Evidence pointer: [iam-specialist#2] lib/demo-auth.ts:263-280 сначала читает used_at и отдельно проверяет hash кода до начала записи.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-IAM-003",
+      "decision": "APPROVED",
+      "confidence": 0.89,
+      "rationale": "Purpose/minimization review (authentication/iam-login-abuse-throttling): The repository evidence supports the finding, debate leaves no unresolved contradiction, and the acceptance contract is testable. Evidence pointer: [iam-specialist#3] lib/demo-auth.ts:205-216 вычисляет failedLoginCount в JavaScript из ранее прочитанного.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-IAM-004",
+      "decision": "APPROVED",
+      "confidence": 0.89,
+      "rationale": "Purpose/minimization review (authentication/iam-logout-session-revocation-boundary): The repository evidence supports the finding, debate leaves no unresolved contradiction, and the acceptance contract is testable. Evidence pointer: [iam-specialist#4] lib/demo-auth.ts:382-388 показывает, что фактический logout зависит от успешного UPDATE.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-IAM-005",
+      "decision": "APPROVED",
+      "confidence": 0.9,
+      "rationale": "Purpose/minimization review (authorization/iam-privileged-step-up-session-boundary): The author accepted the policy criticism: mandatory recent step-up and credential/authorization versioning remain, while auth age, dual approval and break-glass move to an owner policy matrix. Evidence pointer: [iam-specialist#5] db/schema.ts:85-100 хранит session expiry/device/revocation, но не auth_time, acr/amr.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-IAM-006",
+      "decision": "APPROVED",
+      "confidence": 0.89,
+      "rationale": "Purpose/minimization review (authorization/iam-role-grant-integrity): The repository evidence supports the finding, debate leaves no unresolved contradiction, and the acceptance contract is testable. Evidence pointer: [iam-specialist#6] db/schema.ts:59-73 имеет лишь неуникальные индексы по accountId и teamId; уникального ключа для.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-LEG-001",
+      "decision": "NEEDS_RESEARCH",
+      "confidence": 0.92,
+      "rationale": "Purpose/minimization review (legal/legal-employment-timekeeping-status): The risk is credible, but a required factual or policy input is missing; implementation should not guess it. Evidence pointer: [legal-compliance#2] app/page.tsx:288-301.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-OPS-001",
+      "decision": "OWNER_DECISION",
+      "confidence": 0.91,
+      "rationale": "Purpose/minimization review (operations/operations-point-of-service-continuity): Online idempotent recovery is required, but manual fallback and individual-versus-kiosk operation affect DEC and the operating model and require owner selection. Evidence pointer: [product-manager#2] docs/CONTRADICTIONS.md:13.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-OPS-002",
+      "decision": "APPROVED",
+      "confidence": 0.9,
+      "rationale": "Purpose/minimization review (reliability/operations-backup-disaster-recovery): The author accepted that only an independent measured restore drill closes the risk; a backup file or DEMO reset does not. Evidence pointer: [operations-release#4] docs/ROADMAP.md:60-64.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-OPS-005",
+      "decision": "APPROVED",
+      "confidence": 0.83,
+      "rationale": "Purpose/minimization review (reliability/Operations / safe DEMO restore): The repository evidence supports the finding, debate leaves no unresolved contradiction, and the acceptance contract is testable. Evidence pointer: [software-architect#5] tests/v08-worker.integration.test.mjs:656-682 проверяет только успешный happy path и роли, но не сбой.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-OPS-003",
+      "decision": "APPROVED",
+      "confidence": 0.9,
+      "rationale": "Purpose/minimization review (operations/operations-observability-slo-alerting): The author partially accepted the platform-scope criticism and retained a minimal four-journey telemetry/SLO gate before broader observability. Evidence pointer: [operations-release#5] docs/ROADMAP.md:51-64.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-OPS-004",
+      "decision": "APPROVED",
+      "confidence": 0.89,
+      "rationale": "Purpose/minimization review (operations/operations-incident-response-support): The repository evidence supports the finding, debate leaves no unresolved contradiction, and the acceptance contract is testable. Evidence pointer: [operations-release#6] docs/ROADMAP.md:60-64.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-PRIV-001",
+      "decision": "APPROVED",
+      "confidence": 0.94,
+      "rationale": "Purpose/minimization review (privacy/privacy-synthetic-demo-input-boundary): The repository evidence supports the finding, debate leaves no unresolved contradiction, and the acceptance contract is testable. Evidence pointer: [privacy-specialist#1] docs/DECISIONS.md:5-12 запрещает DEMO принимать реальные ФИО, телефоны, номера, фото, графики и журналы.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-PRIV-002",
+      "decision": "NEEDS_RESEARCH",
+      "confidence": 0.93,
+      "rationale": "Purpose/minimization review (privacy/privacy-data-inventory-processing-governance): The processing risk is credible, but jurisdiction, legal basis, controller/processor and employee-monitoring assessment remain unknown. Evidence pointer: [privacy-specialist#2] docs/SECURITY.md:70-75 описывает лишь общий запрет и прямо откладывает классификацию, правовое.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-PRIV-003",
+      "decision": "APPROVED",
+      "confidence": 0.94,
+      "rationale": "Purpose/minimization review (privacy/privacy-field-level-least-privilege): The repository evidence supports the finding, debate leaves no unresolved contradiction, and the acceptance contract is testable. Evidence pointer: [privacy-specialist#3] docs/CONTRADICTIONS.md:12 признаёт, что manager видит весь склад, а модель зон ещё не создана и.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-PRIV-004",
+      "decision": "NEEDS_RESEARCH",
+      "confidence": 0.93,
+      "rationale": "Purpose/minimization review (privacy/privacy-identifiable-monitoring-export-controls): Aggregate-by-default is a safe interim control, but any identifiable monitoring export needs an approved purpose, recipient and applicable legal/privacy basis. Evidence pointer: [privacy-specialist#4] lib/demo-reports.ts:299-375 выбирает и экспортирует по каждому meal event табельный код, ФИО, команду.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-PRIV-005",
+      "decision": "NEEDS_RESEARCH",
+      "confidence": 0.93,
+      "rationale": "Purpose/minimization review (privacy/privacy-retention-deletion-rights-lifecycle): The lifecycle gap is evidenced, but dataset-specific retention periods, legal holds and rights exceptions require jurisdictional and owner evidence. Evidence pointer: [privacy-specialist#5] docs/API.md:8-75 описывает auth, profile, schedule, meal, directory, report и audit endpoints, но не.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-PROD-001",
+      "decision": "OWNER_DECISION",
+      "confidence": 0.91,
+      "rationale": "Purpose/minimization review (product/product-meal-order-service): Evidence proves the misleading order/lifecycle gap, but the owner must choose truthful manual handoff or a real supplier acknowledgement lifecycle. Evidence pointer: [product-manager#1] app/page.tsx:1918.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-PROD-002",
+      "decision": "APPROVED",
+      "confidence": 0.83,
+      "rationale": "Purpose/minimization review (product/product-pilot-outcomes-governance): The repository evidence supports the finding, debate leaves no unresolved contradiction, and the acceptance contract is testable. Evidence pointer: [product-manager#4] docs/ROADMAP.md:41.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-PROD-003",
+      "decision": "APPROVED",
+      "confidence": 0.89,
+      "rationale": "Purpose/minimization review (product/product-truthful-demo-readiness-language): The repository evidence supports the finding, debate leaves no unresolved contradiction, and the acceptance contract is testable. Evidence pointer: [product-manager#5] db/demo-seed.ts:65.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-PROD-004",
+      "decision": "OWNER_DECISION",
+      "confidence": 0.91,
+      "rationale": "Purpose/minimization review (product/product-workforce-source-of-truth): The authority/effective-date/conflict matrix and executable reconciliation are necessary, but the business owner must select the authoritative systems and conflict policy. Evidence pointer: [product-manager#3] docs/PRODUCT.md:12.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-PROD-005",
+      "decision": "APPROVED",
+      "confidence": 0.9,
+      "rationale": "Purpose/minimization review (product/product-pilot-qualification-dependencies): The author accepted P2 non-blocking scope: approve it as a dependency index and sequencing tool, not as a duplicate pilot veto. Evidence pointer: [product-manager#6] docs/CONTRADICTIONS.md:18.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-QA-001",
+      "decision": "OWNER_DECISION",
+      "confidence": 0.91,
+      "rationale": "Purpose/minimization review (qa/qa-deterministic-calendar-fixtures): The clock coupling is evidenced, but 12-versus-13 directory semantics belong to the product owner; no assertion should change before that contract. Evidence pointer: [qa-lead#1] app/api/demo/directory/route.ts:17-27 берёт new Date() и скрывает записи с valid_until <= now.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-QA-002",
+      "decision": "APPROVED",
+      "confidence": 0.89,
+      "rationale": "Purpose/minimization review (qa/qa-integration-test-isolation): The repository evidence supports the finding, debate leaves no unresolved contradiction, and the acceptance contract is testable. Evidence pointer: [qa-lead#2] Фактический failure расположен на tests/v08-worker.integration.test.mjs:159, поэтому assertions после.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-QA-003",
+      "decision": "APPROVED",
+      "confidence": 0.89,
+      "rationale": "Purpose/minimization review (qa/qa-behavioral-control-coverage): The repository evidence supports the finding, debate leaves no unresolved contradiction, and the acceptance contract is testable. Evidence pointer: [qa-lead#3] tests/v14-transfers.test.mjs:5-25 принимает наличие строк DELETE/UPDATE/canDecide за проверку.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-QA-004",
+      "decision": "APPROVED",
+      "confidence": 0.9,
+      "rationale": "Purpose/minimization review (qa/qa-risk-based-end-to-end-journeys): The author accepted staged scope: a small genuine UI risk set is required first, then expansion by pilot scope and defects. Evidence pointer: [qa-lead#4] playwright.config.ts:18-28 запускает только Chromium Desktop и один Pixel 7 profile.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-QA-005",
+      "decision": "APPROVED",
+      "confidence": 0.9,
+      "rationale": "Purpose/minimization review (qa/qa-readiness-requirement-evidence-traceability): The author accepted machine-checkable evidence tied to exact SHA/artifact/environment, resolving traceability-theatre criticism. Evidence pointer: [qa-lead#6] tests/v11-pilot-readiness.test.mjs:5-18 под названием pilot readiness проверяет только наличие.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-QA-006",
+      "decision": "OWNER_DECISION",
+      "confidence": 0.91,
+      "rationale": "Purpose/minimization review (qa/qa-cross-browser-responsive-visual): The gap is credible, but the owner must first define the supported corporate browser/device/peripheral matrix. Evidence pointer: [qa-experience-performance#5] .github/workflows/quality.yml:32-48.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-QA-007",
+      "decision": "APPROVED",
+      "confidence": 0.89,
+      "rationale": "Purpose/minimization review (qa/qa-accessibility-execution-evidence): The repository evidence supports the finding, debate leaves no unresolved contradiction, and the acceptance contract is testable. Evidence pointer: [qa-experience-performance#6] package.json:30-50.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-REL-001",
+      "decision": "APPROVED",
+      "confidence": 0.9,
+      "rationale": "Purpose/minimization review (reliability/release-immutable-artifact-promotion): The author accepted exact-byte enforcement: one pinned build, manifest, protected promotion and rollback rehearsal, not a descriptive manifest alone. Evidence pointer: [operations-release#1] .openai/hosting.json:1-5.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-SEC-001",
+      "decision": "APPROVED",
+      "confidence": 0.83,
+      "rationale": "Purpose/minimization review (security/web-security-csp-browser-containment): The repository evidence supports the finding, debate leaves no unresolved contradiction, and the acceptance contract is testable. Evidence pointer: [application-security#6] next.config.ts:1-7 не добавляет environment-specific headers или nonce на уровне приложения.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-SIM-001",
+      "decision": "APPROVED",
+      "confidence": 0.89,
+      "rationale": "Purpose/minimization review (engineering/simplicity-meal-qr-domain-service): The repository evidence supports the finding, debate leaves no unresolved contradiction, and the acceptance contract is testable. Evidence pointer: [simplicity-advocate#3] app/api/demo/meals/team/route.ts:303-333 содержит третий локальный путь: отменяет выдачу и вручную.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-SIM-002",
+      "decision": "BACKLOG",
+      "confidence": 0.78,
+      "rationale": "Purpose/minimization review (engineering/simplicity-runtime-api-contracts): The author accepted a narrow shared runtime-contract module only for critical auth/schedule/meal boundaries, avoiding platform-wide codegen. Evidence pointer: [simplicity-advocate#5] docs/ROADMAP.md:33 прямо оставляет API contract schemas невыполненным quality gate.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-UI-001",
+      "decision": "APPROVED",
+      "confidence": 0.9,
+      "rationale": "Purpose/minimization review (ui/ui-typography-contrast-focus-touch): The author partially accepted severity/scope criticism: measure WCAG outcomes, keep P1 for critical journey harm and P2 for non-blocking systemic cleanup. Evidence pointer: [ui-design-system#1] app/globals.css:31 и app/globals.css:51 задают общий 3px focus-outline через полупрозрачный --focus; на.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-UI-002",
+      "decision": "APPROVED",
+      "confidence": 0.89,
+      "rationale": "Purpose/minimization review (ui/ui-critical-action-error-prevention): The repository evidence supports the finding, debate leaves no unresolved contradiction, and the acceptance contract is testable. Evidence pointer: [ux-accessibility#1] app/page.tsx:1878.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-UI-003",
+      "decision": "APPROVED",
+      "confidence": 0.84,
+      "rationale": "Purpose/minimization review (ui/ui-design-system-css-token-governance): The author accepted consolidation within the existing visual system after the required Council Decision, without a redesign or new component platform. Evidence pointer: [ui-design-system#5] app/globals.css:1260 использует var(--text-muted), которого нет среди токенов app/globals.css:3-38.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-UX-001",
+      "decision": "APPROVED",
+      "confidence": 0.89,
+      "rationale": "Purpose/minimization review (ux/ux-async-data-state-recovery): The repository evidence supports the finding, debate leaves no unresolved contradiction, and the acceptance contract is testable. Evidence pointer: [ux-architect#2] app/page.tsx:3360.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-UX-002",
+      "decision": "EXPERIMENT",
+      "confidence": 0.84,
+      "rationale": "Purpose/minimization review (ux/ux-mobile-role-navigation-responsive-tasks): The horizontal/touch defect is evidenced, but exact per-role navigation needs a bounded task-priority prototype and user evidence. Evidence pointer: [ux-architect#4] app/page.tsx:293.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-UX-003",
+      "decision": "OWNER_DECISION",
+      "confidence": 0.91,
+      "rationale": "Purpose/minimization review (ux/ux-operator-session-integrity): The server-state contradiction is P1, but individual logout versus separate kiosk work-session semantics is an owner decision; scan must fail after Finish in either model. Evidence pointer: [ux-architect#1] app/page.tsx:279.",
+      "blocker": false
+    }
+  ]
+}

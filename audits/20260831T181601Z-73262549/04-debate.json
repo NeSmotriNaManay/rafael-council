@@ -1,0 +1,1255 @@
+{
+  "simplicity-advocate": {
+    "responses": [
+      {
+        "finding_id": "RAF-ARCHIT-001",
+        "position": "AGREE",
+        "argument": "A reachable, approved HTTPS address is essential to the stated outcome. Treat this as an unresolved deployment prerequisite, not proof that the gate is defective.",
+        "evidence": [
+          "The supplied evidence reports workers_dev and preview_urls disabled and no route in the generated configuration.",
+          "No separately configured hostname or no-payment setup is established in the packet."
+        ],
+        "proposed_change": "Merge with RAF-DEPLOY-001. Select one approved routing path, document its no-payment prerequisite, and verify that it targets the gated entry. Keep exposure disabled pending explicit approval."
+      },
+      {
+        "finding_id": "RAF-QA-001",
+        "position": "AGREE",
+        "argument": "The missing integration evidence concerns the perimeter's central guarantee and merits P1. Several findings describe this same gap; they should produce one verification task rather than separate test projects.",
+        "evidence": [
+          "The supplied tests invoke worker.fetch with stubbed assets and application responses.",
+          "Actual protection of static files depends on generated entry selection and run_worker_first."
+        ],
+        "proposed_change": "Create one generated-artifact integration check and a short smoke checklist for every enabled hostname. Share that evidence across the overlapping architecture, QA and evaluation findings."
+      },
+      {
+        "finding_id": "RAF-SECURI-001",
+        "position": "ALTERNATIVE",
+        "argument": "Permit a verified synthetic offline shell and state the limits of revocation. Attempting complete remote removal of downloaded resources would add complexity without delivering an enforceable offline guarantee.",
+        "evidence": [
+          "The supplied SW evidence shows cached static assets and an offline fallback.",
+          "The finding explicitly does not establish cached operational data and reports API caching excluded."
+        ],
+        "proposed_change": "Consolidate the offline findings into one cache-content inspection and warm-cache acceptance scenario. Restrict caching only if protected pages or records are found; do not introduce remote cache-revocation machinery."
+      },
+      {
+        "finding_id": "RAF-DEPLOY-001",
+        "position": "EXTEND",
+        "argument": "The recommendation remains appropriate, but duplicating the routing issue under architecture and workflow obscures ownership. Its priority should reflect that the missing address blocks the intended test.",
+        "evidence": [
+          "This finding and RAF-ARCHIT-001 cite the same configuration omissions.",
+          "Both require an approved reachable address without additional expense."
+        ],
+        "proposed_change": "Use RAF-ARCHIT-001 as the canonical P1 prerequisite and retain this finding's short, repeatable deployment procedure as an acceptance criterion."
+      },
+      {
+        "finding_id": "RAF-VALIDA-001",
+        "position": "AGREE",
+        "argument": "Asset-404 fallback and the actual iPhone journey are high-value checks. Expanding the custom gate into broader IAM would not address either uncertainty.",
+        "evidence": [
+          "The supplied asset stub always succeeds, leaving application fallback untested.",
+          "No generated-entry or iPhone execution evidence is supplied."
+        ],
+        "proposed_change": "Include the fallback assertion in the shared integration test and the mobile steps in one device checklist. Preserve the explicit exclusion of session stores, account management and warehouse-permission changes."
+      },
+      {
+        "finding_id": "RAF-ARCHIT-002",
+        "position": "CHALLENGE",
+        "argument": "The binding mismatch is credible, but user impact is conditional. Adding image infrastructure before establishing that the tested screens need optimization would be premature.",
+        "evidence": [
+          "The supplied configuration omits IMAGES while the image optimizer references env.IMAGES.",
+          "The finding states that use of optimized images by current screens is unestablished."
+        ],
+        "proposed_change": "First check whether the bounded mobile journey invokes the optimizer. If required, prefer an existing static-image path where adequate; otherwise explicitly defer optimization. Do not add a binding or service without confirming no-payment compatibility."
+      },
+      {
+        "finding_id": "RAF-ARCHIT-003",
+        "position": "EXTEND",
+        "argument": "This adds useful fallback coverage to the same integration gap identified by QA. Separate implementation and estimates would double-count the work.",
+        "evidence": [
+          "Its evidence repeats stubbed dependencies, generated entry selection and worker-first routing.",
+          "It additionally identifies the untested asset-404 dispatch branch."
+        ],
+        "proposed_change": "Merge into RAF-QA-001 and include fallback coverage. Separate local pre-deployment checks from device checks that require an explicitly approved reachable deployment."
+      },
+      {
+        "finding_id": "RAF-SECURI-002",
+        "position": "EXTEND",
+        "argument": "Protected HTML and data need an explicit cache contract, but that should not automatically disable useful static-shell caching. Response headers alone also cannot erase content already stored by a service worker.",
+        "evidence": [
+          "The reported synthetic probe demonstrates unchanged downstream cache headers, not actual application HTML caching.",
+          "The supplied SW serves cached resources without contacting the gate."
+        ],
+        "proposed_change": "Verify actual protected-response headers and enforce private, no-store where required for HTML and data. Maintain a small permitted offline-shell policy and test browser cache behavior once, shared with the other cache findings."
+      },
+      {
+        "finding_id": "RAF-AUTHEN-001",
+        "position": "CHALLENGE",
+        "argument": "A lock action is useful, but P2 is not clearly justified for a single-owner synthetic DEMO with separate warehouse authentication. My minority position is P3 unless shared-device use becomes an explicit requirement.",
+        "evidence": [
+          "The packet establishes a 12-hour cookie and no explicit gate logout.",
+          "It does not establish a shared-device requirement or a warehouse-authorization bypass.",
+          "Expiry and global secret rotation are already reported as tested."
+        ],
+        "proposed_change": "Merge the three logout findings into one P3 task. If implemented, use a same-origin POST that expires the matching cookie; exclude individual revocation storage and explain that copied tokens remain valid until expiry or rotation."
+      },
+      {
+        "finding_id": "RAF-HOSTIN-001",
+        "position": "ALTERNATIVE",
+        "argument": "The distinction between warehouse logout and perimeter locking should be explicit, but it does not require a new session-management subsystem.",
+        "evidence": [
+          "The reported probe shows no cookie-clearing behavior at the proposed logout path.",
+          "The finding correctly preserves warehouse authorization as a separate boundary."
+        ],
+        "proposed_change": "Consolidate under RAF-PRIVAC-001 at P3. Use one clearly labeled perimeter-lock action with focused cookie-clearing and cross-origin rejection tests, without coupling it to warehouse permission logic."
+      },
+      {
+        "finding_id": "RAF-PRIVAC-001",
+        "position": "AGREE",
+        "argument": "P3 appropriately reflects the limited single-owner, synthetic-data threat model. This is the most proportionate formulation of the duplicated logout concern.",
+        "evidence": [
+          "The finding acknowledges existing site-data clearing and global rotation as alternatives.",
+          "It explicitly distinguishes browser cookie deletion from copied-token revocation and cached-asset removal."
+        ],
+        "proposed_change": "Make this the canonical logout finding. Keep implementation small and do not make it a deployment blocker absent an explicit immediate-lock requirement."
+      },
+      {
+        "finding_id": "RAF-EVALUA-001",
+        "position": "EXTEND",
+        "argument": "Checking that perimeter admission does not confer warehouse authority is valuable. Repeating the entire warehouse authorization suite inside gate tests would add maintenance cost without a corresponding boundary benefit.",
+        "evidence": [
+          "The supplied tests replace the application with an unconditional response.",
+          "The packet identifies additional application boundaries in worker/index.ts that these tests do not execute."
+        ],
+        "proposed_change": "Add a representative protected-operation denial with only a perimeter cookie to the shared integration suite. Retain focused missing-secret and rotation checks; keep exhaustive warehouse-role testing outside this gate-specific task."
+      },
+      {
+        "finding_id": "RAF-REVOCA-001",
+        "position": "AGREE",
+        "argument": "The recommendation correctly defines revocation as blocking future server access rather than recalling downloaded content. This should be the canonical statement for the overlapping offline concerns.",
+        "evidence": [
+          "The supplied SW evidence establishes offline-shell and static-resource retention.",
+          "The packet does not demonstrate cached operational records."
+        ],
+        "proposed_change": "Consolidate offline revocation findings here. Approve an inspected synthetic shell, verify protected requests fail after revocation, and record recovery after reconnecting without adding cache-revocation infrastructure."
+      },
+      {
+        "finding_id": "RAF-DEPLOY-002",
+        "position": "AGREE",
+        "argument": "Generated-artifact verification is justified because deployment wiring enforces the perimeter. One bounded test harness can cover this finding and the repeated architecture and QA concerns.",
+        "evidence": [
+          "The preparation script selects the wrapper entry and worker-first routing.",
+          "The supplied tests neither execute that preparation nor exercise asset-404 fallback."
+        ],
+        "proposed_change": "Implement one isolated integration suite covering generated wiring, anonymous GET/HEAD denial, authenticated asset resolution, application fallback and separate warehouse authorization. Reuse it rather than creating agent-specific suites."
+      },
+      {
+        "finding_id": "RAF-IPHONE-001",
+        "position": "ALTERNATIVE",
+        "argument": "Actual iPhone evidence is necessary for this objective, but a broad browser matrix or separate service-worker testing project is not yet justified. A bounded device run should identify whether further automation has value.",
+        "evidence": [
+          "The supplied tests manually transfer cookies and cannot establish browser storage or standalone-PWA behavior.",
+          "The sole identified user is the demo owner testing on iPhone."
+        ],
+        "proposed_change": "After deployment authorization, record one Safari-to-installed-PWA journey covering both logins, relaunch, expiry, rotation, offline shell and recovery. Share results with the integration and cache findings; add focused deterministic SW tests when needed to verify a cache-policy change."
+      }
+    ]
+  },
+  "devils-advocate": {
+    "responses": [
+      {
+        "finding_id": "RAF-ARCHIT-001",
+        "position": "EXTEND",
+        "argument": "The missing route blocks the stated objective, but disabled public routes are a safe preparation state, not a demonstrated security defect. A hostname alone also cannot establish that every reachable endpoint uses the gate.",
+        "evidence": [
+          "The supplied evidence identifies workers_dev and preview_urls as disabled and no route in the generated configuration.",
+          "No approved hostname or deployed endpoint inventory is supplied."
+        ],
+        "proposed_change": "Retain P1 as an operational readiness blocker. Require one explicitly approved, no-payment routing path and an inventory of reachable aliases targeting the gated entry. Keep exposure disabled until authorization."
+      },
+      {
+        "finding_id": "RAF-QA-001",
+        "position": "AGREE",
+        "argument": "The principal security guarantee depends on routing outside the tested wrapper. Stub-based success cannot establish that anonymous asset requests traverse the gate, although it also does not demonstrate a bypass.",
+        "evidence": [
+          "tests/private-demo-gate.test.mjs substitutes ASSETS and the application.",
+          "scripts/prepare-cloudflare-private.mjs configures run_worker_first."
+        ],
+        "proposed_change": "Treat generated-artifact integration as a P1 prerequisite. Test existing assets and protected response contents, not status codes alone: a gate form may legitimately return HTML. Check every approved hostname after an explicitly authorized restricted deployment."
+      },
+      {
+        "finding_id": "RAF-SECURI-001",
+        "position": "CHALLENGE",
+        "argument": "Previously authorized downloads surviving revocation do not establish anonymous access to demo operations. Requiring complete local erasure would promise a property that a server cannot enforce on an offline device.",
+        "evidence": [
+          "public/sw.js serves cached static resources and an offline page.",
+          "The finding expressly states that operational data in cached resources is unestablished and API caching is excluded."
+        ],
+        "proposed_change": "Keep the cache-content inspection and warm-cache test, but make remediation conditional on their results. Permit an explicitly documented synthetic offline shell; do not describe remote revocation as deletion of downloaded content."
+      },
+      {
+        "finding_id": "RAF-DEPLOY-001",
+        "position": "EXTEND",
+        "argument": "This duplicates RAF-ARCHIT-001. Counting both as independent defects exaggerates the evidence, while their differing priorities obscure whether routing is actually a release blocker.",
+        "evidence": [
+          "Both findings cite disabled workers_dev and preview_urls, absent routes, and an unestablished approved hostname."
+        ],
+        "proposed_change": "Merge into RAF-ARCHIT-001 with one owner and acceptance checklist. Preserve the explicit approval requirement and verify the no-payment constraint rather than assuming a routing option satisfies it."
+      },
+      {
+        "finding_id": "RAF-VALIDA-001",
+        "position": "EXTEND",
+        "argument": "An asset-404 unit test is necessary but insufficient: it proves fallback only when the asset service actually returns 404. It cannot establish how the generated runtime handles navigation requests.",
+        "evidence": [
+          "The supplied ASSETS stub always succeeds.",
+          "deploy/private-demo-gate.mjs dispatches to the application only after an asset 404."
+        ],
+        "proposed_change": "Test an actual application route against the generated artifact and verify its expected application response. Retain the bounded iPhone journey and the recommendation against expanding this single-owner gate into general IAM."
+      },
+      {
+        "finding_id": "RAF-ARCHIT-002",
+        "position": "CHALLENGE",
+        "argument": "The missing binding establishes a conditional runtime failure, not a demonstrated broken mobile journey. Adding image infrastructure without showing that the demo needs it could violate the cost constraint unnecessarily.",
+        "evidence": [
+          "The generated configuration omits IMAGES.",
+          "worker/index.ts calls env.IMAGES.input on the optimizer path.",
+          "Use of optimized images by current screens is expressly unestablished."
+        ],
+        "proposed_change": "Keep P2 conditional on a required image path reaching transformation. Establish that dependency through a bounded runtime check before choosing a verified no-payment binding or disabling optimization; do not silently remove needed image behavior."
+      },
+      {
+        "finding_id": "RAF-ARCHIT-003",
+        "position": "AGREE",
+        "argument": "This is the same perimeter-verification gap as RAF-QA-001, and its security consequence deserves a shared P1 readiness classification. The evidence supports insufficient assurance, not a confirmed exposure.",
+        "evidence": [
+          "The tests do not exercise the generated entry or real asset routing.",
+          "The asset-404 application fallback is untested."
+        ],
+        "proposed_change": "Consolidate into the P1 integration finding. Separate locally verifiable prerequisites from iPhone checks that require an explicitly authorized reachable deployment."
+      },
+      {
+        "finding_id": "RAF-SECURI-002",
+        "position": "EXTEND",
+        "argument": "The downstream cache-policy gap is distinct from intentionally retained static assets. However, a synthetic public-cache response proves policy passthrough, not that actual protected HTML is publicly cached. Response headers also do not clear entries already retained by the service worker.",
+        "evidence": [
+          "Authenticated downstream responses are returned unchanged.",
+          "The supplied probe used synthetic cacheable HTML; actual application HTML caching was not established.",
+          "public/sw.js can return resources directly from Cache Storage."
+        ],
+        "proposed_change": "Set and test an explicit no-store policy for protected HTML and data, with documented static exceptions. Inspect actual response policies and existing-cache behavior separately. Do not claim header changes retroactively revoke downloaded content."
+      },
+      {
+        "finding_id": "RAF-AUTHEN-001",
+        "position": "CHALLENGE",
+        "argument": "Explicit logout is useful, but P2 as a deployment blocker is disproportionate without evidence that borrowed or shared devices are in scope. This is a single-owner synthetic demo, and warehouse authorization remains independent.",
+        "evidence": [
+          "The packet identifies one owner testing on iPhone and synthetic data only.",
+          "Expiry and global rotation are tested.",
+          "No individual browser logout exists in the reviewed gate."
+        ],
+        "proposed_change": "Prefer P3 with a documented residual-access warning and site-data-clearing workaround, unless shared-device use is accepted as a requirement. If implemented, use authenticated same-origin POST logout and distinguish cookie deletion from stolen-token revocation."
+      },
+      {
+        "finding_id": "RAF-HOSTIN-001",
+        "position": "EXTEND",
+        "argument": "The distinction between warehouse logout and perimeter logout is important. However, a control named 'Lock demo' could misleadingly imply warehouse-account locking, cache erasure, or global revocation.",
+        "evidence": [
+          "The synthetic logout probe falls through without clearing the hosting cookie.",
+          "The finding acknowledges that a copied cookie survives browser cookie deletion."
+        ],
+        "proposed_change": "Merge with RAF-AUTHEN-001 and use wording that clearly ends hosting access on this browser. Require a valid gate session and same-origin POST, reject cross-origin requests, and document cache and copied-token limitations without changing warehouse lock semantics."
+      },
+      {
+        "finding_id": "RAF-PRIVAC-001",
+        "position": "AGREE",
+        "argument": "P3 is the more defensible minority position for browser logout under the stated single-owner, synthetic-data scope. The omission is real, but neither personal-data exposure nor a warehouse authorization bypass has been established.",
+        "evidence": [
+          "The gate has a persistent 12-hour cookie and no deletion endpoint.",
+          "The packet excludes real personal data and identifies only the demo owner as a user."
+        ],
+        "proposed_change": "Consolidate the three logout findings while preserving this lower-priority dissent. Escalate only if shared-device requirements or sensitive cached content are established."
+      },
+      {
+        "finding_id": "RAF-EVALUA-001",
+        "position": "EXTEND",
+        "argument": "Verifying that a hosting cookie does not grant warehouse privileges is essential. The recommendation nevertheless creates an approval loop if iPhone checks on the hosted deployment must happen before any deployment is authorized.",
+        "evidence": [
+          "The wrapper tests replace the actual application boundaries.",
+          "The objective requires iPhone access, while the generated configuration supplies no reachable route."
+        ],
+        "proposed_change": "Use two checkpoints: local generated-artifact tests before exposure, then explicitly authorized restricted deployment for device acceptance. Test both secrets independently, missing-secret failure, and representative protected operations without warehouse authentication."
+      },
+      {
+        "finding_id": "RAF-REVOCA-001",
+        "position": "AGREE",
+        "argument": "This correctly limits revocation to future server access and avoids inventing cached operational-data exposure. The acceptance criterion must distinguish fresh server requests from previously downloaded resources.",
+        "evidence": [
+          "The service worker retains static resources and an offline page.",
+          "The gate validates expiry and secrets only on requests reaching the worker.",
+          "Cached operational records are not demonstrated."
+        ],
+        "proposed_change": "Merge with RAF-SECURI-001. Verify approved offline content, rejection of fresh protected requests, and usable reconnection; explicitly exclude guaranteed remote erasure from the security claim."
+      },
+      {
+        "finding_id": "RAF-DEPLOY-002",
+        "position": "EXTEND",
+        "argument": "This is the strongest consolidated deployment finding. Configuration inspection and runtime tests are both needed, because either alone can miss deployment drift. Anonymous requests necessarily reach the gate, so 'never reach protected handlers' should specifically mean downstream assets and application handlers.",
+        "evidence": [
+          "Preparation generates a separate entry and worker-first configuration.",
+          "The supplied tests neither inspect nor execute that preparation.",
+          "The application and asset handlers are unconditional stubs."
+        ],
+        "proposed_change": "Use this as the canonical P1 integration item, absorbing equivalent findings. Assert downstream non-dispatch for anonymous requests, authenticated fallback and asset behavior, and independent warehouse authorization. Tie smoke-test evidence to the exact artifact and configuration selected for deployment."
+      },
+      {
+        "finding_id": "RAF-IPHONE-001",
+        "position": "EXTEND",
+        "argument": "Device acceptance directly tests the business objective and cannot be replaced by manually copying cookies in Node tests. Conversely, exhaustive cache tests should not delay a bounded authorized device trial when no operational-data cache exposure has been demonstrated.",
+        "evidence": [
+          "The supplied tests manually construct Cookie headers.",
+          "No observed Safari installation, standalone relaunch, expiry recovery, or offline recovery is supplied."
+        ],
+        "proposed_change": "Require the listed real-iPhone journey before declaring the demo ready, using synthetic credentials and recorded expected outcomes. Keep deterministic service-worker tests focused on permitted offline content and recovery, and treat the first hosted run as explicitly authorized acceptance testing."
+      }
+    ]
+  },
+  "application-security": {
+    "responses": [
+      {
+        "finding_id": "RAF-ARCHIT-001",
+        "position": "EXTEND",
+        "argument": "An unresolved address is a deployment blocker, not evidence of an authentication vulnerability. The security requirement is that every enabled address reaches the gated entry, including alternative deployment URLs.",
+        "evidence": [
+          "Supplied evidence shows workers_dev and preview_urls disabled and no route configured.",
+          "The packet establishes neither a reachable approved hostname nor an actual bypass."
+        ],
+        "proposed_change": "Retain P1 as a deployment prerequisite. Record the approved hostname-to-entry mapping and verify anonymous rejection on every enabled address before owner testing; do not enable an ungated address as a workaround."
+      },
+      {
+        "finding_id": "RAF-QA-001",
+        "position": "AGREE",
+        "argument": "This is a material security assurance gap because the perimeter depends on routing outside the tested function. Unit success cannot establish protection of deployed assets.",
+        "evidence": [
+          "The supplied tests call worker.fetch directly with ASSETS and application stubs.",
+          "The preparation script sets run_worker_first, which the gate identifies as necessary to prevent asset bypass."
+        ],
+        "proposed_change": "Treat generated-artifact integration as P1 and require anonymous GET and HEAD checks for actual HTML, API, static, manifest and SW resources. Verify each enabled hostname after explicitly authorized deployment."
+      },
+      {
+        "finding_id": "RAF-SECURI-001",
+        "position": "AGREE",
+        "argument": "Server revocation cannot recall content already downloaded to an offline device. An approved synthetic shell remaining available is acceptable; calling it exposure of operational records would exceed the evidence.",
+        "evidence": [
+          "The cited service worker serves cached static resources without a server request.",
+          "The packet explicitly excludes API caching in this service worker and does not establish operational data in cached assets."
+        ],
+        "proposed_change": "Keep P2 pending cache-content verification. Define permitted offline content and distinguish network revocation, local cache cleanup and unavoidable retention of previously downloaded content."
+      },
+      {
+        "finding_id": "RAF-DEPLOY-001",
+        "position": "AGREE",
+        "argument": "A repeatable route configuration reduces the chance of deploying the ordinary entry accidentally. This duplicates RAF-ARCHIT-001 and should not count as an independent security defect.",
+        "evidence": [
+          "Both findings cite the same disabled default addresses and absent route configuration.",
+          "Neither finding demonstrates that a currently enabled address bypasses the gate."
+        ],
+        "proposed_change": "Merge with RAF-ARCHIT-001 into one deployment prerequisite with an approved address, gated entry mapping and anonymous smoke checks. Preserve the explicit deployment-approval requirement."
+      },
+      {
+        "finding_id": "RAF-VALIDA-001",
+        "position": "EXTEND",
+        "argument": "Application fallback must preserve the authentication boundary as well as navigation. A valid hosting cookie must not substitute for warehouse authentication. Avoiding broader IAM machinery is appropriate for this single-owner scope.",
+        "evidence": [
+          "The supplied ASSETS stub always succeeds, leaving the asset-404 fallback untested.",
+          "The gate dispatches to the application after an asset 404."
+        ],
+        "proposed_change": "Test that anonymous requests never invoke either downstream handler, authenticated asset misses reach the application, and protected warehouse operations still reject a hosting cookie alone. Consolidate these checks with the integration finding."
+      },
+      {
+        "finding_id": "RAF-ARCHIT-002",
+        "position": "AGREE",
+        "argument": "The missing binding is a conditional runtime failure, not a demonstrated perimeter bypass. Resolving it must not introduce an ungated image endpoint or implicitly require paid infrastructure.",
+        "evidence": [
+          "The supplied configuration omits IMAGES.",
+          "The cited image handler calls env.IMAGES.input(body), but actual use by current screens is unestablished."
+        ],
+        "proposed_change": "Retain P2 as a compatibility issue. Verify an actual supported image path with hosting authentication and anonymous denial; choose a free-compatible binding or disable the dependent optimization without weakening the gate."
+      },
+      {
+        "finding_id": "RAF-ARCHIT-003",
+        "position": "CHALLENGE",
+        "argument": "P2 understates the assurance gap for a pre-deployment review whose central promise is anonymous-access prevention. This merits P1 as an approval blocker, while remaining explicitly an unverified boundary rather than a proven exploit.",
+        "evidence": [
+          "The generated entry and worker-first routing are outside the stubbed test boundary.",
+          "The packet reports no demonstrated deployed bypass."
+        ],
+        "proposed_change": "Merge into RAF-QA-001 at P1. Separate security acceptance for perimeter routing from functional acceptance for asset fallback and iPhone navigation."
+      },
+      {
+        "finding_id": "RAF-SECURI-002",
+        "position": "EXTEND",
+        "argument": "Downstream cache headers and service-worker Cache Storage are separate controls. A private/no-store response policy helps prevent browser and intermediary retention but does not itself constrain explicit service-worker caching or erase prior copies. Cross-user cache disclosure remains unproven.",
+        "evidence": [
+          "The reported synthetic probe shows downstream public cache headers pass through unchanged.",
+          "The service worker explicitly serves selected cached resources.",
+          "Actual protected HTML caching and operational-record disclosure were not established."
+        ],
+        "proposed_change": "Apply an explicit private, no-store policy to protected HTML and data, independently constrain service-worker caching, and test authenticated-then-anonymous access in separate browser contexts. Document that cleanup cannot guarantee removal of previously downloaded copies."
+      },
+      {
+        "finding_id": "RAF-AUTHEN-001",
+        "position": "AGREE",
+        "argument": "A visible browser-level lock is proportionate protection against reuse of the owner's browser profile. It is not individual server-side revocation and does not replace warehouse authorization.",
+        "evidence": [
+          "The supplied gate issues a persistent 12-hour cookie without a logout branch.",
+          "The existing tests cover expiry and global rotation, not user-initiated termination."
+        ],
+        "proposed_change": "Add a same-origin POST lock action that expires the hosting cookie using its matching scope and security attributes. Test subsequent network denial and document global rotation for copied-token compromise; do not add a session store solely for this requirement."
+      },
+      {
+        "finding_id": "RAF-HOSTIN-001",
+        "position": "AGREE",
+        "argument": "The distinction between warehouse logout and hosting-session termination is essential. A user could reasonably mistake the former for closing both boundaries. Cross-origin rejection prevents nuisance forced logout, not a demonstrated access escalation.",
+        "evidence": [
+          "The reported probe found no hosting-cookie deletion on /_preview/logout.",
+          "The same supplied synthetic cookie remained usable afterward."
+        ],
+        "proposed_change": "Merge with RAF-AUTHEN-001. Label the action clearly as locking DEMO access, require same-origin POST, and state separately whether warehouse sessions and permitted offline caches remain."
+      },
+      {
+        "finding_id": "RAF-PRIVAC-001",
+        "position": "CHALLENGE",
+        "argument": "P3 is defensible for privacy impact with synthetic data, but P2 better represents the authentication-lifecycle issue: the persistent outer session outlasts the owner's intended testing period. This does not establish exposure of real personal data.",
+        "evidence": [
+          "The supplied evidence establishes a 12-hour persistent session and no explicit termination.",
+          "The task limits use to one owner and synthetic DEMO data."
+        ],
+        "proposed_change": "Consolidate under the P2 hosting-logout finding while preserving the minority assessment that privacy impact alone is P3. Keep cookie deletion, stolen-token revocation and cached-content removal distinct."
+      },
+      {
+        "finding_id": "RAF-EVALUA-001",
+        "position": "EXTEND",
+        "argument": "Independence of the two authentication boundaries is a required negative test. Demonstrating rejection without warehouse login is necessary but should also show that a hosting cookie does not expand an authenticated warehouse user's permissions.",
+        "evidence": [
+          "The supplied wrapper tests replace the application with unconditional success.",
+          "The task explicitly prohibits changes to existing warehouse permissions."
+        ],
+        "proposed_change": "Retain P1 and consolidate with the integration blocker. Using synthetic fixtures, verify missing secrets, each secret rotation independently, unauthenticated warehouse operations, and one representative forbidden operation for a valid warehouse session."
+      },
+      {
+        "finding_id": "RAF-REVOCA-001",
+        "position": "EXTEND",
+        "argument": "The recommendation correctly limits revocation to future server access, but tests cannot prove that no previously displayed operational information remains anywhere on a device. Acceptance should target application-managed caches and avoid implying remote erasure.",
+        "evidence": [
+          "The cited service worker can return previously cached resources without contacting the gate.",
+          "The supplied rotation and expiry tests exercise only server requests."
+        ],
+        "proposed_change": "Merge with the cache-boundary findings. Verify that application-managed offline caches contain only approved shell resources and no protected records, that server requests reject revoked sessions, and that reconnecting supports reauthentication. Explicitly exclude guaranteed recall of downloaded content."
+      },
+      {
+        "finding_id": "RAF-DEPLOY-002",
+        "position": "AGREE",
+        "argument": "This is the strongest formulation of the primary security blocker: test the composed artifact and preserve warehouse authorization. Configuration assertions alone are insufficient without exercising real routing.",
+        "evidence": [
+          "The supplied tests do not execute the generated entry or preparation configuration.",
+          "The unconditional asset stub leaves application fallback and application boundaries untested."
+        ],
+        "proposed_change": "Use this as the consolidated P1 integration finding. Require runtime tests plus checks of every enabled deployment address, including anonymous HEAD requests and fail-closed behavior when either required secret is absent."
+      },
+      {
+        "finding_id": "RAF-IPHONE-001",
+        "position": "AGREE",
+        "argument": "Real-device evidence is necessary for the stated product objective because manual cookie forwarding does not exercise Safari storage or standalone PWA behavior. Offline shell persistence should remain acceptable if explicitly approved and free of protected records.",
+        "evidence": [
+          "The supplied tests manually copy Set-Cookie into request headers.",
+          "No observed iPhone installation, relaunch, expiry or rotation evidence is supplied.",
+          "The cited service worker serves selected resources from cache."
+        ],
+        "proposed_change": "Retain P2 for mobile acceptance and link its cache checks to the consolidated cache finding. Record Safari and installed-PWA results separately, including lock, expiry, rotation, offline relaunch and recovery; do not assume their session behavior is identical."
+      }
+    ]
+  },
+  "software-architect": {
+    "responses": [
+      {
+        "finding_id": "RAF-ARCHIT-001",
+        "position": "AGREE",
+        "argument": "A reachable, approved HTTPS endpoint is a deployment prerequisite. The supplied configuration establishes neither that endpoint nor its cost. This is a P1 readiness blocker, not evidence of an exposed application.",
+        "evidence": [
+          "Supplied evidence: scripts/prepare-cloudflare-private.mjs:19 disables workers_dev and preview_urls.",
+          "Supplied evidence: scripts/prepare-cloudflare-private.mjs:14–24 declares no route or custom domain."
+        ],
+        "proposed_change": "Require one approved hostname-to-gated-Worker mapping and evidence that it needs no payment method. Inventory every enabled deployment address and verify anonymous rejection on each. Keep routing disabled until explicitly approved."
+      },
+      {
+        "finding_id": "RAF-QA-001",
+        "position": "EXTEND",
+        "argument": "The perimeter depends on deployment composition, not merely cookie validation. Integration checks should establish both worker-first routing and preservation of the warehouse authentication boundary. A successful gate login must grant no warehouse authority.",
+        "evidence": [
+          "Supplied evidence: tests/private-demo-gate.test.mjs:13–15 stubs assets and application dispatch.",
+          "Supplied evidence: scripts/prepare-cloudflare-private.mjs:20 sets run_worker_first.",
+          "Supplied evidence: worker/index.ts:74–88 contains additional application boundaries."
+        ],
+        "proposed_change": "Consolidate overlapping integration findings into one P1 acceptance gate: test the generated artifact with real routing, authenticated asset fallback, and rejection of protected warehouse operations when only the perimeter cookie is present. Follow with smoke checks on approved addresses."
+      },
+      {
+        "finding_id": "RAF-SECURI-001",
+        "position": "AGREE",
+        "argument": "Server revocation cannot recall content already downloaded. An explicitly permitted synthetic offline shell is architecturally compatible with this perimeter; retaining operational records would require a different assessment. Cache cleanup is useful but cannot guarantee remote erasure from an offline device.",
+        "evidence": [
+          "Supplied evidence: public/sw.js:35–40 serves static cache hits without contacting the gate.",
+          "Supplied evidence: public/sw.js:30–31 provides cached offline HTML.",
+          "The finding does not establish cached operational records."
+        ],
+        "proposed_change": "Define the allowed offline shell and inspect its built contents. Test warm-cache expiry and rotation. Describe revocation as blocking subsequent server access, with local cleanup limited to devices that execute it."
+      },
+      {
+        "finding_id": "RAF-DEPLOY-001",
+        "position": "ALTERNATIVE",
+        "argument": "This describes the same unresolved routing dependency as RAF-ARCHIT-001. Separate findings with different severities obscure ownership and inflate the apparent issue count.",
+        "evidence": [
+          "Both findings cite scripts/prepare-cloudflare-private.mjs:14–24 and the absence of an established HTTPS route."
+        ],
+        "proposed_change": "Merge into RAF-ARCHIT-001 as a P1 deployment-readiness prerequisite. Retain this finding's repeatable procedure and explicit routing approval criteria."
+      },
+      {
+        "finding_id": "RAF-VALIDA-001",
+        "position": "EXTEND",
+        "argument": "The asset-404 fallback is an important routing contract, but testing a stubbed 404 alone cannot establish that the configured asset runtime actually produces that response for application routes. Preserve the narrow, stateless perimeter rather than expanding it into another IAM system.",
+        "evidence": [
+          "Supplied evidence: deploy/private-demo-gate.mjs:85–89 dispatches to the application only after an asset 404.",
+          "Supplied evidence: tests/private-demo-gate.test.mjs:13 makes every asset request succeed."
+        ],
+        "proposed_change": "Add a focused fallback unit test and a real-runtime application-route test. Include deep-link navigation and expiry recovery in the iPhone journey. Do not add a session database or account management without a separate requirement."
+      },
+      {
+        "finding_id": "RAF-ARCHIT-002",
+        "position": "AGREE",
+        "argument": "The missing binding is a concrete runtime dependency mismatch, although affected screen usage remains unproven. The broader architectural risk is configuration duplication allowing application dependencies to drift.",
+        "evidence": [
+          "Supplied evidence: scripts/prepare-cloudflare-private.mjs:14–24 includes ASSETS and DB but no IMAGES.",
+          "Supplied evidence: worker/index.ts:90–95 calls env.IMAGES.input(body)."
+        ],
+        "proposed_change": "Explicitly validate the private deployment's binding contract. Either supply a verified free-compatible image path or deliberately disable optimizer usage with a controlled response for unsupported requests. Test the selected path; do not blindly copy unrelated deployment settings."
+      },
+      {
+        "finding_id": "RAF-ARCHIT-003",
+        "position": "EXTEND",
+        "argument": "I retain the finding but would raise its readiness priority to P1 because the untested composition enforces the primary deployment boundary. This does not imply a demonstrated bypass. Installed-iPhone acceptance requires an approved reachable deployment and cannot literally precede every deployment step.",
+        "evidence": [
+          "Supplied evidence: scripts/prepare-cloudflare-private.mjs:12 and :16–20 generate and select a separate entry point.",
+          "Supplied evidence: deploy/private-demo-gate.mjs:85–89 depends on asset fallback.",
+          "The reported four passing tests exercise stubs."
+        ],
+        "proposed_change": "Merge with the other artifact-integration findings. Separate local pre-deployment checks from explicitly authorized gated deployment and subsequent device acceptance; require both before declaring the DEMO ready."
+      },
+      {
+        "finding_id": "RAF-SECURI-002",
+        "position": "EXTEND",
+        "argument": "HTTP caching and service-worker Cache Storage are separate enforcement mechanisms. Response headers alone do not establish that explicit service-worker writes obey the intended policy. Blanket no-store for all static resources would also undermine the requested PWA test without demonstrated benefit.",
+        "evidence": [
+          "Supplied evidence: deploy/private-demo-gate.mjs:85–89 forwards downstream responses unchanged.",
+          "The supplied synthetic probe establishes header pass-through, not actual application HTML caching.",
+          "Supplied evidence: public/sw.js:35–43 independently serves cached static resources."
+        ],
+        "proposed_change": "Define a response-class policy: protected HTML and data should not be stored; explicitly approved shell assets may be cached. Enforce that policy in both HTTP responses and service-worker behavior, and verify browser history, offline reload, and network rejection separately."
+      },
+      {
+        "finding_id": "RAF-AUTHEN-001",
+        "position": "ALTERNATIVE",
+        "argument": "A browser-local exit is useful, but a server-side revocation store is disproportionate for the stated single-owner synthetic DEMO. I favor P3 unless shared-device use becomes an explicit requirement. Cookie deletion must not be represented as revoking copied tokens or terminating warehouse sessions.",
+        "evidence": [
+          "Supplied evidence: deploy/private-demo-gate.mjs:4 sets a 12-hour lifetime.",
+          "Supplied evidence: deploy/private-demo-gate.mjs:56–89 has no perimeter logout branch.",
+          "The task identifies one owner and synthetic data only."
+        ],
+        "proposed_change": "Implement a same-origin POST that expires the matching cookie and expose a clearly named perimeter exit. Document global rotation for copied-token compromise. Keep warehouse logout and perimeter logout semantics explicit and independent."
+      },
+      {
+        "finding_id": "RAF-HOSTIN-001",
+        "position": "AGREE",
+        "argument": "The separate hosting session needs explicit lifecycle semantics; application logout cannot be assumed to terminate it. The proposed cookie-clearing endpoint preserves the architecture's separation without adding another authorization system. My severity preference remains P3 under the current single-owner assumptions.",
+        "evidence": [
+          "Supplied evidence: the gate accepts its own persistent cookie and has no logout branch.",
+          "The reported synthetic probe showed logout-path fallthrough rather than cookie deletion."
+        ],
+        "proposed_change": "Merge with RAF-AUTHEN-001 and RAF-PRIVAC-001. Reserve and intercept the perimeter logout route before asset/application dispatch, reject cross-origin requests, and test that subsequent browser network requests require perimeter authentication."
+      },
+      {
+        "finding_id": "RAF-PRIVAC-001",
+        "position": "AGREE",
+        "argument": "P3 is defensible for this bounded DEMO and preserves a proportional minority position against treating local logout as a deployment blocker. The recommendation correctly distinguishes browser cookie deletion, copied-token revocation, and cached-content removal.",
+        "evidence": [
+          "The request limits use to one demo owner and synthetic data.",
+          "Supplied evidence: expiry and global rotation are tested, while explicit cookie deletion is absent."
+        ],
+        "proposed_change": "Use this finding's scope and severity when consolidating the logout findings. Escalate priority if borrowed or shared devices become part of the approved usage model."
+      },
+      {
+        "finding_id": "RAF-EVALUA-001",
+        "position": "EXTEND",
+        "argument": "Independent warehouse authentication is a critical composition invariant. Integration coverage should demonstrate denied mutations and absence of side effects, not merely a non-success response. Missing-secret checks must also show that protected handlers are never dispatched.",
+        "evidence": [
+          "Supplied evidence: tests/private-demo-gate.test.mjs:13–15 substitutes unconditional success handlers.",
+          "Supplied evidence: worker/index.ts:74–88 contains runtime and mutation boundaries outside those tests."
+        ],
+        "proposed_change": "Consolidate into the P1 integration work item. With synthetic fixtures, verify gate-only requests cannot execute a protected mutation, missing either required secret prevents protected dispatch, and rotating each secret independently rejects an existing session."
+      },
+      {
+        "finding_id": "RAF-REVOCA-001",
+        "position": "AGREE",
+        "argument": "The recommended distinction between server revocation and retained downloads is architecturally sound. Acceptance must be scoped to application-managed caches and behavior; it cannot promise that all previously viewed or copied content disappears.",
+        "evidence": [
+          "Supplied evidence: public/sw.js precaches offline assets and returns cache hits.",
+          "Supplied evidence: deploy/private-demo-gate.mjs:78 checks sessions only on requests reaching the server.",
+          "No cached warehouse operational records are established."
+        ],
+        "proposed_change": "Merge with RAF-SECURI-001 while retaining the reconnect-and-unlock requirement. Verify that application-managed offline storage contains only approved shell content, and document that downloaded copies remain outside remote revocation guarantees."
+      },
+      {
+        "finding_id": "RAF-DEPLOY-002",
+        "position": "AGREE",
+        "argument": "This is the strongest formulation of the deployment integration gap. P1 is warranted as an evidence requirement for perimeter readiness, while the explicit statement that exposure is unproven should remain.",
+        "evidence": [
+          "Supplied evidence: preparation generates an entry point and worker-first configuration that unit tests do not execute.",
+          "Supplied evidence: the always-successful ASSETS stub excludes application fallback coverage.",
+          "Supplied evidence: warehouse runtime boundaries are outside the wrapper tests."
+        ],
+        "proposed_change": "Make this the canonical integration finding and link duplicates. Execute the generated configuration with the real asset directory, cover GET and HEAD rejection, verify fallback and independent warehouse authorization, and retain fast wrapper unit tests."
+      },
+      {
+        "finding_id": "RAF-IPHONE-001",
+        "position": "EXTEND",
+        "argument": "Device evidence is necessary because manually copied cookies do not validate browser-managed persistence or standalone PWA behavior. Recovery must also preserve mutation safety: reauthentication must not silently replay an interrupted warehouse action.",
+        "evidence": [
+          "Supplied evidence: tests/private-demo-gate.test.mjs:43–57 manually transfers cookie headers.",
+          "Supplied evidence: public/sw.js provides offline and cache-first paths.",
+          "The supplied context contains no observed Safari or installed-PWA lifecycle results."
+        ],
+        "proposed_change": "After an explicitly authorized gated deployment, record Safari and standalone tests for login, installation, relaunch, expiry, rotation, offline mode, and recovery. Include an expired-session mutation attempt: it must not execute before authentication or replay automatically afterward."
+      }
+    ]
+  },
+  "privacy-specialist": {
+    "responses": [
+      {
+        "finding_id": "RAF-ARCHIT-001",
+        "position": "AGREE",
+        "argument": "An approved route is necessary to assess the actual exposure boundary. Missing routing evidence is a deployment-readiness gap, not proof of personal-data disclosure.",
+        "evidence": [
+          "Supplied evidence: scripts/prepare-cloudflare-private.mjs:19 disables workers_dev and preview_urls.",
+          "Supplied evidence: scripts/prepare-cloudflare-private.mjs:14–24 supplies no route or custom domain."
+        ],
+        "proposed_change": "Retain as a pre-deployment prerequisite. Record the approved hostname and verify anonymous denial there without placing keys, cookies or owner identifiers in review evidence."
+      },
+      {
+        "finding_id": "RAF-QA-001",
+        "position": "EXTEND",
+        "argument": "Integration testing is essential, but test evidence must itself remain minimized. Browser recordings and request traces can capture authentication material even when warehouse fixtures are synthetic.",
+        "evidence": [
+          "Supplied evidence: tests/private-demo-gate.test.mjs:13–15 substitutes assets and application handlers.",
+          "The packet restricts testing to synthetic DEMO data and prohibits credential inspection."
+        ],
+        "proposed_change": "Keep the proposed integration criteria. Use disposable synthetic test secrets and sanitized assertions; exclude Cookie, Set-Cookie, access-form values and identifiable device details from retained evidence."
+      },
+      {
+        "finding_id": "RAF-SECURI-001",
+        "position": "AGREE",
+        "argument": "Downloaded shell resources surviving revocation are not, by themselves, a privacy breach. The decisive question is whether retained content includes authenticated pages, records or identifiers. Remote revocation cannot guarantee deletion from an offline device.",
+        "evidence": [
+          "Supplied evidence: public/sw.js:30–40 serves cached offline and static resources.",
+          "The finding explicitly states that operational data in these resources is unestablished and API caching is excluded."
+        ],
+        "proposed_change": "Permit a verified synthetic offline shell if explicitly accepted. Define its cache lifetime and cleanup behavior, and distinguish server revocation from local deletion in acceptance criteria."
+      },
+      {
+        "finding_id": "RAF-DEPLOY-001",
+        "position": "AGREE",
+        "argument": "A repeatable approved route reduces accidental exposure during troubleshooting. This duplicates RAF-ARCHIT-001 rather than establishing a separate privacy risk.",
+        "evidence": [
+          "Both findings cite disabled default addresses and absence of a configured route in scripts/prepare-cloudflare-private.mjs:14–24."
+        ],
+        "proposed_change": "Consolidate with RAF-ARCHIT-001, retaining the no-payment requirement and explicit approval before making the hostname reachable."
+      },
+      {
+        "finding_id": "RAF-VALIDA-001",
+        "position": "EXTEND",
+        "argument": "The bounded mobile journey is proportionate. Avoiding additional account management also avoids unnecessary identity collection for a single-owner demonstration.",
+        "evidence": [
+          "Supplied evidence: the asset stub always succeeds, leaving application fallback untested.",
+          "The stated audience is one demo owner; warehouse permissions must remain unchanged."
+        ],
+        "proposed_change": "Retain the fallback and iPhone checks. Do not introduce owner profiles, email collection, consent tracking or a session database solely to implement this gate."
+      },
+      {
+        "finding_id": "RAF-ARCHIT-002",
+        "position": "AGREE",
+        "argument": "The binding mismatch is a conditional availability issue, not demonstrated personal-data exposure. Fixing it should not silently introduce a new external image-processing service.",
+        "evidence": [
+          "Supplied evidence: scripts/prepare-cloudflare-private.mjs omits IMAGES while worker/index.ts:90–95 uses it.",
+          "The allowed context does not establish whether current screens invoke optimized images."
+        ],
+        "proposed_change": "Verify whether optimization is exercised. Prefer an existing free-compatible path; require separate review if the solution sends image content or request metadata to an additional service."
+      },
+      {
+        "finding_id": "RAF-ARCHIT-003",
+        "position": "AGREE",
+        "argument": "The proposed verification addresses a material perimeter assurance gap. It should share one acceptance suite with the equivalent QA findings rather than generate duplicate evidence collection.",
+        "evidence": [
+          "Supplied evidence: generated entry selection and worker-first routing are outside the stubbed test boundary.",
+          "No deployed bypass was demonstrated."
+        ],
+        "proposed_change": "Consolidate with RAF-QA-001 and RAF-DEPLOY-002. Retain manifest, service-worker, fallback and rotation coverage, using sanitized pass/fail evidence."
+      },
+      {
+        "finding_id": "RAF-SECURI-002",
+        "position": "EXTEND",
+        "argument": "Explicit cache policy is justified, but HTTP no-store does not itself remove existing Cache Storage entries or prevent explicit service-worker retention. The probe demonstrates permissive pass-through, not actual cached warehouse records.",
+        "evidence": [
+          "Supplied evidence: deploy/private-demo-gate.mjs:85–89 returns downstream responses unchanged.",
+          "Supplied evidence: public/sw.js:35–43 serves Cache Storage entries.",
+          "The reported HTML cache probe used a synthetic downstream response."
+        ],
+        "proposed_change": "Apply no-store to protected HTML and data, separately constrain service-worker storage, and verify cleanup of any previously retained protected content. Allow explicitly approved synthetic static assets to remain cacheable."
+      },
+      {
+        "finding_id": "RAF-AUTHEN-001",
+        "position": "CHALLENGE",
+        "argument": "Explicit logout is useful, but P2 is not compelled by the privacy evidence under the single-owner, synthetic-data scope. I support P3 unless shared-device use or retained identifiable content is established. Cookie deletion must not be described as token revocation or data erasure.",
+        "evidence": [
+          "Supplied evidence: a 12-hour persistent session has no logout branch.",
+          "Warehouse authorization remains separate, and copied bearer tokens survive local cookie deletion."
+        ],
+        "proposed_change": "Consolidate with RAF-PRIVAC-001 at P3 from the privacy perspective, preserving any security reviewer’s P2 dissent. Add same-origin POST logout and document its precise limits."
+      },
+      {
+        "finding_id": "RAF-HOSTIN-001",
+        "position": "EXTEND",
+        "argument": "A visible lock action should explain which session it closes. Ending the hosting session does not establish warehouse logout, deletion of local content or revocation of copied cookies.",
+        "evidence": [
+          "Supplied evidence: the hosting cookie is persistent and no clearing route exists.",
+          "The task explicitly preserves the separate warehouse authorization boundary."
+        ],
+        "proposed_change": "Use clear Russian wording for closing hosting access, reject cross-origin requests, and verify Safari and installed-PWA behavior separately without assuming their session state is shared."
+      },
+      {
+        "finding_id": "RAF-PRIVAC-001",
+        "position": "EXTEND",
+        "argument": "P3 remains proportionate for residual browser access in this restricted DEMO. Synthetic warehouse data does not establish that hosting request metadata is synthetic; its collection and retention remain unknown.",
+        "evidence": [
+          "Supplied evidence: deploy/private-demo-gate.mjs:4 and :73 establish persistent session duration.",
+          "The supplied findings provide no hosting-log collection or retention evidence."
+        ],
+        "proposed_change": "Keep explicit logout at P3. Add a deployment checklist item documenting whether request metadata is retained, for what purpose, who can access it and when it is deleted. Treat this as an unresolved fact, not a demonstrated violation; do not inspect credentials or unrelated files."
+      },
+      {
+        "finding_id": "RAF-EVALUA-001",
+        "position": "AGREE",
+        "argument": "A hosting cookie must not become authority to view or mutate warehouse resources. Integration evidence should demonstrate that boundary without changing existing permissions or collecting real employee data.",
+        "evidence": [
+          "Supplied evidence: wrapper tests replace the application and therefore do not execute worker/index.ts:74–83.",
+          "The task prohibits changing warehouse permissions and requires synthetic data."
+        ],
+        "proposed_change": "Retain the pre-deployment check using synthetic unauthorized operations. Record denied outcomes without retaining request credentials; consolidate duplicate perimeter tests."
+      },
+      {
+        "finding_id": "RAF-REVOCA-001",
+        "position": "AGREE",
+        "argument": "This finding correctly limits revocation claims to future server access. A retained approved offline shell is acceptable from the privacy perspective when it contains no records or identifying content.",
+        "evidence": [
+          "Supplied evidence: public/sw.js serves precached resources without server validation.",
+          "The finding does not establish cached API responses or warehouse records."
+        ],
+        "proposed_change": "Consolidate with RAF-SECURI-001. Define a permitted-content list and test warm-cache behavior after expiry and rotation; do not promise remote erasure of downloaded content."
+      },
+      {
+        "finding_id": "RAF-DEPLOY-002",
+        "position": "AGREE",
+        "argument": "Generated-artifact verification is a defensible release gate because configuration determines whether anonymous requests encounter authentication. Its P1 priority reflects assurance of the requested perimeter, not demonstrated disclosure of personal data.",
+        "evidence": [
+          "Supplied evidence: tests use constant-success handlers and never exercise generated configuration.",
+          "The recommendation explicitly preserves warehouse authorization."
+        ],
+        "proposed_change": "Use this as the consolidated integration finding. Include anonymous HEAD requests and verify protected handlers are not reached; retain only minimal sanitized results."
+      },
+      {
+        "finding_id": "RAF-IPHONE-001",
+        "position": "EXTEND",
+        "argument": "Actual-device testing should distinguish server access, browser session persistence and local content retention. These are different privacy outcomes, and a successful relaunch does not prove logout or deletion works.",
+        "evidence": [
+          "Supplied evidence: tests manually copy cookies rather than exercising browser storage.",
+          "The supplied context contains no observed Safari or installed-PWA lifecycle results."
+        ],
+        "proposed_change": "Add explicit lock/logout and local-site-data cleanup checks to the bounded journey. Verify only approved synthetic shell content survives offline, and avoid retaining identifiable screenshots or authentication traces."
+      }
+    ]
+  },
+  "ai-safety-specialist": {
+    "responses": [
+      {
+        "finding_id": "RAF-ARCHIT-001",
+        "position": "AGREE",
+        "argument": "An unresolved route is a deployment-readiness blocker, not evidence of exposure. Approval must identify the exact gated artifact and reachable address without assuming free hosting eligibility.",
+        "evidence": [
+          "Supplied evidence: scripts/prepare-cloudflare-private.mjs disables workers_dev and preview_urls and supplies no route.",
+          "The packet establishes neither an approved hostname nor a verified no-payment provisioning path."
+        ],
+        "proposed_change": "Retain P1 as a readiness blocker. Require an approved hostname-to-artifact mapping and anonymous-access checks before owner testing; do not enable routes automatically."
+      },
+      {
+        "finding_id": "RAF-QA-001",
+        "position": "EXTEND",
+        "argument": "The critical evaluation gap is whether rejected requests can reach downstream handlers, not merely whether responses look like denials. A gate cookie must also remain insufficient for warehouse authorization.",
+        "evidence": [
+          "Supplied tests replace ASSETS and application handlers with stubs.",
+          "Worker-first routing is configured outside the directly tested wrapper."
+        ],
+        "proposed_change": "Consolidate with RAF-EVALUA-001 and RAF-DEPLOY-002 as P1. Assert no protected downstream dispatch for anonymous requests, and no protected warehouse mutation with only a perimeter cookie."
+      },
+      {
+        "finding_id": "RAF-SECURI-001",
+        "position": "AGREE",
+        "argument": "The finding correctly distinguishes retained shell resources from unproven operational-data exposure. Remote revocation cannot erase content already downloaded to an offline device.",
+        "evidence": [
+          "Supplied public/sw.js evidence shows cache-first static responses and an offline-page fallback.",
+          "The packet explicitly states that API caching is excluded from this service worker."
+        ],
+        "proposed_change": "Keep P2 and define permitted offline content. Test warm-cache expiry and rotation, and describe cache cleanup as device-local mitigation rather than guaranteed remote erasure."
+      },
+      {
+        "finding_id": "RAF-DEPLOY-001",
+        "position": "EXTEND",
+        "argument": "A repeatable procedure reduces operator error, but a second finding should not inflate the weight of the same unresolved routing issue.",
+        "evidence": [
+          "Its routing evidence duplicates RAF-ARCHIT-001.",
+          "The objective requires owner access on iPhone without a payment method."
+        ],
+        "proposed_change": "Merge into RAF-ARCHIT-001. Include a short procedure identifying the private entry, approved address, verification steps, and how to disable access if smoke checks fail."
+      },
+      {
+        "finding_id": "RAF-VALIDA-001",
+        "position": "AGREE",
+        "argument": "The asset-404 branch is a concrete missing test. Keeping IAM scope small is appropriate for a synthetic, single-owner demonstration, provided failure containment is verified.",
+        "evidence": [
+          "The supplied ASSETS stub always succeeds.",
+          "The gate depends on asset 404 responses to dispatch application routes."
+        ],
+        "proposed_change": "Add the focused fallback test and retain the bounded mobile journey. Group these under the integration and iPhone findings rather than introducing session infrastructure."
+      },
+      {
+        "finding_id": "RAF-ARCHIT-002",
+        "position": "EXTEND",
+        "argument": "The missing binding is a credible conditional runtime failure, but affected mobile screens are not established. The evaluation should test reachability before treating image optimization as a mandatory infrastructure dependency.",
+        "evidence": [
+          "Supplied configuration omits IMAGES.",
+          "Supplied worker evidence invokes env.IMAGES.input on the image transformation path.",
+          "The packet does not establish whether current screens use that path."
+        ],
+        "proposed_change": "Retain P2 pending a representative image-path check. Choose a verified no-cost fallback if needed, and confirm anonymous image requests remain gated. Do not add paid infrastructure implicitly."
+      },
+      {
+        "finding_id": "RAF-ARCHIT-003",
+        "position": "EXTEND",
+        "argument": "This is the same deployment-boundary evidence gap as the P1 integration findings. Its seriousness derives from an unverified perimeter guarantee, not a demonstrated bypass.",
+        "evidence": [
+          "Generated-entry selection and worker-first routing are outside the stub tests.",
+          "No deployed bypass was demonstrated."
+        ],
+        "proposed_change": "Merge into the P1 integration acceptance item. Require local artifact verification before route activation, followed by controlled endpoint smoke checks and iPhone acceptance before declaring readiness."
+      },
+      {
+        "finding_id": "RAF-SECURI-002",
+        "position": "EXTEND",
+        "argument": "An explicit cache policy is useful containment, but response headers alone cannot establish removal of previously cached content. The synthetic probe proves header pass-through, not actual protected-HTML exposure.",
+        "evidence": [
+          "The supplied probe used a synthetic downstream public-cache response.",
+          "The gate returns authenticated downstream responses unchanged.",
+          "The service worker can return existing Cache Storage entries without a network request."
+        ],
+        "proposed_change": "Retain P2. Specify protected HTML/data as non-cacheable, explicitly allowlist any offline shell, and test both fresh and already-warmed browser state. Avoid claiming headers remotely revoke downloaded content."
+      },
+      {
+        "finding_id": "RAF-AUTHEN-001",
+        "position": "ALTERNATIVE",
+        "argument": "Explicit locking improves human control, but I would not make it an unconditional deployment blocker for this single-owner synthetic DEMO. Residual perimeter access is not established warehouse access.",
+        "evidence": [
+          "The supplied gate has a 12-hour cookie and no logout branch.",
+          "Expiry and global rotation are already represented in the supplied tests.",
+          "Warehouse authorization remains a separate boundary."
+        ],
+        "proposed_change": "Consolidate the three logout findings. Prefer a small same-origin POST lock action, but allow P3 deferral for an owner-controlled device if residual access and manual site-data clearing are documented; retain P2 if shared-device use is intended."
+      },
+      {
+        "finding_id": "RAF-HOSTIN-001",
+        "position": "EXTEND",
+        "argument": "The main oversight risk is ambiguity between warehouse logout and perimeter lock. A visible action must explain which session it ends and must not imply that cached content or copied tokens are revoked.",
+        "evidence": [
+          "The supplied logout probe fell through without clearing the cookie.",
+          "The packet identifies hosting and warehouse sessions as separate boundaries."
+        ],
+        "proposed_change": "Merge with RAF-AUTHEN-001. Test matching cookie deletion attributes and cross-origin rejection, label the action distinctly, and document that suspected token copying requires rotation."
+      },
+      {
+        "finding_id": "RAF-PRIVAC-001",
+        "position": "AGREE",
+        "argument": "P3 is a defensible minority priority under the stated single-owner, synthetic-data constraints. Higher priority needs an explicit shared-device threat assumption or evidence of broader exposure.",
+        "evidence": [
+          "Only synthetic DEMO data is permitted.",
+          "The intended user is the demo owner testing on iPhone.",
+          "The finding does not demonstrate real personal-data exposure or warehouse authorization bypass."
+        ],
+        "proposed_change": "Preserve the P3 position in the consolidated logout item rather than averaging votes into P2. Record the device-use assumption that would trigger escalation."
+      },
+      {
+        "finding_id": "RAF-EVALUA-001",
+        "position": "EXTEND",
+        "argument": "This remains the principal reliability blocker. Evaluation must distinguish wrapper correctness, artifact wiring, live routing, and device behavior so evidence from one layer is not presented as proof of all layers.",
+        "evidence": [
+          "The supplied four passing tests use unconditional downstream stubs.",
+          "The generated entry and worker application boundaries are not executed by those tests."
+        ],
+        "proposed_change": "Keep P1. Add fail-closed cases for each missing secret, each secret rotation, malformed/tampered cookies, and expiry boundaries using synthetic values. Record artifact/configuration identity and mark unexecuted checks explicitly; no AI-safety bypass is established by current evidence."
+      },
+      {
+        "finding_id": "RAF-REVOCA-001",
+        "position": "EXTEND",
+        "argument": "The recommendation should distinguish inability to retrieve new protected content from erasure of previously rendered information. An unconditional promise that no authenticated page remains locally visible would exceed what server revocation can guarantee.",
+        "evidence": [
+          "The supplied service worker serves cached resources without server validation.",
+          "The supplied revocation tests cover direct server requests only."
+        ],
+        "proposed_change": "Keep P2 and consolidate cache findings. Require no new protected server access after revocation, no deliberate caching of protected records/pages, and an approved offline-shell inventory. Document residual downloaded or already-rendered content separately."
+      },
+      {
+        "finding_id": "RAF-DEPLOY-002",
+        "position": "AGREE",
+        "argument": "Testing the actual composed artifact is necessary to substantiate the perimeter claim. A negative authorization test must verify absence of side effects, since a denial-shaped response alone does not prove a mutation was prevented.",
+        "evidence": [
+          "The supplied tests do not execute preparation or the actual application.",
+          "The worker contains mutation boundaries absent from wrapper tests."
+        ],
+        "proposed_change": "Use this as the consolidated P1 integration item. Include GET/HEAD coverage and a representative protected mutation with a gate-only cookie; assert unchanged synthetic state and preserve existing warehouse permissions."
+      },
+      {
+        "finding_id": "RAF-IPHONE-001",
+        "position": "EXTEND",
+        "argument": "Manual cookie copying does not validate browser storage or standalone PWA recovery. Device acceptance is necessary for the stated goal, but it cannot logically precede every deployment if no reachable test endpoint exists.",
+        "evidence": [
+          "Supplied tests manually copy Set-Cookie into request headers.",
+          "No observed Safari or installed-PWA lifecycle evidence is supplied.",
+          "The routing findings establish that the test address remains unresolved."
+        ],
+        "proposed_change": "Separate approval stages: local integration checks, explicitly authorized gated deployment, then recorded iPhone acceptance before readiness approval. Cover expiry, rotation, offline relaunch, and successful re-entry without disabling the gate as a workaround."
+      }
+    ]
+  },
+  "iam-specialist": {
+    "responses": [
+      {
+        "finding_id": "RAF-ARCHIT-001",
+        "position": "EXTEND",
+        "argument": "An approved reachable address is a deployment prerequisite, but its absence is not evidence of an authentication bypass. IAM approval also requires demonstrating that every enabled hostname reaches the gated entry.",
+        "evidence": [
+          "Supplied evidence: scripts/prepare-cloudflare-private.mjs disables workers_dev and preview_urls and supplies no route.",
+          "The packet contains no verified deployed hostname or alternate-entry inventory."
+        ],
+        "proposed_change": "Retain P1 as a deployment-readiness blocker. Require an approved hostname-to-entry mapping and anonymous-access checks for every enabled address; do not enable routes merely to complete this review."
+      },
+      {
+        "finding_id": "RAF-QA-001",
+        "position": "EXTEND",
+        "argument": "Worker-first routing is part of the security boundary. Integration must additionally prove that passing the hosting gate does not establish warehouse identity or grant warehouse permissions.",
+        "evidence": [
+          "tests/private-demo-gate.test.mjs substitutes assets and application handlers.",
+          "The supplied preparation script sets run_worker_first, which the direct wrapper tests do not exercise."
+        ],
+        "proposed_change": "Retain P1. Add gate-only-cookie negative tests for protected warehouse operations, alongside anonymous HTML/API/assets/SW tests and generated-entry verification."
+      },
+      {
+        "finding_id": "RAF-SECURI-001",
+        "position": "AGREE",
+        "argument": "Server revocation cannot recall content already downloaded to an offline device. Cached shell availability is not itself a warehouse authorization bypass, and no cached operational records are established here.",
+        "evidence": [
+          "public/sw.js serves cached static resources without a server request.",
+          "The packet explicitly states that this service worker excludes API caching."
+        ],
+        "proposed_change": "Retain P2 and define permitted offline content. Require warm-cache expiry and rotation tests, while explicitly excluding guaranteed remote erasure from acceptance criteria."
+      },
+      {
+        "finding_id": "RAF-DEPLOY-001",
+        "position": "AGREE",
+        "argument": "One repeatable routing procedure reduces the chance of publishing the ungated entry. This duplicates RAF-ARCHIT-001 rather than establishing a separate IAM defect.",
+        "evidence": [
+          "Both findings cite the same disabled default routes and absent custom route in scripts/prepare-cloudflare-private.mjs."
+        ],
+        "proposed_change": "Consolidate into RAF-ARCHIT-001, preserving explicit approval, no-payment requirements, and verification that every enabled address targets the private entry."
+      },
+      {
+        "finding_id": "RAF-VALIDA-001",
+        "position": "EXTEND",
+        "argument": "Asset-404 fallback and mobile re-entry are necessary functional checks. Avoiding broader IAM infrastructure is appropriate for a single-owner gate, provided its bearer-session limitations are explicit.",
+        "evidence": [
+          "The supplied asset stub always succeeds, leaving application fallback untested.",
+          "The task limits scope to a separate hosting gate without warehouse permission changes."
+        ],
+        "proposed_change": "Test that anonymous requests never invoke downstream handlers and that authenticated asset misses reach the application without gaining warehouse authorization. Keep session stores and account management out of scope unless an explicit revocation requirement demands them."
+      },
+      {
+        "finding_id": "RAF-ARCHIT-002",
+        "position": "EXTEND",
+        "argument": "The missing binding is primarily a runtime concern. Any replacement image path must preserve the perimeter; moving assets to an anonymously accessible host could undermine the stated boundary.",
+        "evidence": [
+          "Supplied evidence identifies env.IMAGES.input usage and no IMAGES binding in the private configuration.",
+          "Current use of optimized images by screens is not established."
+        ],
+        "proposed_change": "Retain conditional P2. Verify the chosen image path works after gate authentication and rejects anonymous requests when serving protected resources. Do not infer paid-service necessity from the missing binding alone."
+      },
+      {
+        "finding_id": "RAF-ARCHIT-003",
+        "position": "EXTEND",
+        "argument": "The evidence supports an unverified perimeter, not a demonstrated bypass. Because this is the central deployment guarantee, the integration gap should carry the same approval priority as RAF-QA-001.",
+        "evidence": [
+          "The tests substitute both downstream handlers.",
+          "The generated entry and worker-first configuration are outside the demonstrated test boundary."
+        ],
+        "proposed_change": "Consolidate under the P1 integration-verification finding. Include missing-secret failure, separate rotation of each secret, and a gate-cookie-only warehouse authorization negative case."
+      },
+      {
+        "finding_id": "RAF-SECURI-002",
+        "position": "EXTEND",
+        "argument": "An explicit cache policy for protected HTML and data is appropriate, but response headers alone do not resolve service-worker Cache Storage behavior or previously retained content. The supplied probe demonstrates header pass-through, not actual cached operational exposure.",
+        "evidence": [
+          "The synthetic downstream probe passed Cache-Control: public, max-age=3600 through unchanged.",
+          "public/sw.js explicitly serves cached resources without consulting the gate.",
+          "Actual application HTML caching was not established."
+        ],
+        "proposed_change": "Retain P2. Apply private, no-store to protected HTML/data without weakening stricter downstream policies, define the static-shell exception, and test browser caches and service-worker caches separately. Scope revocation guarantees to future access rather than erasure."
+      },
+      {
+        "finding_id": "RAF-AUTHEN-001",
+        "position": "AGREE",
+        "argument": "A browser-level perimeter exit is justified even with separate warehouse authentication. Cookie deletion closes that browser session but must not be described as revoking a copied bearer token.",
+        "evidence": [
+          "The gate issues a persistent 12-hour cookie.",
+          "The supplied access and verification branches contain no explicit logout handling."
+        ],
+        "proposed_change": "Consolidate with RAF-HOSTIN-001 at P2. Implement a visible same-origin POST exit with matching cookie deletion attributes, cross-origin rejection, and tests confirming subsequent network denial. Document global rotation for suspected token theft."
+      },
+      {
+        "finding_id": "RAF-HOSTIN-001",
+        "position": "AGREE",
+        "argument": "This accurately separates perimeter session termination from warehouse logout. I retain P2 because an explicit lock action prevents a predictable misunderstanding of which session remains active; this is not a claim of warehouse privilege escalation.",
+        "evidence": [
+          "The supplied synthetic probe reports that /_preview/logout falls through without clearing the cookie.",
+          "The same cookie subsequently accessed /api/readiness through the wrapper."
+        ],
+        "proposed_change": "Use this as the canonical logout finding. Test browser cookie removal, rejection of cross-origin lock requests, and independent warehouse-session behavior. Label the action clearly as locking the hosting perimeter."
+      },
+      {
+        "finding_id": "RAF-PRIVAC-001",
+        "position": "CHALLENGE",
+        "argument": "The mechanism and limitations are correct, but I prefer P2 over P3 for predictable session closure. Synthetic data reduces confidentiality impact; it does not eliminate the owner's need to close a separate 12-hour bearer session. This remains a priority judgment, not evidence of a permission bypass.",
+        "evidence": [
+          "The same missing logout mechanism is documented in RAF-AUTHEN-001 and RAF-HOSTIN-001.",
+          "The packet identifies a persistent session independent of warehouse authentication."
+        ],
+        "proposed_change": "Merge into RAF-HOSTIN-001 with P2 recommended and the privacy reviewer's P3 position recorded. Do not require individual server-side revocation infrastructure for the current single-owner scope."
+      },
+      {
+        "finding_id": "RAF-EVALUA-001",
+        "position": "EXTEND",
+        "argument": "The gate-only-cookie negative case is essential: possession of the shared hosting credential proves admission to the demo perimeter, not warehouse identity, role, or team. This review cannot certify warehouse authorization from stubbed handlers.",
+        "evidence": [
+          "The tests replace the actual application with unconditional responses.",
+          "The task explicitly prohibits changes to existing warehouse permissions."
+        ],
+        "proposed_change": "Retain P1. In integration acceptance, exercise a protected warehouse operation with only the gate cookie and confirm denial. Using existing synthetic fixtures, confirm that an admitted lower-privilege session still cannot perform an unauthorized operation; request additional scoped evidence if necessary."
+      },
+      {
+        "finding_id": "RAF-REVOCA-001",
+        "position": "AGREE",
+        "argument": "The proposed distinction between server access and downloaded content is defensible. Requiring revocation to erase an offline shell would promise a control the server cannot provide.",
+        "evidence": [
+          "The service worker can satisfy static requests locally.",
+          "The demonstrated expiry and rotation checks concern requests reaching the gate."
+        ],
+        "proposed_change": "Consolidate with RAF-SECURI-001. Specify permitted shell content, prohibit retained operational records under the proposed policy, and verify denial on reconnect without claiming remote deletion of previously downloaded content."
+      },
+      {
+        "finding_id": "RAF-DEPLOY-002",
+        "position": "AGREE",
+        "argument": "This is the strongest consolidated deployment acceptance item because it covers configuration, routing, downstream dispatch, and independent warehouse authorization. Green wrapper tests alone cannot support perimeter approval.",
+        "evidence": [
+          "The generated private entry and configuration are not exercised by the supplied tests.",
+          "The asset stub never exercises the fallback branch.",
+          "Actual application boundaries are absent from the stubbed test execution."
+        ],
+        "proposed_change": "Retain P1 as the canonical integration blocker and merge overlapping findings. Include anonymous HEAD requests, missing secrets, both secret rotations, and enabled-hostname smoke checks. Record an evidence gap rather than a confirmed bypass until execution establishes otherwise."
+      },
+      {
+        "finding_id": "RAF-IPHONE-001",
+        "position": "EXTEND",
+        "argument": "Manual Cookie headers do not demonstrate Safari or installed-PWA cookie lifecycle. The intended device needs verification of both authentication layers, including perimeter lock and warehouse logout as distinct actions.",
+        "evidence": [
+          "The tests manually transfer Set-Cookie into request headers.",
+          "No observed Safari installation, standalone relaunch, or expiry-recovery evidence is supplied."
+        ],
+        "proposed_change": "Retain P2. Record Safari and standalone behavior separately for unlock, warehouse login, relaunch, perimeter lock, expiry, rotation, offline use, and recovery. Do not assume that logout in one browser context clears another context; verify and document the observed scope."
+      }
+    ]
+  },
+  "qa-lead": {
+    "responses": [
+      {
+        "finding_id": "RAF-ARCHIT-001",
+        "position": "EXTEND",
+        "argument": "Unresolved routing blocks iPhone acceptance, but does not prove deployment is impossible. Treat the approved address as a test prerequisite and distinguish local verification from verification on the eventual hostname.",
+        "evidence": [
+          "Supplied evidence identifies workers_dev and preview_urls as disabled and no route in the generated configuration.",
+          "The packet provides no separately managed hostname configuration."
+        ],
+        "proposed_change": "Require a recorded hostname-to-worker mapping and evidence that it meets the no-payment constraint. Run anonymous and authenticated smoke checks on every enabled address after explicitly authorized deployment; keep local artifact checks as the preceding approval gate."
+      },
+      {
+        "finding_id": "RAF-QA-001",
+        "position": "EXTEND",
+        "argument": "Agree with P1 for the missing perimeter integration evidence. Assertions must detect protected content and handler execution, rather than merely accept any non-200 response.",
+        "evidence": [
+          "The supplied tests replace ASSETS and application dispatch with stubs.",
+          "Worker-first routing is configured outside the tested wrapper."
+        ],
+        "proposed_change": "Use the generated configuration and real synthetic assets in a Worker runtime. Assert anonymous GET and HEAD requests cannot reach protected handlers or return protected content, authenticated requests return the expected resource, and each secret rotation independently invalidates the old session. Consolidate overlapping integration findings under RAF-DEPLOY-002."
+      },
+      {
+        "finding_id": "RAF-SECURI-001",
+        "position": "AGREE",
+        "argument": "The distinction between server revocation and retained local content is necessary. Cached shell availability is not evidence of operational-data exposure or a warehouse authorization bypass.",
+        "evidence": [
+          "Supplied public/sw.js evidence describes cache-first static assets and an offline navigation fallback.",
+          "The finding explicitly states that cached operational data has not been established and API caching is excluded."
+        ],
+        "proposed_change": "Define an approved offline-content allowlist. Test a warmed browser profile after expiry and rotation, both offline and after reconnecting. Record retained resources and verify their contents against the allowlist; do not promise remote deletion from disconnected devices."
+      },
+      {
+        "finding_id": "RAF-DEPLOY-001",
+        "position": "ALTERNATIVE",
+        "argument": "This duplicates RAF-ARCHIT-001 and should not create a second routing implementation or test workstream. Preserve its valuable owner-usability criterion within the shared acceptance record.",
+        "evidence": [
+          "Both findings cite the same disabled routes and absence of an established HTTPS hostname."
+        ],
+        "proposed_change": "Merge into RAF-ARCHIT-001. Require one repeatable procedure identifying the approved configuration, entry point and hostname, followed by an iPhone access check. Treat unresolved routing as a blocker to the intended demonstration, not proof of anonymous exposure."
+      },
+      {
+        "finding_id": "RAF-VALIDA-001",
+        "position": "EXTEND",
+        "argument": "The asset-404 branch is a high-value, inexpensive unit-test addition, but it cannot substitute for runtime routing verification. A successful page response must also be distinguished from a login or error page returned with status 200.",
+        "evidence": [
+          "The supplied asset stub always returns a successful response.",
+          "The wrapper depends on asset 404 to dispatch to the application."
+        ],
+        "proposed_change": "Add a focused test asserting application invocation and preservation of request method, URL and body after an asset 404. In the integration test, assert expected page content and asset MIME types. Keep account management and session stores outside this scope."
+      },
+      {
+        "finding_id": "RAF-ARCHIT-002",
+        "position": "EXTEND",
+        "argument": "The missing binding deserves a runtime contract check, but current mobile-screen breakage is conditional. An optimizer request that fails before transformation would not adequately test this finding.",
+        "evidence": [
+          "Supplied configuration evidence includes ASSETS and DB but omits IMAGES.",
+          "The supplied worker evidence calls env.IMAGES.input(body), while actual screen usage is unknown."
+        ],
+        "proposed_change": "Use a supported synthetic image fixture and an authenticated request that reaches transformation. Verify a decodable image and expected content type, not only status. If optimization is intentionally disabled, test the replacement image path and document that decision without implicitly adding paid infrastructure."
+      },
+      {
+        "finding_id": "RAF-ARCHIT-003",
+        "position": "ALTERNATIVE",
+        "argument": "This is the same integration-evidence gap as RAF-QA-001 and RAF-DEPLOY-002. I support P1 for that consolidated pre-deployment gap because perimeter enforcement is the primary objective, while retaining the explicit qualification that no bypass has been demonstrated.",
+        "evidence": [
+          "The finding cites stubbed assets, a separate generated entry and an untested asset-404 branch.",
+          "Its four passing unit tests do not exercise deployment wiring."
+        ],
+        "proposed_change": "Consolidate under RAF-DEPLOY-002 with one runtime test suite. Separate automated artifact acceptance from the iPhone journey, which requires an authorized reachable deployment."
+      },
+      {
+        "finding_id": "RAF-SECURI-002",
+        "position": "EXTEND",
+        "argument": "The downstream cache-policy probe establishes a wrapper behavior, not actual caching of application records. Header assertions alone also cannot demonstrate that service-worker Cache Storage obeys the intended policy.",
+        "evidence": [
+          "The reported synthetic probe passes downstream public caching headers through unchanged.",
+          "Actual application HTML caching was not established.",
+          "The supplied service-worker evidence includes explicit cache-first responses."
+        ],
+        "proposed_change": "Test actual protected HTML and data response headers, browser HTTP caching, and service-worker Cache Storage separately. Include warm-cache navigation and browser-back checks after revocation. Scope acceptance to future retrieval and approved offline content; exclude claims that already displayed or downloaded content can be recalled."
+      },
+      {
+        "finding_id": "RAF-AUTHEN-001",
+        "position": "EXTEND",
+        "argument": "Browser logout is useful, but manually replaying the original cookie is the wrong acceptance test for cookie deletion: a stateless bearer token can remain valid after the browser removes it.",
+        "evidence": [
+          "The supplied implementation issues a persistent 12-hour cookie without a logout branch.",
+          "The recommendation correctly distinguishes browser logout from revocation of a copied token."
+        ],
+        "proposed_change": "Test logout using a browser cookie jar: verify expiry with matching cookie identity, then verify fresh network requests omit the cookie and fail the gate. Separately document copied-token validity until expiry or rotation. Test POST and origin rejection without adding a revocation store."
+      },
+      {
+        "finding_id": "RAF-HOSTIN-001",
+        "position": "ALTERNATIVE",
+        "argument": "Consolidate with RAF-AUTHEN-001. Keep hosting lock and warehouse logout distinct in both wording and tests; this review should not silently change existing warehouse session semantics.",
+        "evidence": [
+          "The supplied probe reports that /_preview/logout falls through without deleting the hosting cookie.",
+          "The packet explicitly preserves existing warehouse permissions."
+        ],
+        "proposed_change": "Use one hosting-session termination acceptance case covering visible action, same-origin POST, cookie removal and subsequent denial. Verify warehouse logout separately rather than assuming that it clears the hosting session. Avoid wording that suggests locking an employee account."
+      },
+      {
+        "finding_id": "RAF-PRIVAC-001",
+        "position": "AGREE",
+        "argument": "I support the defensible P3 minority position for explicit browser logout under the stated single-owner, synthetic-data scope. This usability and residual-access issue is less urgent than proving the deployed perimeter; shared-device use would justify raising its priority.",
+        "evidence": [
+          "The finding establishes persistent hosting access but no real-person data exposure.",
+          "The packet identifies one demo owner and synthetic DEMO data only."
+        ],
+        "proposed_change": "Merge the implementation with RAF-AUTHEN-001 while preserving the priority disagreement. If deferred, record expiry, rotation and site-data clearing limitations in the acceptance notes; do not mark explicit logout as tested or implemented."
+      },
+      {
+        "finding_id": "RAF-EVALUA-001",
+        "position": "EXTEND",
+        "argument": "Independent warehouse authorization is essential, and a denial-only test could pass because the application or database is broken. Pair each relevant negative case with a positive control.",
+        "evidence": [
+          "The supplied wrapper tests bypass actual application boundaries.",
+          "The task requires no change to warehouse permissions."
+        ],
+        "proposed_change": "Use synthetic fixtures for four cases: neither session, warehouse session only, hosting session only, and both sessions with an existing authorized warehouse role. Verify expected denial or success and absence of side effects on denied mutations. Test each missing secret and each secret rotation independently."
+      },
+      {
+        "finding_id": "RAF-REVOCA-001",
+        "position": "EXTEND",
+        "argument": "Agree on revocation limits, but offline failure alone does not prove authentication enforcement: any disconnected request fails regardless of session validity.",
+        "evidence": [
+          "Supplied evidence establishes cached static responses without server contact.",
+          "Existing expiry and rotation tests exercise server requests without a service worker."
+        ],
+        "proposed_change": "Separate offline retained-content checks from online revocation checks. Warm caches, revoke access, inspect offline content, then reconnect and verify server rejection and successful re-entry. Consolidate this matrix with RAF-IPHONE-001 and the cache-policy findings."
+      },
+      {
+        "finding_id": "RAF-DEPLOY-002",
+        "position": "EXTEND",
+        "argument": "Retain this as the primary P1 integration finding. Configuration inspection, unit branch coverage and runtime enforcement are complementary evidence, and should not be counted as interchangeable.",
+        "evidence": [
+          "The supplied tests do not execute preparation or the generated entry.",
+          "The unconditional asset response leaves application fallback untested.",
+          "Existing worker boundaries are absent from wrapper tests."
+        ],
+        "proposed_change": "Generate artifacts in an isolated temporary directory using synthetic secrets and identifiers. Inspect entry and worker-first settings, then execute the artifact with real asset routing and isolated application fixtures. Record commands, artifact revision and results without credentials. Require anonymous denial, authenticated positive controls, fallback dispatch and unchanged warehouse authorization."
+      },
+      {
+        "finding_id": "RAF-IPHONE-001",
+        "position": "EXTEND",
+        "argument": "Actual iPhone Safari and installed-PWA evidence is necessary for the stated goal. Desktop automation cannot establish standalone cookie persistence or re-entry behavior, and deterministic expiry testing should not require waiting 12 hours.",
+        "evidence": [
+          "The supplied tests manually copy cookies into requests.",
+          "The packet provides no observed Safari or installed-PWA lifecycle results."
+        ],
+        "proposed_change": "Record iOS version, Safari versus standalone mode, artifact revision and results for unlock, warehouse login, installation, relaunch, expiry, rotation, offline use and recovery. Use controlled time for automated expiry tests and a clearly identified test-only expiry mechanism for device checks. Never silently shorten production session policy or treat desktop results as iPhone evidence."
+      }
+    ]
+  }
+}

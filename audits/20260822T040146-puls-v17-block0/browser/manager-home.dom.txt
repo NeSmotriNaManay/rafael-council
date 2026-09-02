@@ -1,0 +1,168 @@
+- complementary:
+  - strong: Пульс
+  - generic: Логистика
+  - navigation "Основная навигация":
+    - button "Дашборд склада":
+      - generic: Дашборд склада
+    - button "Справочник":
+      - generic: Справочник
+    - button "Графики":
+      - generic: Графики
+    - button "Профили и роли":
+      - generic: Профили и роли
+    - button "Заявки и история":
+      - generic: Заявки и история
+    - button "Питание":
+      - generic: Питание
+    - button "Отчёты":
+      - generic: Отчёты
+    - button "Аудит":
+      - generic: Аудит
+    - button "Состояние системы":
+      - generic: Состояние системы
+  - strong: Без реальных данных
+  - generic: Безопасный демо-контур
+- banner:
+  - generic: DEMO · ВЫМЫШЛЕННЫЕ ДАННЫЕ
+  - button "Уведомления":
+    - generic: "1"
+  - button "Открыть мой профиль":
+    - generic: РД
+    - strong: Руководитель Демо
+    - generic: Весь склад · серверная сессия
+  - button "Выйти из демо-сессии":
+    - generic: Выйти
+- main:
+  - paragraph: Сводка за 10 августа
+  - heading "Весь склад — в одном ритме" [level=1]
+  - paragraph: График, заявки и питание рассчитаны по живым данным демобазы.
+  - button "Сформировать отчёт":
+    - text: Сформировать отчёт
+  - button "Открыть весь табель":
+    - text: Открыть весь табель
+  - article:
+    - generic: Сотрудники в контуре
+    - strong: "56"
+    - generic: 7 команд · только DEMO
+  - article:
+    - generic: В смене сегодня
+    - strong: "24"
+    - generic: 43% состава с учётом подработок
+  - article:
+    - generic: Питание выдано
+    - strong: "0"
+    - generic: 0% от 20 порций
+  - article:
+    - generic: Ожидают решения
+    - strong: "3"
+    - generic: Заявки по всему складу
+  - article:
+    - paragraph: Фактические операции
+    - heading "Выдачи питания по времени" [level=2]
+    - generic: Данные с сервера
+    - generic "00:00 · 0 выдач"
+    - generic "01:00 · 0 выдач"
+    - generic "02:00 · 0 выдач"
+    - generic "03:00 · 0 выдач"
+    - generic "04:00 · 0 выдач"
+    - generic "05:00 · 0 выдач"
+    - generic "06:00 · 0 выдач"
+    - generic "07:00 · 0 выдач"
+    - generic "08:00 · 0 выдач"
+    - generic "09:00 · 0 выдач"
+    - generic "10:00 · 0 выдач"
+    - generic "11:00 · 0 выдач"
+    - generic "12:00 · 0 выдач"
+    - generic "13:00 · 0 выдач"
+    - generic "14:00 · 0 выдач"
+    - generic "15:00 · 0 выдач"
+    - generic "16:00 · 0 выдач"
+    - generic "17:00 · 0 выдач"
+    - generic "18:00 · 0 выдач"
+    - generic "19:00 · 0 выдач"
+    - generic "20:00 · 0 выдач"
+    - generic "21:00 · 0 выдач"
+    - generic "22:00 · 0 выдач"
+    - generic "23:00 · 0 выдач"
+    - generic: 00:00
+    - generic: 06:00
+    - generic: 12:00
+    - generic: 18:00
+    - generic: 24:00
+  - article:
+    - paragraph: Команды
+    - heading "Статус смен" [level=2]
+    - button "1- 1-я дневная 8 / 8 100%":
+      - generic: 1-
+      - generic: 1-я дневная
+      - strong: 8 / 8
+      - generic: 100%
+    - button "1- 1-я ночная 8 / 8 100%":
+      - generic: 1-
+      - generic: 1-я ночная
+      - strong: 8 / 8
+      - generic: 100%
+    - button "2- 2-я дневная 0 / 8 0%":
+      - generic: 2-
+      - generic: 2-я дневная
+      - strong: 0 / 8
+      - generic: 0%
+    - button "2- 2-я ночная 0 / 8 0%":
+      - generic: 2-
+      - generic: 2-я ночная
+      - strong: 0 / 8
+      - generic: 0%
+    - button "Вх Входящий процесс 0 / 8 0%":
+      - generic: Вх
+      - generic: Входящий процесс
+      - strong: 0 / 8
+      - generic: 0%
+    - button "Ис Исходящий процесс 0 / 8 0%":
+      - generic: Ис
+      - generic: Исходящий процесс
+      - strong: 0 / 8
+      - generic: 0%
+    - button "УТ УТЗ 8 / 8 100%":
+      - generic: УТ
+      - generic: УТЗ
+      - strong: 8 / 8
+      - generic: 100%
+  - article:
+    - paragraph: Питание
+    - heading "Заказ и выдача" [level=2]
+    - button "Подробнее":
+      - text: Подробнее
+    - strong: 0%
+    - generic: выдано
+    - paragraph:
+      - generic: Получено
+      - strong: "0"
+    - paragraph:
+      - generic: Ожидают
+      - strong: "20"
+    - paragraph:
+      - generic: Отказы и повторы
+      - strong: "0"
+  - article:
+    - paragraph: Управленческие решения
+    - heading "Требует внимания" [level=2]
+    - button "Все заявки":
+      - text: Все заявки
+    - paragraph:
+      - strong: Подработка
+      - generic: "Сотрудник Демо 08 · Подработка: Не назначена → Ночная смена · 18.08.2026"
+    - 'button "Подтвердить: Подработка"':
+    - 'button "Отклонить: Подработка"':
+    - paragraph:
+      - strong: Изменение графика
+      - generic: "Сотрудник Демо 15 · Код дня · 17.08.2026: Я → ОВ"
+    - 'button "Подтвердить: Изменение графика"':
+    - 'button "Отклонить: Изменение графика"':
+    - paragraph:
+      - strong: Изменение профиля
+      - generic: "Сотрудник Демо 22 · Должность: Комплектовщик → Старший кладовщик"
+    - 'button "Подтвердить: Изменение профиля"':
+    - 'button "Отклонить: Изменение профиля"':
+- contentinfo:
+  - generic: DEMO · ВЫМЫШЛЕННЫЕ ДАННЫЕ
+  - generic: «Пульс Логистика» · демонстрационный продукт · не является официальной системой

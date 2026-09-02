@@ -1,0 +1,64 @@
+{
+  "record_type": "implementation_qa_followup_not_formal_council_vote",
+  "source_commit": "a6618fe23d258541e6359bf049e0c8a868750ade",
+  "previous_checkpoint": "12c323e09a837ce5e84867b029feaee7c23cd241",
+  "qa_reviewer_scope": "Read-only control-to-test matrix on previous checkpoint; reviewer did not rerun tests and did not assert manual clicking or formal quorum.",
+  "implementation_followup": {
+    "reason": "API/static coverage alone did not prove critical controls persist their intended changes.",
+    "new_suite": "e2e/release-acceptance.spec.ts",
+    "config": "playwright.acceptance.config.ts",
+    "scope": "390x844; separate ephemeral DEMO server per browser; real mutations; no route.fulfill or forced clicks; retries disabled",
+    "local_results": {"chromium": "9/9 PASS", "webkit": "9/9 PASS", "lint": "PASS", "typecheck": "PASS", "unit_integration_static": "59/59 PASS", "build_artifact": "PASS"},
+    "scenarios": [
+      "Dynamic QR opened by employee; real token entered by operator; success then duplicate",
+      "Schedule draft submit; supervisor refresh; approve and reject; persisted calendar after reload",
+      "Two matrix cells code/hours saved; reload; manual hours saved through employee list and reloaded",
+      "Real transfer form; source supervisor has no decision button and receives API403; receiving supervisor approves through UI; employee moves between teams",
+      "Announcement create/edit/archive/restore; employee visibility; mark all notifications read",
+      "Actual SpreadsheetML XLS download; XLSX file input import preview; schedule entries unchanged",
+      "Meal block/unblock with reason and persistence after reload",
+      "Grant/revoke operator role through UI and persistence after reload",
+      "Reset access; old session401; temporary login; forced password; old and temporary passwords401"
+    ],
+    "fixture_limitations": [
+      "Receiving supervisor uses API login because it is absent from the four-role DEMO picker; transfer decision itself uses UI.",
+      "QR token is read from the real response to transfer between test users; this is not a camera or USB scanner test.",
+      "Existing Excel export contract is SpreadsheetML .xls, not XLSX; import contract is XLSX.",
+      "Not every decorative control, physical printer or installed-device PWA lifecycle is tested."
+    ]
+  },
+  "regression": {
+    "kind": "implementation_discovered_mobile_defect",
+    "problem": "Directory editor Save was intercepted by mobile navigation on390x844.",
+    "evidence": "Playwright hit-testing reported nav.mobile-nav subtree intercepts pointer events; content stacking context z2 trapped nested modal z80 below navigation z60.",
+    "fix": "app/globals.css: .content:has(.modal-backdrop) raises open-dialog stacking context to120.",
+    "verification": "Same normal Save click and complete announcement workflow pass in Chromium and WebKit.",
+    "specialist_recheck": "Requested from QA and security agents; both attempts failed due model capacity. No post-fix specialist approval inferred."
+  },
+  "windows_candidate": {
+    "commit": "a6618fe23d258541e6359bf049e0c8a868750ade",
+    "dirty": false,
+    "metadata_tag": "v1.7.0-rc.local",
+    "output_directory": "outputs/puls-package-ab63bd84de234d9d91f388676a76c3ee",
+    "sha256": "47fcae2a5807b21d7e81af117cfc48870de070eec58ec0a13cd714434c4826ce",
+    "bytes": 274918900,
+    "built_at_utc": "2026-08-31T08:09:01.5777216Z",
+    "smoke": "PASS: extracted ZIP with spaces; restricted PATH; foreign HTTP, stale PID, start/readiness/root/repeated start/stop",
+    "published_stable_asset": false
+  },
+  "private_deployment": {
+    "source_commit": "a6618fe23d258541e6359bf049e0c8a868750ade",
+    "version_number": 24,
+    "status": "succeeded",
+    "completed_at_utc": "2026-08-31T08:10:28.113481+00:00",
+    "deployment_id": "appgdep_6a9536e829e881918b48bdab97c7aaf7",
+    "url": "https://puls-logistika.vampal276.chatgpt.site",
+    "access": "owner-only; unchanged",
+    "environment_revision": 1
+  },
+  "github_quality_run": "https://github.com/NeSmotriNaManay/puls-logistika-v0.1/actions/runs/33371492377",
+  "github_quality_at_recording": "build-and-test PASS; e2e in progress; final conclusion recorded separately",
+  "formal_decision_unchanged": "NEEDS_RESEARCH",
+  "remaining_release_gates": ["Explicit owner merge approval", "Formal independent Council gate and post-fix recheck", "Real iPhone acceptance", "Green accepted-SHA CI and immutable release artifacts", "Published asset download verification"],
+  "pilot_gate": "CLOSED: synthetic data only"
+}

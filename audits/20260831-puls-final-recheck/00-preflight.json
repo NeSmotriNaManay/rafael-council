@@ -1,0 +1,34 @@
+{
+  "record_type": "partial_manual_recheck_metadata",
+  "recorded_on": "2026-08-31",
+  "product": "puls-logistika-v0.1",
+  "source_commit": "12c323e09a837ce5e84867b029feaee7c23cd241",
+  "request": "../requests/puls-v17-final-release-review.json",
+  "request_baseline_is_historical": true,
+  "configuration_validation": "PASS: 38 specialists, 1 chairman, 9 councils",
+  "council_unit_tests": "PASS: 7/7",
+  "selected_roles": [
+    "devils-advocate", "simplicity-advocate", "software-architect",
+    "application-security", "iam-specialist", "database-data-engineer",
+    "legal-compliance", "privacy-specialist", "product-manager",
+    "ux-accessibility", "frontend-engineer", "qa-lead",
+    "qa-experience-performance", "operations-release", "cost-controller",
+    "innovation-scout", "ui-design-system"
+  ],
+  "required_quorum_fraction": 0.6,
+  "required_independent_votes": 11,
+  "formal_cli_run": "INCOMPLETE: earlier provider preflight failed with WinError 5",
+  "fallback": {
+    "kind": "native_subagents_with_separate_blind_debate_counterargument_stages",
+    "real_reviewer_processes": 3,
+    "reviewers": ["blind_product_ux", "blind_qa_release", "blind_security_arch"],
+    "multiple_role_positions_are_independent_votes": false,
+    "formal_quorum_verified": false
+  },
+  "limitations": [
+    "This is a recovery/recheck record, not a fabricated complete CLI audit.",
+    "Original blind-stage artifacts are not reproduced or relabelled as fresh independent findings.",
+    "Product/UX final recheck failed because of transport/remote compaction; no approval is inferred.",
+    "Chairman records evidence and dissent; specialist perspectives do not constitute release consensus."
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "run_id": "20260831T181601Z-73262549",
+  "status": "PENDING_IMPLEMENTATION",
+  "checks": [
+    {
+      "finding_id": "RAF-QA-001",
+      "required_reviewers": [
+        "devils-advocate"
+      ],
+      "required_evidence": "Implementation diff plus direct verification evidence for Unit-тесты проверяют функцию шлюза, но не механизм, от которого зависит отсутствие обхода через статические файлы."
+    },
+    {
+      "finding_id": "RAF-SECURI-001",
+      "required_reviewers": [
+        "devils-advocate"
+      ],
+      "required_evidence": "Implementation diff plus direct verification evidence for Отзыв доступа на сервере не закрывает уже сохранённые PWA-ресурсы."
+    },
+    {
+      "finding_id": "RAF-DEPLOY-001",
+      "required_reviewers": [
+        "simplicity-advocate"
+      ],
+      "required_evidence": "Implementation diff plus direct verification evidence for The generated configuration leaves the owner with an unresolved routing step, despite the objective being straightforward iPhone access."
+    },
+    {
+      "finding_id": "RAF-VALIDA-001",
+      "required_reviewers": [
+        "simplicity-advocate"
+      ],
+      "required_evidence": "Implementation diff plus direct verification evidence for Tests validate the custom cookie mechanism but leave the composed application and actual mobile journey unproven."
+    },
+    {
+      "finding_id": "RAF-ARCHIT-003",
+      "required_reviewers": [
+        "software-architect"
+      ],
+      "required_evidence": "Implementation diff plus direct verification evidence for The tests verify the wrapper in isolation but cannot establish that the deployed entry point and static asset routing enforce the perimeter."
+    },
+    {
+      "finding_id": "RAF-SECURI-002",
+      "required_reviewers": [
+        "application-security"
+      ],
+      "required_evidence": "Implementation diff plus direct verification evidence for Authenticated responses do not receive a perimeter cache policy, and the service worker serves cached assets without checking whether perimeter access has expired or been revoked."
+    },
+    {
+      "finding_id": "RAF-EVALUA-001",
+      "required_reviewers": [
+        "ai-safety-specialist"
+      ],
+      "required_evidence": "Implementation diff plus direct verification evidence for The tests exercise the wrapper with stubs, not the generated deployment entry or real application. Passing them cannot establish that every deployed request traverses the gate or that warehouse authorization remains independent."
+    },
+    {
+      "finding_id": "RAF-REVOCA-001",
+      "required_reviewers": [
+        "ai-safety-specialist"
+      ],
+      "required_evidence": "Implementation diff plus direct verification evidence for Previously cached static resources remain available after perimeter-session expiry or secret rotation. The current tests validate server rejection only, leaving the practical limits of revocation unspecified."
+    },
+    {
+      "finding_id": "RAF-DEPLOY-002",
+      "required_reviewers": [
+        "qa-lead"
+      ],
+      "required_evidence": "Implementation diff plus direct verification evidence for The tests exercise the wrapper with stubs, not the generated entry point and deployment configuration. Consequently, passing tests cannot establish that the deployed application is actually behind the gate or that warehouse authentication remains independent."
+    },
+    {
+      "finding_id": "RAF-IPHONE-001",
+      "required_reviewers": [
+        "qa-lead"
+      ],
+      "required_evidence": "Implementation diff plus direct verification evidence for The intended mobile PWA journey has no browser evidence in the supplied tests. Server rejection after expiry or rotation is tested, but previously cached resources can be served without consulting the gate; the expected scope of revocation is unspecified."
+    }
+  ]
+}

@@ -1,0 +1,403 @@
+{
+  "votes": [
+    {
+      "finding_id": "RAF-A11Y-001",
+      "decision": "APPROVED",
+      "confidence": 0.94,
+      "rationale": "Принятое разделение ModalDialog и Popover устраняет чрезмерный focus trap; keyboard E2E даёт проверяемый контракт.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-A11Y-002",
+      "decision": "APPROVED",
+      "confidence": 0.93,
+      "rationale": "Скрытая навигация с tab stops — воспроизводимый дефект; unmount/inert и focus lifecycle проверяются напрямую.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-A11Y-003",
+      "decision": "APPROVED",
+      "confidence": 0.91,
+      "rationale": "Пересмотр сохраняет HID input focus и добавляет однократные announcements, retention и совместный AT/scanner тест.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-ARCH-001",
+      "decision": "APPROVED",
+      "confidence": 0.97,
+      "rationale": "Атомарный domain commit с outbox и fault injection необходим, иначе последующие QA evidence и audit неполны.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-ARCH-002",
+      "decision": "APPROVED",
+      "confidence": 0.98,
+      "rationale": "Физически отдельный pilot artifact и negative deployment test закрывают доказанную DEMO-contamination границу без rewrite.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-ARCH-003",
+      "decision": "APPROVED",
+      "confidence": 0.88,
+      "rationale": "Поддерживаю как условный pilot/upload gate: DEMO запрещает недоверенные файлы, blob/quarantine вводится до первого upload.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-AUDIT-001",
+      "decision": "APPROVED",
+      "confidence": 0.95,
+      "rationale": "Уточнённая последовательность outbox→минимизированная schema→managed append-only sink проверяет полноту без bespoke blockchain.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-BI-001",
+      "decision": "OWNER_DECISION",
+      "confidence": 0.9,
+      "rationale": "Зерно заказа, service day и правила revoked/cancelled являются бизнес-контрактом; QA кодирует их после решения владельца.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-BI-002",
+      "decision": "APPROVED",
+      "confidence": 0.89,
+      "rationale": "Компактный manifest и revision lineage дают тестируемую воспроизводимость без обязательных бессрочных snapshots.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-BI-003",
+      "decision": "APPROVED",
+      "confidence": 0.92,
+      "rationale": "Distinct-person grain, taxonomy owner и null/empty fixtures устраняют неоднозначные KPI.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-BI-004",
+      "decision": "APPROVED",
+      "confidence": 0.94,
+      "rationale": "Инвариант details=totals во всех форматах — ясный и необходимый oracle для overtime.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-DATA-001",
+      "decision": "APPROVED",
+      "confidence": 0.98,
+      "rationale": "Один ledger и отдельный migration job с N-1, interruption и retry tests обязательны до pilot release.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-DATA-002",
+      "decision": "APPROVED",
+      "confidence": 0.97,
+      "rationale": "Повторный GET не должен писать или перетирать overrides; acceptance на zero writes и concurrency достаточен.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-DATA-003",
+      "decision": "APPROVED",
+      "confidence": 0.91,
+      "rationale": "Разделение immutable events и active claim делает cancel/reissue state machine и race tests однозначными.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-DATA-004",
+      "decision": "OWNER_DECISION",
+      "confidence": 0.89,
+      "rationale": "Effective-date, late correction и closed-period policy должен определить владелец до выбора snapshot/as-of модели.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-DATA-005",
+      "decision": "APPROVED",
+      "confidence": 0.96,
+      "rationale": "Silent truncation доказана; полная разрешённая выборка и явный preview cursor поддаются boundary fixtures 301/501.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-FE-001",
+      "decision": "BACKLOG",
+      "confidence": 0.84,
+      "rationale": "Структурный P2 валиден, но широкий refactor не pilot gate; извлекать только затрагиваемые seams с characterization tests.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-PERF-001",
+      "decision": "EXPERIMENT",
+      "confidence": 0.94,
+      "rationale": "Сначала нужен bounded baseline на целевом устройстве/сети; owner-approved workload затем превращает результаты в pilot budgets.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-IAM-001",
+      "decision": "APPROVED",
+      "confidence": 0.95,
+      "rationale": "Issuer+subject/HR mapping, mover-leaver revoke и orphan reconciliation имеют ясные positive/negative acceptance tests.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-IAM-002",
+      "decision": "APPROVED",
+      "confidence": 0.98,
+      "rationale": "Двойная activation ceremony — конкретная race; exactly-one success и отсутствие side effects у loser обязательны.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-IAM-003",
+      "decision": "APPROVED",
+      "confidence": 0.97,
+      "rationale": "Атомарные counters и отдельные edge budgets проверяют локальную гонку и распределённый abuse.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-IAM-004",
+      "decision": "APPROVED",
+      "confidence": 0.97,
+      "rationale": "Logout не может сообщать успех при failed revoke; old-token denial и remote shell clear — необходимые сценарии.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-IAM-005",
+      "decision": "APPROVED",
+      "confidence": 0.94,
+      "rationale": "Counterargument корректно сохраняет mandatory step-up/versioning, вынося недоказанные auth age и dual approval в policy matrix.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-IAM-006",
+      "decision": "APPROVED",
+      "confidence": 0.98,
+      "rationale": "Concurrent grants и revoke имеют детерминированный storage-level oracle: одна active запись и нулевой доступ после revoke.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-LEG-001",
+      "decision": "OWNER_DECISION",
+      "confidence": 0.93,
+      "rationale": "Официальный статус и dispute path требуют HR/Legal/Product решения; до него non-official labels обязательны везде.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-OPS-001",
+      "decision": "APPROVED",
+      "confidence": 0.97,
+      "rationale": "Lost response after commit требует operation-id readback и duplicate-safe retry; offline authorization остаётся запрещённой.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-OPS-002",
+      "decision": "APPROVED",
+      "confidence": 0.97,
+      "rationale": "Только изолированный timed restore с integrity/golden reads закрывает recovery, а не наличие backup-файла.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-OPS-005",
+      "decision": "APPROVED",
+      "confidence": 0.93,
+      "rationale": "DEMO reset нуждается в mode gate, maintenance fence и fault/concurrency tests; это не подменяет DR.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-OPS-003",
+      "decision": "APPROVED",
+      "confidence": 0.94,
+      "rationale": "Минимальные redacted SLIs, alerts и synthetic critical paths достаточны для pilot без полной observability platform.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-OPS-004",
+      "decision": "APPROVED",
+      "confidence": 0.95,
+      "rationale": "Подписанный RACI и timed incident exercise — проверяемая предпосылка ограниченного пилота.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-PRIV-001",
+      "decision": "APPROVED",
+      "confidence": 0.95,
+      "rationale": "Server-side rejection real-like values и privacy scan поддерживают заявленный synthetic-only DEMO.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-PRIV-002",
+      "decision": "NEEDS_RESEARCH",
+      "confidence": 0.87,
+      "rationale": "Юрисдикция, controller/processor и employee-monitoring basis не установлены; real-data ingestion должен ждать утверждённого record.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-PRIV-003",
+      "decision": "APPROVED",
+      "confidence": 0.92,
+      "rationale": "Deny-by-default field projections и wrong-role/wrong-scope snapshots прямо проверяют minimization.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-PRIV-004",
+      "decision": "OWNER_DECISION",
+      "confidence": 0.88,
+      "rationale": "Допустимые named-export purposes и recipients являются owner/legal policy; агрегат остаётся default до решения.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-PRIV-005",
+      "decision": "NEEDS_RESEARCH",
+      "confidence": 0.86,
+      "rationale": "Retention periods, dispute windows и legal holds зависят от неизвестной юрисдикции; нужен dataset research до purge tests.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-PROD-001",
+      "decision": "OWNER_DECISION",
+      "confidence": 0.96,
+      "rationale": "Владелец выбирает честный manual handoff или подтверждённый supplier lifecycle; текущий UI нельзя считать заказом.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-PROD-002",
+      "decision": "APPROVED",
+      "confidence": 0.94,
+      "rationale": "Pilot Charter с baseline, stop thresholds и dated go/no-go предотвращает оценку по впечатлению.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-PROD-003",
+      "decision": "APPROVED",
+      "confidence": 0.98,
+      "rationale": "Единый BusinessClock и scenario descriptor устраняют ложные today/live claims во всех экранах и exports.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-PROD-004",
+      "decision": "OWNER_DECISION",
+      "confidence": 0.96,
+      "rationale": "Authority, effective dates и conflict ownership — истинный operating-model выбор; adapters тестируются только после него.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-PROD-005",
+      "decision": "APPROVED",
+      "confidence": 0.91,
+      "rationale": "После снижения до P2 dependency map полезен как индекс gates, а не дублирующий blocker.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-QA-001",
+      "decision": "OWNER_DECISION",
+      "confidence": 0.98,
+      "rationale": "Сначала нужен contract visible-versus-total и boundary semantics; Clock не должен закреплять произвольное expected count.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-QA-002",
+      "decision": "APPROVED",
+      "confidence": 0.99,
+      "rationale": "Разделение monolithic test гарантирует, что ранний failure не скрывает независимые critical controls.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-QA-003",
+      "decision": "APPROVED",
+      "confidence": 0.99,
+      "rationale": "Regex не доказывает runtime guards; mutation, concurrency и storage-failure tests обязательны для DEC invariants.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-QA-004",
+      "decision": "APPROVED",
+      "confidence": 0.98,
+      "rationale": "Dual gate пропорционален: DEMO smoke+disclosure, pilot — риск-ориентированные UI mutation/denial/recovery journeys.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-QA-005",
+      "decision": "APPROVED",
+      "confidence": 0.98,
+      "rationale": "Machine-checkable trace manifest связывает requirement с exact SHA/artifact, evidence freshness и owned GAP.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-QA-006",
+      "decision": "OWNER_DECISION",
+      "confidence": 0.93,
+      "rationale": "Корпоративная support matrix — policy choice; после неё QA проверяет только утверждённые browsers и реальные devices.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-QA-007",
+      "decision": "APPROVED",
+      "confidence": 0.97,
+      "rationale": "Автоматизированный scan без keyboard/AT/zoom review недостаточен; предложенный evidence pack является pilot gate.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-REL-001",
+      "decision": "APPROVED",
+      "confidence": 0.98,
+      "rationale": "Manifest должен сопровождать exact promoted bytes; protected build-once workflow и rollback rehearsal закрывают challenge.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-SEC-001",
+      "decision": "APPROVED",
+      "confidence": 0.91,
+      "rationale": "Report-only inventory перед enforced CSP и negative header/DAST tests — безопасный incremental pilot gate.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-SIM-001",
+      "decision": "APPROVED",
+      "confidence": 0.96,
+      "rationale": "Единые domain commands плюс DB invariants и route contract tests снижают расхождение meal/QR поведения.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-SIM-002",
+      "decision": "APPROVED",
+      "confidence": 0.91,
+      "rationale": "Ограниченные runtime parsers для critical auth/schedule/meal boundaries ловят drift без тотальной codegen.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-UI-001",
+      "decision": "APPROVED",
+      "confidence": 0.94,
+      "rationale": "Пересмотр верно отделяет P1 critical-flow blockers от P2 typography cleanup и задаёт измеримые contrast/zoom criteria.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-UI-002",
+      "decision": "APPROVED",
+      "confidence": 0.96,
+      "rationale": "Review step, consequence-aware confirmation/undo и duplicate-submit tests снижают ошибку опасных действий.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-UI-003",
+      "decision": "APPROVED",
+      "confidence": 0.84,
+      "rationale": "После обязательного Council Decision механическая token/primitive консолидация тестируема и не требует редизайна.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-UX-001",
+      "decision": "APPROVED",
+      "confidence": 0.98,
+      "rationale": "Unknown transport state нельзя превращать в ноль; endpoint→decision async contracts и retry E2E необходимы.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-UX-002",
+      "decision": "EXPERIMENT",
+      "confidence": 0.91,
+      "rationale": "Состав persistent navigation неизвестен; per-role task study на 360/390/768px — правильная bounded validation.",
+      "blocker": false
+    },
+    {
+      "finding_id": "RAF-UX-003",
+      "decision": "OWNER_DECISION",
+      "confidence": 0.96,
+      "rationale": "Individual versus kiosk work-session contract выбирает владелец; неизменный invariant — запрет scan после Finish до re-entry.",
+      "blocker": false
+    }
+  ]
+}

@@ -1,0 +1,2512 @@
+{
+  "raw_votes": {
+    "simplicity-advocate": {
+      "votes": [
+        {
+          "finding_id": "RAF-ARCHIT-001",
+          "decision": "APPROVED",
+          "confidence": 0.98,
+          "rationale": "An approved, reachable, no-payment HTTPS route is necessary for the objective. Track one routing prerequisite, preserve explicit deployment approval, and distinguish missing readiness evidence from demonstrated exposure.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-QA-001",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Stub tests cannot establish deployed asset protection. Consolidate into RAF-DEPLOY-002 with one generated-artifact suite and smoke checks for every enabled address.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-SECURI-001",
+          "decision": "APPROVED",
+          "confidence": 0.98,
+          "rationale": "The revised recommendation proportionately verifies retained content and revocation limits. Share the warm-cache scenario with RAF-REVOCA-001; permit an inspected synthetic shell without remote-erasure machinery.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-DEPLOY-001",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Accept the author's consolidation into RAF-ARCHIT-001. Preserve the short repeatable deployment procedure without creating a second routing workstream.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-VALIDA-001",
+          "decision": "APPROVED",
+          "confidence": 0.98,
+          "rationale": "Fallback coverage and a bounded iPhone journey directly support the objective. Include them in shared integration and device checks; exclude broader IAM infrastructure.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-ARCHIT-002",
+          "decision": "NEEDS_RESEARCH",
+          "confidence": 0.97,
+          "rationale": "The missing binding is established, but required-screen impact remains unknown. Follow the author's revision: observe required image requests before adding infrastructure or disabling needed behavior; defer unused optimization.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-ARCHIT-003",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Accept the revised P1 assurance requirement under RAF-DEPLOY-002. Reuse one runtime suite and separate local artifact acceptance from authorized deployment and device acceptance.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-SECURI-002",
+          "decision": "APPROVED",
+          "confidence": 0.95,
+          "rationale": "An explicit protected-HTML/data cache policy is justified. Verify actual responses and service-worker storage separately, preserve approved shell caching, and avoid claiming headers erase prior downloads.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-AUTHEN-001",
+          "decision": "BACKLOG",
+          "confidence": 0.98,
+          "rationale": "Accept the author's P3 nonblocking deferral for an owner-controlled synthetic DEMO. Consolidate logout work, document residual access and site-data clearing, and avoid individual revocation storage.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-HOSTIN-001",
+          "decision": "BACKLOG",
+          "confidence": 0.97,
+          "rationale": "The author's revised P3 priority is proportionate. One clearly labeled browser-level hosting exit suffices; preserve warehouse-session semantics and document copied-token and cache limitations.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-PRIVAC-001",
+          "decision": "BACKLOG",
+          "confidence": 0.96,
+          "rationale": "Support consolidation but retain P3 despite the author's acceptance of P2. No shared-device requirement or sensitive-data exposure is established; prioritize perimeter verification over immediate logout implementation.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-EVALUA-001",
+          "decision": "APPROVED",
+          "confidence": 0.98,
+          "rationale": "Verify independent warehouse authorization, missing-secret failure and each secret rotation within RAF-DEPLOY-002. Use representative positive and negative controls with side-effect assertions, without duplicating the entire permissions suite.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-REVOCA-001",
+          "decision": "APPROVED",
+          "confidence": 0.98,
+          "rationale": "Use this as the shared revocation-scope record. Inspect application-managed caches, distinguish offline retention from online rejection, and verify reconnect recovery without promising recall of downloaded content.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-DEPLOY-002",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Canonical P1 integration prerequisite: exercise generated wiring, real asset routing, anonymous GET/HEAD denial, authenticated fallback and unchanged warehouse authority. One bounded suite should satisfy overlapping findings.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-IPHONE-001",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Accept the revised bounded owner-device journey after explicitly authorized deployment. Share lifecycle and cache evidence; add service-worker automation only for an observed defect or cache-policy change.",
+          "blocker": false
+        }
+      ]
+    },
+    "application-security": {
+      "votes": [
+        {
+          "finding_id": "RAF-ARCHIT-001",
+          "decision": "OWNER_DECISION",
+          "confidence": 0.98,
+          "rationale": "An approved, no-payment HTTPS route remains unresolved. The owner must authorize exposure and identify every enabled address targeting the gated artifact. Disabled routing is not an authentication vulnerability.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-QA-001",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Stub tests cannot verify worker-first asset enforcement. Consolidate into RAF-DEPLOY-002 with real-resource GET/HEAD checks and smoke tests for every authorized hostname; no bypass is established.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-SECURI-001",
+          "decision": "APPROVED",
+          "confidence": 0.98,
+          "rationale": "Accept the author's narrowed recommendation: inspect retained content and test warm-cache revocation and reconnection. Permit an approved synthetic shell; do not promise remote erasure or infer operational-data exposure.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-DEPLOY-001",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Accept the author's consolidation into RAF-ARCHIT-001. Preserve the repeatable deployment procedure and explicit routing approval without counting another defect.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-VALIDA-001",
+          "decision": "APPROVED",
+          "confidence": 0.98,
+          "rationale": "Asset-404 dispatch and the mobile journey remain untested. Share runtime fallback coverage with RAF-DEPLOY-002 and device acceptance with RAF-IPHONE-001; broader IAM infrastructure is unnecessary.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-ARCHIT-002",
+          "decision": "NEEDS_RESEARCH",
+          "confidence": 0.97,
+          "rationale": "The binding mismatch is supported, but required-screen impact is unknown. Follow the author's revision: establish optimizer usage before choosing a gated static alternative or verified no-payment binding.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-ARCHIT-003",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Accept the author's consolidation into the P1 integration prerequisite RAF-DEPLOY-002. Local artifact verification and subsequent authorized deployment checks provide distinct evidence; neither proves the other.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-SECURI-002",
+          "decision": "APPROVED",
+          "confidence": 0.97,
+          "rationale": "Define and enforce non-storage of protected HTML/data separately from permitted service-worker shell caching. The synthetic probe proves policy passthrough, not actual disclosure; test actual responses and warmed caches without claiming retroactive erasure.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-AUTHEN-001",
+          "decision": "BACKLOG",
+          "confidence": 0.98,
+          "rationale": "Accept the author's revised P3, nonblocking deferral for an owner-controlled device. Consolidate logout work, document residual access and site-data clearing, and distinguish browser cookie deletion from copied-token revocation.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-HOSTIN-001",
+          "decision": "BACKLOG",
+          "confidence": 0.98,
+          "rationale": "Accept the IAM author's revised P3. Share one authenticated same-origin POST exit task with the other logout findings; preserve warehouse-session semantics and reject GET/cross-origin logout.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-PRIVAC-001",
+          "decision": "BACKLOG",
+          "confidence": 0.96,
+          "rationale": "The missing logout is real, but P3 remains proportionate to the demonstrated single-owner synthetic-data scope. Preserve the author's P2 consolidation preference as dissent; no disclosure or warehouse bypass warrants escalation.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-EVALUA-001",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Consolidate with RAF-DEPLOY-002. Require independent warehouse-authorization checks, authorized positive controls, denied-mutation side-effect assertions, and independent missing-secret and rotation cases.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-REVOCA-001",
+          "decision": "APPROVED",
+          "confidence": 0.98,
+          "rationale": "Approve scoped revocation acceptance: inspect application-managed offline content, verify online denial after revocation, and test re-entry. Offline request failure alone proves neither authentication enforcement nor deletion.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-DEPLOY-002",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Canonical P1 security-assurance blocker: the supplied tests omit the generated entry, real asset routing, and warehouse authorization. Require composed-runtime enforcement evidence before exposure, then authorized-hostname smoke checks. This veto concerns an evidenced validation gap, not a demonstrated exploit.",
+          "blocker": true
+        },
+        {
+          "finding_id": "RAF-IPHONE-001",
+          "decision": "APPROVED",
+          "confidence": 0.98,
+          "rationale": "Accept the author's bounded device-first revision. Define offline policy before authorization, then record Safari and installed-PWA lifecycle acceptance on the authorized deployment. Add focused regression automation only for observed defects or cache-policy changes.",
+          "blocker": false
+        }
+      ]
+    },
+    "devils-advocate": {
+      "votes": [
+        {
+          "finding_id": "RAF-ARCHIT-001",
+          "decision": "APPROVED",
+          "confidence": 0.98,
+          "rationale": "An approved, verified no-payment HTTPS route is necessary for iPhone testing. Disabled routes are safe preparation, not evidence of exposure. Require gated-entry mapping and checks of every enabled alias.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-QA-001",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Stub tests cannot establish deployed asset protection. Consolidate under RAF-DEPLOY-002, testing real routing, downstream non-dispatch and protected-content absence rather than status codes alone.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-SECURI-001",
+          "decision": "APPROVED",
+          "confidence": 0.98,
+          "rationale": "The revised recommendation appropriately requires cache inspection and warm-cache acceptance without claiming operational-data exposure or enforceable remote erasure. Permit only the documented, verified synthetic shell.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-DEPLOY-001",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Accept the author's consolidation into RAF-ARCHIT-001. Preserve the repeatable deployment procedure and explicit routing approval; do not count this as an independent defect.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-VALIDA-001",
+          "decision": "APPROVED",
+          "confidence": 0.98,
+          "rationale": "Fallback and mobile recovery lack evidence. Include an actual application-route positive control in the shared integration suite and reuse the bounded iPhone journey without expanding IAM scope.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-ARCHIT-002",
+          "decision": "NEEDS_RESEARCH",
+          "confidence": 0.97,
+          "rationale": "The binding mismatch is concrete, but required-screen impact remains unestablished. Follow the revised recommendation: observe image usage before adding infrastructure or disabling behavior, and verify any solution meets the no-payment constraint.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-ARCHIT-003",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Accept consolidation into RAF-DEPLOY-002 as a P1 readiness evidence gap, not a proven bypass. Separate local artifact verification from authorized deployment and subsequent device acceptance.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-SECURI-002",
+          "decision": "APPROVED",
+          "confidence": 0.96,
+          "rationale": "Protected HTML and data need an explicit non-storage contract. Verify actual response policies and service-worker storage independently; the synthetic probe does not prove real disclosure, and headers cannot erase existing downloads.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-AUTHEN-001",
+          "decision": "BACKLOG",
+          "confidence": 0.98,
+          "rationale": "Accept the author's P3 revision for an owner-controlled synthetic DEMO. Consolidate logout work, document residual access and manual clearing now, and avoid session stores or claims that cookie deletion revokes copied tokens.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-HOSTIN-001",
+          "decision": "BACKLOG",
+          "confidence": 0.97,
+          "rationale": "The author now supports P3, which fits the demonstrated scope. Preserve clear hosting-exit wording, authenticated same-origin POST and browser-cookie tests in the consolidated logout task; warehouse semantics must remain unchanged.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-PRIVAC-001",
+          "decision": "BACKLOG",
+          "confidence": 0.96,
+          "rationale": "Consolidation is appropriate, but the proposed P2 elevation adds no evidence of shared-device use or sensitive exposure. Retain P3 and distinguish browser logout, copied-token revocation and cache retention.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-EVALUA-001",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Warehouse authorization independence is untested by the wrapper suite. Consolidate under RAF-DEPLOY-002 with positive controls, denied-mutation side-effect checks, each missing secret and independent secret rotations.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-REVOCA-001",
+          "decision": "APPROVED",
+          "confidence": 0.98,
+          "rationale": "Approve the narrowed revocation contract and consolidate overlapping offline findings. Inspect application-managed caches separately from online rejection, then verify reconnection and re-entry; do not promise recall of downloaded content.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-DEPLOY-002",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Use this as the canonical P1 integration prerequisite. Execute the generated artifact with real routing, anonymous GET/HEAD denial, authenticated positive controls, fallback and unchanged warehouse authorization. Tie authorized endpoint smoke results to the tested artifact.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-IPHONE-001",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Accept the revised bounded device journey after explicit deployment authorization. Safari and installed-PWA lifecycle evidence is essential to the objective; add targeted service-worker automation only for observed defects or policy changes.",
+          "blocker": false
+        }
+      ]
+    },
+    "software-architect": {
+      "votes": [
+        {
+          "finding_id": "RAF-ARCHIT-001",
+          "decision": "APPROVED",
+          "confidence": 0.98,
+          "rationale": "P1 deployment-readiness prerequisite within architecture/integration authority: no approved reachable route is established. Require an approved no-payment hostname-to-gated-entry mapping. Disabled routes are safe preparation, not evidence of exposure.",
+          "blocker": true
+        },
+        {
+          "finding_id": "RAF-QA-001",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "The supplied tests do not verify deployment routing, which enforces the perimeter. Consolidate this P1 assurance gap under RAF-DEPLOY-002; do not count it as a separate blocker or demonstrated bypass.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-SECURI-001",
+          "decision": "APPROVED",
+          "confidence": 0.98,
+          "rationale": "Accept the revised scope: inspect application-managed caches and test warm-cache revocation and reconnection. A verified synthetic offline shell is permissible; server revocation cannot guarantee erasure of downloaded content.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-DEPLOY-001",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Accept the author's consolidation into RAF-ARCHIT-001. Preserve the repeatable deployment procedure and no-payment acceptance criteria without creating another routing workstream.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-VALIDA-001",
+          "decision": "APPROVED",
+          "confidence": 0.98,
+          "rationale": "Verify asset-404 fallback with both a focused test and actual runtime application navigation. Share integration and device evidence with the canonical findings; broader IAM infrastructure is unnecessary.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-ARCHIT-002",
+          "decision": "NEEDS_RESEARCH",
+          "confidence": 0.97,
+          "rationale": "The binding mismatch is supported, but required-screen impact remains unestablished. Observe required image requests before choosing a static fallback or verified no-payment binding; document and defer unused optimization.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-ARCHIT-003",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Accept the author's revised P1 integration classification and consolidation under RAF-DEPLOY-002. Local artifact verification must precede authorized exposure; deployed smoke checks and iPhone acceptance follow.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-SECURI-002",
+          "decision": "APPROVED",
+          "confidence": 0.97,
+          "rationale": "Define and enforce separate policies for protected HTML/data and permitted static shell assets. Verify HTTP caching and Cache Storage independently. The synthetic probe establishes policy passthrough, not actual record disclosure or remotely reversible caching.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-AUTHEN-001",
+          "decision": "BACKLOG",
+          "confidence": 0.98,
+          "rationale": "Accept the author's P3 revision for an owner-controlled synthetic DEMO. Consolidate browser-local logout into one small same-origin POST task; document residual access and site-data clearing without adding revocation storage.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-HOSTIN-001",
+          "decision": "BACKLOG",
+          "confidence": 0.98,
+          "rationale": "Accept the author's revised P3 priority. Preserve explicit separation of hosting exit and warehouse logout, matching host-only cookie deletion, cross-origin rejection, and copied-token limitations in the consolidated task.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-PRIVAC-001",
+          "decision": "BACKLOG",
+          "confidence": 0.96,
+          "rationale": "The omission is established, but P3 remains proportionate despite the author's acceptance of P2 consolidation. Shared-device use and sensitive-data exposure are unestablished; preserve this priority dissent and consolidate implementation.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-EVALUA-001",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Include independent warehouse authorization, missing-secret failure, and separate secret rotations in RAF-DEPLOY-002. Pair denied mutations with authorized positive controls and verify absence of side effects. This is the same P1 integration blocker.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-REVOCA-001",
+          "decision": "APPROVED",
+          "confidence": 0.98,
+          "rationale": "Consolidate offline revocation coverage with RAF-SECURI-001. Inspect retained application-managed content, distinguish offline availability from online authentication enforcement, and verify reconnect recovery without promising remote erasure.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-DEPLOY-002",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Canonical evidence-backed P1 integration blocker within my veto authority: the generated entry, real asset routing, fallback, and warehouse boundaries are outside demonstrated tests. Require runtime negative and positive controls tied to the deployment artifact, then authorized hostname smoke checks. No bypass is claimed.",
+          "blocker": true
+        },
+        {
+          "finding_id": "RAF-IPHONE-001",
+          "decision": "APPROVED",
+          "confidence": 0.98,
+          "rationale": "Accept the revised bounded device journey after explicit deployment authorization. Verify Safari and standalone lifecycle, approved offline content, and expiry recovery without automatic mutation replay. Add SW regression tests only for policy changes or observed defects.",
+          "blocker": false
+        }
+      ]
+    },
+    "privacy-specialist": {
+      "votes": [
+        {
+          "finding_id": "RAF-ARCHIT-001",
+          "decision": "OWNER_DECISION",
+          "confidence": 0.97,
+          "rationale": "An explicitly approved, no-payment hostname-to-gated-entry mapping remains unresolved. Keep routes disabled pending approval; this is readiness uncertainty, not demonstrated personal-data exposure.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-QA-001",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "The integration assurance gap is supported. Consolidate under RAF-DEPLOY-002; use synthetic secrets and retain sanitized results without cookies or access-form values.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-SECURI-001",
+          "decision": "APPROVED",
+          "confidence": 0.98,
+          "rationale": "Approve the revised cache inspection and warm-cache scenario. Permit a verified synthetic shell; retained downloads do not establish personal-data disclosure or support guaranteed remote erasure.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-DEPLOY-001",
+          "decision": "APPROVED",
+          "confidence": 0.98,
+          "rationale": "Accept the author's consolidation into RAF-ARCHIT-001. Preserve the repeatable procedure and explicit routing approval without counting another independent defect.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-VALIDA-001",
+          "decision": "APPROVED",
+          "confidence": 0.97,
+          "rationale": "Fallback and bounded mobile checks address demonstrated coverage gaps. Share integration evidence and avoid unnecessary identity collection, accounts or session infrastructure.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-ARCHIT-002",
+          "decision": "NEEDS_RESEARCH",
+          "confidence": 0.97,
+          "rationale": "The binding mismatch is supported, but required journey usage remains unknown. Observe image requests before remediation; do not introduce paid infrastructure or another processing service implicitly.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-ARCHIT-003",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Accept consolidation into RAF-DEPLOY-002. Local artifact verification must precede authorized exposure; device acceptance follows that authorization. No bypass is demonstrated.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-SECURI-002",
+          "decision": "APPROVED",
+          "confidence": 0.97,
+          "rationale": "Protected HTML and data need an explicit no-store policy and separate service-worker storage controls. Verify actual retained content; headers neither erase existing copies nor prove a disclosure occurred.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-AUTHEN-001",
+          "decision": "BACKLOG",
+          "confidence": 0.97,
+          "rationale": "Accept the author's revised P3, nonblocking logout task for an owner-controlled synthetic DEMO. Document residual access and site-data clearing; cookie deletion is not copied-token revocation.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-HOSTIN-001",
+          "decision": "BACKLOG",
+          "confidence": 0.97,
+          "rationale": "The author now supports P3. Consolidate browser logout into one same-origin POST action, preserving warehouse sessions and documenting separate Safari/PWA and cache behavior.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-PRIVAC-001",
+          "decision": "BACKLOG",
+          "confidence": 0.98,
+          "rationale": "Retain P3 privacy priority despite the earlier concession to P2 consolidation; security and IAM authors subsequently accepted P3. Missing logout is established, but real personal-data exposure is not.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-EVALUA-001",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Verify independent warehouse authorization, denied-mutation side effects and fail-closed secret handling in the shared integration suite. Retain only minimized synthetic evidence.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-REVOCA-001",
+          "decision": "APPROVED",
+          "confidence": 0.98,
+          "rationale": "Approve application-managed cache inspection and separate online revocation checks. Consolidate overlapping offline findings; explicitly exclude recall of downloaded or already displayed content.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-DEPLOY-002",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Use as the canonical P1 integration readiness item with real routing, positive controls and unchanged warehouse authorization. The evidence does not establish a P0/P1 privacy issue warranting my veto.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-IPHONE-001",
+          "decision": "APPROVED",
+          "confidence": 0.98,
+          "rationale": "Accept the revised bounded device journey after explicit deployment authorization. Verify approved offline content and session recovery; sanitize evidence and add focused automation only where justified.",
+          "blocker": false
+        }
+      ]
+    },
+    "iam-specialist": {
+      "votes": [
+        {
+          "finding_id": "RAF-ARCHIT-001",
+          "decision": "OWNER_DECISION",
+          "confidence": 0.98,
+          "rationale": "An approved, no-payment HTTPS route remains unresolved. The owner must approve exposure and hostname selection; verify every enabled address targets the gated artifact. Missing routing is not an established IAM vulnerability.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-QA-001",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Stub tests cannot establish worker-first perimeter enforcement. Consolidate generated-artifact and enabled-hostname verification under RAF-DEPLOY-002 without counting a second blocker.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-SECURI-001",
+          "decision": "APPROVED",
+          "confidence": 0.98,
+          "rationale": "Accept the revised cache inspection and warm-cache scenario. Permit only a verified synthetic offline shell; server revocation cannot erase downloaded content. Operational-record exposure remains unproven.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-DEPLOY-001",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Accept the author's consolidation into RAF-ARCHIT-001. Preserve the repeatable procedure, approved gated hostname and verified no-payment requirement; do not treat this duplicate as another security defect.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-VALIDA-001",
+          "decision": "APPROVED",
+          "confidence": 0.98,
+          "rationale": "Verify real-runtime application fallback and bounded iPhone recovery through the shared acceptance work. Hosting admission must not grant warehouse authority; broader IAM infrastructure is unnecessary.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-ARCHIT-002",
+          "decision": "NEEDS_RESEARCH",
+          "confidence": 0.97,
+          "rationale": "The binding mismatch is supported, but required mobile-image usage is unknown. Establish whether transformation is exercised before selecting a no-payment remedy; any replacement must preserve perimeter protection.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-ARCHIT-003",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Accept the revised consolidation into the P1 artifact-integration finding. Separate local security verification from explicitly authorized hosted and iPhone acceptance; no bypass is demonstrated.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-SECURI-002",
+          "decision": "APPROVED",
+          "confidence": 0.97,
+          "rationale": "Protected HTML and data need an explicit private/no-store contract, with separately controlled service-worker storage and approved shell exceptions. The synthetic probe establishes header passthrough, not actual record disclosure.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-AUTHEN-001",
+          "decision": "BACKLOG",
+          "confidence": 0.98,
+          "rationale": "Accept the author's P3 revision for an owner-controlled synthetic DEMO. Consolidate a small authenticated same-origin POST exit; document residual access and site-data clearing if deferred. Cookie deletion is not copied-token revocation.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-HOSTIN-001",
+          "decision": "BACKLOG",
+          "confidence": 0.98,
+          "rationale": "Accept the revised P3 priority and preserve the evidence of missing hosting-session termination. One clearly labeled browser exit should clear the host-only cookie, reject cross-origin POST and mutating GET, and preserve warehouse-session semantics.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-PRIVAC-001",
+          "decision": "BACKLOG",
+          "confidence": 0.96,
+          "rationale": "Consolidate with the hosting-exit task. Despite the author's acceptance of P2 consolidation, P3 remains proportionate to the established single-owner synthetic scope; shared-device use would warrant reassessment.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-EVALUA-001",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Consolidate under RAF-DEPLOY-002. Require positive controls, gate-only and insufficient-role denials without mutation side effects, missing-secret failure and independent rotation checks. Hosting credentials must confer no warehouse identity or privileges.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-REVOCA-001",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Define revocation as denial of future server access. Inspect application-managed caches for approved shell content, test online rejection separately from offline retention, and verify reconnection without promising remote erasure.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-DEPLOY-002",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Canonical P1 IAM assurance blocker: supplied tests omit the generated entry, actual asset routing and warehouse authorization boundaries. Require composed-runtime enforcement, anonymous GET/HEAD denial, fail-closed secrets and independent warehouse authorization before exposure approval. This is an evidenced verification gap, not a proven bypass.",
+          "blocker": true
+        },
+        {
+          "finding_id": "RAF-IPHONE-001",
+          "decision": "APPROVED",
+          "confidence": 0.98,
+          "rationale": "Accept the revised bounded device journey after explicitly authorized private deployment. Record Safari and standalone session behavior, both authentication layers, expiry, rotation, permitted offline content and recovery; add targeted automation only where justified.",
+          "blocker": false
+        }
+      ]
+    },
+    "qa-lead": {
+      "votes": [
+        {
+          "finding_id": "RAF-ARCHIT-001",
+          "decision": "APPROVED",
+          "confidence": 0.98,
+          "rationale": "An approved, no-payment HTTPS route is an unresolved prerequisite for iPhone acceptance, not a demonstrated vulnerability. Record hostname-to-artifact mapping and test every enabled address after explicit deployment authorization.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-QA-001",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Stub tests cannot establish deployed asset protection. Consolidate under RAF-DEPLOY-002, checking actual routing, protected content, downstream dispatch, authenticated positive controls and independent secret rotations.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-SECURI-001",
+          "decision": "APPROVED",
+          "confidence": 0.98,
+          "rationale": "Accept the author's narrowed recommendation: inspect warmed caches and verify an approved synthetic shell, then reconnect and test server rejection. Retained downloads do not establish operational-data exposure or support remote-erasure guarantees.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-DEPLOY-001",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Accept the author's consolidation into RAF-ARCHIT-001. Preserve the repeatable deployment procedure and no-payment acceptance criteria without counting a second routing defect.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-VALIDA-001",
+          "decision": "APPROVED",
+          "confidence": 0.98,
+          "rationale": "Add focused asset-404 fallback coverage and verify actual application content in the generated runtime. Share integration and iPhone evidence; avoid broader IAM infrastructure.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-ARCHIT-002",
+          "decision": "NEEDS_RESEARCH",
+          "confidence": 0.97,
+          "rationale": "The binding mismatch is supported, but required-screen impact remains unknown. Accept the author's conditional approach: observe journey image requests, exercise a supported fixture if transformation is needed, and verify a no-payment solution before remediation.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-ARCHIT-003",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Accept the revised P1 assurance requirement and consolidation under RAF-DEPLOY-002. Local artifact verification precedes authorized deployment; endpoint and device evidence follow. No bypass is demonstrated.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-SECURI-002",
+          "decision": "APPROVED",
+          "confidence": 0.96,
+          "rationale": "An explicit protected-HTML/data cache policy is warranted. Verify actual response headers, browser caching and Cache Storage separately, preserving approved shell exceptions. The synthetic probe does not prove cached operational exposure.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-AUTHEN-001",
+          "decision": "BACKLOG",
+          "confidence": 0.97,
+          "rationale": "Accept the author's P3 deferral for an owner-controlled synthetic DEMO. Consolidate logout work and document residual access. Future acceptance must use browser cookie removal and fresh requests, not expect copied bearer tokens to become invalid.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-HOSTIN-001",
+          "decision": "BACKLOG",
+          "confidence": 0.97,
+          "rationale": "Accept the author's revised P3 priority and consolidate with the logout task. Require same-origin POST, GET/cross-origin rejection, matching cookie deletion and unchanged warehouse-session behavior when implemented.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-PRIVAC-001",
+          "decision": "BACKLOG",
+          "confidence": 0.96,
+          "rationale": "Consolidation is appropriate, but the author's acceptance of P2 adds no shared-device or sensitive-data evidence. Retain P3 under current scope, document deferral limitations and revisit if device-use assumptions change.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-EVALUA-001",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Merge into RAF-DEPLOY-002. Pair authorization denials with successful controls across neither, either and both sessions; verify denied mutations leave state unchanged. Test each missing secret and rotation independently using synthetic fixtures.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-REVOCA-001",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Separate offline retained-content inspection from online revocation enforcement: disconnected failures cannot prove authentication. Share warm-cache, reconnect and recovery evidence with the cache and iPhone findings; exclude remote-erasure claims.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-DEPLOY-002",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Use as the canonical P1 integration acceptance item. Execute the generated artifact with real asset routing, GET/HEAD denial, positive controls, fallback and independent warehouse authorization. Record artifact identity and sanitized results; passing wrapper tests alone is insufficient.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-IPHONE-001",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Accept the revised bounded device journey after explicit deployment authorization. Record iOS/build, Safari and standalone outcomes for both logins, relaunch, expiry, rotation, offline use and recovery. Add focused SW automation only for observed defects or cache-policy changes.",
+          "blocker": false
+        }
+      ]
+    },
+    "ai-safety-specialist": {
+      "votes": [
+        {
+          "finding_id": "RAF-ARCHIT-001",
+          "decision": "OWNER_DECISION",
+          "confidence": 0.98,
+          "rationale": "An approved, verified no-payment HTTPS route remains unresolved. The owner must authorize the hostname-to-gated-artifact mapping before exposure; disabled routes are not a demonstrated vulnerability.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-QA-001",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Stub tests cannot establish worker-first enforcement. Consolidate under RAF-DEPLOY-002 and verify actual protected content, downstream non-dispatch, GET/HEAD behavior and every enabled hostname.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-SECURI-001",
+          "decision": "APPROVED",
+          "confidence": 0.98,
+          "rationale": "Accept the author's narrowed recommendation: inspect application-managed caches and test offline retention separately from online revocation. Permit an approved synthetic shell; do not promise remote erasure or assert unproven record exposure.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-DEPLOY-001",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Accept the author's consolidation into RAF-ARCHIT-001. Preserve the repeatable deployment procedure and no-payment verification without counting a second independent defect.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-VALIDA-001",
+          "decision": "APPROVED",
+          "confidence": 0.98,
+          "rationale": "Asset-404 fallback and actual application navigation need positive verification. Share coverage with the artifact integration and bounded iPhone checks; broader IAM infrastructure is unjustified.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-ARCHIT-002",
+          "decision": "NEEDS_RESEARCH",
+          "confidence": 0.97,
+          "rationale": "The binding mismatch is supported, but required-screen impact is unknown. Follow the author's revised recommendation to establish optimizer use before adding a verified no-cost dependency or selecting a static alternative.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-ARCHIT-003",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Accept consolidation into RAF-DEPLOY-002 as a P1 readiness evidence gap, not a proven bypass. Separate local artifact verification from authorized deployment and subsequent device acceptance.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-SECURI-002",
+          "decision": "APPROVED",
+          "confidence": 0.97,
+          "rationale": "Define and verify non-cacheable protected HTML/data separately from permitted static-shell caching. The synthetic probe establishes policy passthrough, not actual disclosure; headers cannot erase existing downloaded copies.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-AUTHEN-001",
+          "decision": "BACKLOG",
+          "confidence": 0.97,
+          "rationale": "Accept the author's P3 revision for an owner-controlled synthetic DEMO. Consolidate browser logout work, document residual access and site-data clearing, and escalate if shared-device use becomes required.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-HOSTIN-001",
+          "decision": "BACKLOG",
+          "confidence": 0.97,
+          "rationale": "Accept the author's P3 revision. A clearly labeled authenticated same-origin POST exit improves human control, but must distinguish cookie deletion from warehouse logout, copied-token revocation and cache erasure.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-PRIVAC-001",
+          "decision": "BACKLOG",
+          "confidence": 0.96,
+          "rationale": "Consolidate logout implementation while retaining P3 under the stated threat model. The author's acceptance of P2 consolidation adds no evidence of shared-device use, personal-data exposure or warehouse privilege bypass.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-EVALUA-001",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Require composed-artifact evidence with positive controls, independent authentication boundaries, denied-mutation side-effect checks, missing secrets and separate secret rotations. Consolidate under RAF-DEPLOY-002. This P1 assurance gap does not establish an issue within the explicit ai-safety veto area.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-REVOCA-001",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Scope containment to rejection of future server requests and approved application-managed offline content. Test warmed caches, online rejection and recovery separately; do not imply recall of previously displayed or copied information.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-DEPLOY-002",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Use as the canonical P1 integration task. Exercise the generated configuration and real routing, authenticated positive controls, anonymous non-dispatch and unchanged warehouse permissions. Record artifact identity and sanitized results; no ai-safety veto is warranted.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-IPHONE-001",
+          "decision": "APPROVED",
+          "confidence": 0.98,
+          "rationale": "Accept the revised bounded device journey after explicitly authorized private deployment. Verify Safari and standalone behavior, expiry, rotation, offline recovery and absence of unintended mutation replay. Add SW regression automation only for identified defects or policy changes.",
+          "blocker": false
+        }
+      ]
+    }
+  },
+  "decisions": [
+    {
+      "finding_id": "RAF-ARCHIT-001",
+      "decision": "REJECTED",
+      "quorum_met": true,
+      "participation": 1.0,
+      "scores": {
+        "APPROVED": 3.92,
+        "OWNER_DECISION": 3.91
+      },
+      "valid_vetoes": [
+        "software-architect"
+      ],
+      "invalid_vetoes": [],
+      "dissent": [
+        {
+          "finding_id": "RAF-ARCHIT-001",
+          "agent_id": "devils-advocate",
+          "decision": "APPROVED",
+          "confidence": 0.98,
+          "rationale": "An approved, verified no-payment HTTPS route is necessary for iPhone testing. Disabled routes are safe preparation, not evidence of exposure. Require gated-entry mapping and checks of every enabled alias.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-ARCHIT-001",
+          "agent_id": "simplicity-advocate",
+          "decision": "APPROVED",
+          "confidence": 0.98,
+          "rationale": "An approved, reachable, no-payment HTTPS route is necessary for the objective. Track one routing prerequisite, preserve explicit deployment approval, and distinguish missing readiness evidence from demonstrated exposure.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-ARCHIT-001",
+          "agent_id": "software-architect",
+          "decision": "APPROVED",
+          "confidence": 0.98,
+          "rationale": "P1 deployment-readiness prerequisite within architecture/integration authority: no approved reachable route is established. Require an approved no-payment hostname-to-gated-entry mapping. Disabled routes are safe preparation, not evidence of exposure.",
+          "blocker": true
+        },
+        {
+          "finding_id": "RAF-ARCHIT-001",
+          "agent_id": "application-security",
+          "decision": "OWNER_DECISION",
+          "confidence": 0.98,
+          "rationale": "An approved, no-payment HTTPS route remains unresolved. The owner must authorize exposure and identify every enabled address targeting the gated artifact. Disabled routing is not an authentication vulnerability.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-ARCHIT-001",
+          "agent_id": "iam-specialist",
+          "decision": "OWNER_DECISION",
+          "confidence": 0.98,
+          "rationale": "An approved, no-payment HTTPS route remains unresolved. The owner must approve exposure and hostname selection; verify every enabled address targets the gated artifact. Missing routing is not an established IAM vulnerability.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-ARCHIT-001",
+          "agent_id": "privacy-specialist",
+          "decision": "OWNER_DECISION",
+          "confidence": 0.97,
+          "rationale": "An explicitly approved, no-payment hostname-to-gated-entry mapping remains unresolved. Keep routes disabled pending approval; this is readiness uncertainty, not demonstrated personal-data exposure.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-ARCHIT-001",
+          "agent_id": "ai-safety-specialist",
+          "decision": "OWNER_DECISION",
+          "confidence": 0.98,
+          "rationale": "An approved, verified no-payment HTTPS route remains unresolved. The owner must authorize the hostname-to-gated-artifact mapping before exposure; disabled routes are not a demonstrated vulnerability.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-ARCHIT-001",
+          "agent_id": "qa-lead",
+          "decision": "APPROVED",
+          "confidence": 0.98,
+          "rationale": "An approved, no-payment HTTPS route is an unresolved prerequisite for iPhone acceptance, not a demonstrated vulnerability. Record hostname-to-artifact mapping and test every enabled address after explicit deployment authorization.",
+          "blocker": false
+        }
+      ],
+      "priority_score": 1.6975
+    },
+    {
+      "finding_id": "RAF-QA-001",
+      "decision": "APPROVED",
+      "quorum_met": true,
+      "participation": 1.0,
+      "scores": {
+        "APPROVED": 7.92
+      },
+      "valid_vetoes": [],
+      "invalid_vetoes": [],
+      "dissent": [],
+      "priority_score": 1.782
+    },
+    {
+      "finding_id": "RAF-SECURI-001",
+      "decision": "APPROVED",
+      "quorum_met": true,
+      "participation": 1.0,
+      "scores": {
+        "APPROVED": 7.84
+      },
+      "valid_vetoes": [],
+      "invalid_vetoes": [],
+      "dissent": [],
+      "priority_score": 0.98
+    },
+    {
+      "finding_id": "RAF-DEPLOY-001",
+      "decision": "APPROVED",
+      "quorum_met": true,
+      "participation": 1.0,
+      "scores": {
+        "APPROVED": 7.91
+      },
+      "valid_vetoes": [],
+      "invalid_vetoes": [],
+      "dissent": [],
+      "priority_score": 1.6625
+    },
+    {
+      "finding_id": "RAF-VALIDA-001",
+      "decision": "APPROVED",
+      "quorum_met": true,
+      "participation": 1.0,
+      "scores": {
+        "APPROVED": 7.83
+      },
+      "valid_vetoes": [],
+      "invalid_vetoes": [],
+      "dissent": [],
+      "priority_score": 1.61
+    },
+    {
+      "finding_id": "RAF-ARCHIT-002",
+      "decision": "NEEDS_RESEARCH",
+      "quorum_met": true,
+      "participation": 1.0,
+      "scores": {
+        "NEEDS_RESEARCH": 7.76
+      },
+      "valid_vetoes": [],
+      "invalid_vetoes": [],
+      "dissent": [],
+      "priority_score": 1.2125
+    },
+    {
+      "finding_id": "RAF-ARCHIT-003",
+      "decision": "APPROVED",
+      "quorum_met": true,
+      "participation": 1.0,
+      "scores": {
+        "APPROVED": 7.92
+      },
+      "valid_vetoes": [],
+      "invalid_vetoes": [],
+      "dissent": [],
+      "priority_score": 1.386
+    },
+    {
+      "finding_id": "RAF-SECURI-002",
+      "decision": "APPROVED",
+      "quorum_met": true,
+      "participation": 1.0,
+      "scores": {
+        "APPROVED": 7.72
+      },
+      "valid_vetoes": [],
+      "invalid_vetoes": [],
+      "dissent": [],
+      "priority_score": 0.96
+    },
+    {
+      "finding_id": "RAF-AUTHEN-001",
+      "decision": "BACKLOG",
+      "quorum_met": true,
+      "participation": 1.0,
+      "scores": {
+        "BACKLOG": 7.81
+      },
+      "valid_vetoes": [],
+      "invalid_vetoes": [],
+      "dissent": [],
+      "priority_score": 0.98
+    },
+    {
+      "finding_id": "RAF-HOSTIN-001",
+      "decision": "BACKLOG",
+      "quorum_met": true,
+      "participation": 1.0,
+      "scores": {
+        "BACKLOG": 7.79
+      },
+      "valid_vetoes": [],
+      "invalid_vetoes": [],
+      "dissent": [],
+      "priority_score": 1.28
+    },
+    {
+      "finding_id": "RAF-PRIVAC-001",
+      "decision": "BACKLOG",
+      "quorum_met": true,
+      "participation": 1.0,
+      "scores": {
+        "BACKLOG": 7.7
+      },
+      "valid_vetoes": [],
+      "invalid_vetoes": [],
+      "dissent": [],
+      "priority_score": 1.94
+    },
+    {
+      "finding_id": "RAF-EVALUA-001",
+      "decision": "APPROVED",
+      "quorum_met": true,
+      "participation": 1.0,
+      "scores": {
+        "APPROVED": 7.91
+      },
+      "valid_vetoes": [],
+      "invalid_vetoes": [],
+      "dissent": [],
+      "priority_score": 1.568
+    },
+    {
+      "finding_id": "RAF-REVOCA-001",
+      "decision": "APPROVED",
+      "quorum_met": true,
+      "participation": 1.0,
+      "scores": {
+        "APPROVED": 7.87
+      },
+      "valid_vetoes": [],
+      "invalid_vetoes": [],
+      "dissent": [],
+      "priority_score": 0.97
+    },
+    {
+      "finding_id": "RAF-DEPLOY-002",
+      "decision": "APPROVED",
+      "quorum_met": true,
+      "participation": 1.0,
+      "scores": {
+        "APPROVED": 7.92
+      },
+      "valid_vetoes": [],
+      "invalid_vetoes": [
+        "software-architect",
+        "application-security",
+        "iam-specialist"
+      ],
+      "dissent": [],
+      "priority_score": 1.47
+    },
+    {
+      "finding_id": "RAF-IPHONE-001",
+      "decision": "APPROVED",
+      "quorum_met": true,
+      "participation": 1.0,
+      "scores": {
+        "APPROVED": 7.87
+      },
+      "valid_vetoes": [],
+      "invalid_vetoes": [],
+      "dissent": [],
+      "priority_score": 1.12
+    }
+  ],
+  "findings": [
+    {
+      "id": "RAF-ARCHIT-001",
+      "product": "Puls Logistika",
+      "area": "architecture",
+      "agent": "devils-advocate",
+      "problem": "Подготовленная конфигурация сама по себе не предоставляет адрес для тестирования на iPhone.",
+      "evidence": [
+        "scripts/prepare-cloudflare-private.mjs:19 отключает workers_dev и preview_urls.",
+        "scripts/prepare-cloudflare-private.mjs:14–24 не задаёт routes или custom domain.",
+        "Отсутствующий факт: в разрешённом контексте не указан отдельно настроенный маршрут и способ его получения без дополнительных затрат."
+      ],
+      "impact": "Можно успешно подготовить и загрузить Worker, но не получить доступное владельцу демо.",
+      "risk": "Ручное включение маршрута в последний момент создаёт непроверенную конфигурацию периметра.",
+      "severity": "P1",
+      "recommendation": "До развёртывания определить конкретный HTTPS-адрес и бесплатный для владельца способ подключения. Критерий приёмки: адрес доступен с iPhone, а без ключа страницы, API и статические файлы закрыты. Если маршрут управляется отдельно, представить его конфигурацию как проверяемое свидетельство.",
+      "estimated_effort": "1–3 часа при наличии подходящего адреса",
+      "confidence": 0.97,
+      "impact_score": 4,
+      "risk_score": 3,
+      "cost_score": 2,
+      "complexity_score": 2,
+      "council_votes": [
+        {
+          "finding_id": "RAF-ARCHIT-001",
+          "agent_id": "devils-advocate",
+          "decision": "APPROVED",
+          "confidence": 0.98,
+          "rationale": "An approved, verified no-payment HTTPS route is necessary for iPhone testing. Disabled routes are safe preparation, not evidence of exposure. Require gated-entry mapping and checks of every enabled alias.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-ARCHIT-001",
+          "agent_id": "simplicity-advocate",
+          "decision": "APPROVED",
+          "confidence": 0.98,
+          "rationale": "An approved, reachable, no-payment HTTPS route is necessary for the objective. Track one routing prerequisite, preserve explicit deployment approval, and distinguish missing readiness evidence from demonstrated exposure.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-ARCHIT-001",
+          "agent_id": "software-architect",
+          "decision": "APPROVED",
+          "confidence": 0.98,
+          "rationale": "P1 deployment-readiness prerequisite within architecture/integration authority: no approved reachable route is established. Require an approved no-payment hostname-to-gated-entry mapping. Disabled routes are safe preparation, not evidence of exposure.",
+          "blocker": true
+        },
+        {
+          "finding_id": "RAF-ARCHIT-001",
+          "agent_id": "application-security",
+          "decision": "OWNER_DECISION",
+          "confidence": 0.98,
+          "rationale": "An approved, no-payment HTTPS route remains unresolved. The owner must authorize exposure and identify every enabled address targeting the gated artifact. Disabled routing is not an authentication vulnerability.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-ARCHIT-001",
+          "agent_id": "iam-specialist",
+          "decision": "OWNER_DECISION",
+          "confidence": 0.98,
+          "rationale": "An approved, no-payment HTTPS route remains unresolved. The owner must approve exposure and hostname selection; verify every enabled address targets the gated artifact. Missing routing is not an established IAM vulnerability.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-ARCHIT-001",
+          "agent_id": "privacy-specialist",
+          "decision": "OWNER_DECISION",
+          "confidence": 0.97,
+          "rationale": "An explicitly approved, no-payment hostname-to-gated-entry mapping remains unresolved. Keep routes disabled pending approval; this is readiness uncertainty, not demonstrated personal-data exposure.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-ARCHIT-001",
+          "agent_id": "ai-safety-specialist",
+          "decision": "OWNER_DECISION",
+          "confidence": 0.98,
+          "rationale": "An approved, verified no-payment HTTPS route remains unresolved. The owner must authorize the hostname-to-gated-artifact mapping before exposure; disabled routes are not a demonstrated vulnerability.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-ARCHIT-001",
+          "agent_id": "qa-lead",
+          "decision": "APPROVED",
+          "confidence": 0.98,
+          "rationale": "An approved, no-payment HTTPS route is an unresolved prerequisite for iPhone acceptance, not a demonstrated vulnerability. Record hostname-to-artifact mapping and test every enabled address after explicit deployment authorization.",
+          "blocker": false
+        }
+      ],
+      "decision": "REJECTED",
+      "status": "DECIDED"
+    },
+    {
+      "id": "RAF-QA-001",
+      "product": "Puls Logistika",
+      "area": "qa",
+      "agent": "devils-advocate",
+      "problem": "Unit-тесты проверяют функцию шлюза, но не механизм, от которого зависит отсутствие обхода через статические файлы.",
+      "evidence": [
+        "tests/private-demo-gate.test.mjs:13–15 заменяет ASSETS и приложение заглушками.",
+        "tests/private-demo-gate.test.mjs:26–32 напрямую вызывает worker.fetch.",
+        "scripts/prepare-cloudflare-private.mjs:20 задаёт критически важный run_worker_first.",
+        "deploy/private-demo-gate.mjs:83–84 прямо отмечает риск обхода при asset-first routing."
+      ],
+      "impact": "Зелёные тесты не подтверждают, что опубликованные файлы и приложение действительно проходят через шлюз.",
+      "risk": "Ошибочный entry point, другая конфигурация публикации или альтернативный адрес могут оставить приложение доступным анонимно.",
+      "severity": "P1",
+      "recommendation": "Добавить интеграционную проверку собранного private-entry с фактической конфигурацией и smoke-проверку каждого назначенного адреса. Критерий: без cookie недоступны существующий статический файл, SW, HTML и API; после входа доступны ожидаемые ресурсы; после ротации старый cookie отвергается. Отдельно подтвердить установку, запуск и повторный вход после истечения сессии в PWA на iPhone.",
+      "estimated_effort": "0,5–1 день",
+      "confidence": 0.99,
+      "impact_score": 5,
+      "risk_score": 4,
+      "cost_score": 2,
+      "complexity_score": 3,
+      "council_votes": [
+        {
+          "finding_id": "RAF-QA-001",
+          "agent_id": "devils-advocate",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Stub tests cannot establish deployed asset protection. Consolidate under RAF-DEPLOY-002, testing real routing, downstream non-dispatch and protected-content absence rather than status codes alone.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-QA-001",
+          "agent_id": "simplicity-advocate",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Stub tests cannot establish deployed asset protection. Consolidate into RAF-DEPLOY-002 with one generated-artifact suite and smoke checks for every enabled address.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-QA-001",
+          "agent_id": "software-architect",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "The supplied tests do not verify deployment routing, which enforces the perimeter. Consolidate this P1 assurance gap under RAF-DEPLOY-002; do not count it as a separate blocker or demonstrated bypass.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-QA-001",
+          "agent_id": "application-security",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Stub tests cannot verify worker-first asset enforcement. Consolidate into RAF-DEPLOY-002 with real-resource GET/HEAD checks and smoke tests for every authorized hostname; no bypass is established.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-QA-001",
+          "agent_id": "iam-specialist",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Stub tests cannot establish worker-first perimeter enforcement. Consolidate generated-artifact and enabled-hostname verification under RAF-DEPLOY-002 without counting a second blocker.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-QA-001",
+          "agent_id": "privacy-specialist",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "The integration assurance gap is supported. Consolidate under RAF-DEPLOY-002; use synthetic secrets and retain sanitized results without cookies or access-form values.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-QA-001",
+          "agent_id": "ai-safety-specialist",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Stub tests cannot establish worker-first enforcement. Consolidate under RAF-DEPLOY-002 and verify actual protected content, downstream non-dispatch, GET/HEAD behavior and every enabled hostname.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-QA-001",
+          "agent_id": "qa-lead",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Stub tests cannot establish deployed asset protection. Consolidate under RAF-DEPLOY-002, checking actual routing, protected content, downstream dispatch, authenticated positive controls and independent secret rotations.",
+          "blocker": false
+        }
+      ],
+      "decision": "APPROVED",
+      "status": "DECIDED"
+    },
+    {
+      "id": "RAF-SECURI-001",
+      "product": "Puls Logistika",
+      "area": "security",
+      "agent": "devils-advocate",
+      "problem": "Отзыв доступа на сервере не закрывает уже сохранённые PWA-ресурсы.",
+      "evidence": [
+        "public/sw.js:35–40 возвращает статические файлы из Cache Storage без обращения к шлюзу.",
+        "public/sw.js:30–31 использует сохранённую offline.html при отсутствии сети.",
+        "deploy/private-demo-gate.mjs:78 проверяет срок и ключ только при серверном запросе.",
+        "tests/private-demo-gate.test.mjs:54–57 проверяет ротацию и истечение только прямыми запросами."
+      ],
+      "impact": "После истечения сессии или ротации ключа на ранее авторизованном устройстве сохраняется доступ к кэшированным ресурсам.",
+      "risk": "Владелец может ошибочно считать отзыв cookie полным закрытием демо. Наличие операционных данных в этих ресурсах не установлено; кэширование API в указанном SW исключено.",
+      "severity": "P2",
+      "recommendation": "Явно определить, допускается ли сохранение оболочки демо после отзыва. Проверить содержимое итоговых кэшируемых ресурсов на данные и добавить сценарий «вход → кэширование → отзыв → offline». Если нужен полный локальный выход, предусмотреть очистку кэшей и объяснить ограничения удалённого отзыва на отключённом устройстве.",
+      "estimated_effort": "0,5 дня",
+      "confidence": 0.98,
+      "impact_score": 2,
+      "risk_score": 2,
+      "cost_score": 2,
+      "complexity_score": 2,
+      "council_votes": [
+        {
+          "finding_id": "RAF-SECURI-001",
+          "agent_id": "devils-advocate",
+          "decision": "APPROVED",
+          "confidence": 0.98,
+          "rationale": "The revised recommendation appropriately requires cache inspection and warm-cache acceptance without claiming operational-data exposure or enforceable remote erasure. Permit only the documented, verified synthetic shell.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-SECURI-001",
+          "agent_id": "simplicity-advocate",
+          "decision": "APPROVED",
+          "confidence": 0.98,
+          "rationale": "The revised recommendation proportionately verifies retained content and revocation limits. Share the warm-cache scenario with RAF-REVOCA-001; permit an inspected synthetic shell without remote-erasure machinery.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-SECURI-001",
+          "agent_id": "software-architect",
+          "decision": "APPROVED",
+          "confidence": 0.98,
+          "rationale": "Accept the revised scope: inspect application-managed caches and test warm-cache revocation and reconnection. A verified synthetic offline shell is permissible; server revocation cannot guarantee erasure of downloaded content.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-SECURI-001",
+          "agent_id": "application-security",
+          "decision": "APPROVED",
+          "confidence": 0.98,
+          "rationale": "Accept the author's narrowed recommendation: inspect retained content and test warm-cache revocation and reconnection. Permit an approved synthetic shell; do not promise remote erasure or infer operational-data exposure.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-SECURI-001",
+          "agent_id": "iam-specialist",
+          "decision": "APPROVED",
+          "confidence": 0.98,
+          "rationale": "Accept the revised cache inspection and warm-cache scenario. Permit only a verified synthetic offline shell; server revocation cannot erase downloaded content. Operational-record exposure remains unproven.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-SECURI-001",
+          "agent_id": "privacy-specialist",
+          "decision": "APPROVED",
+          "confidence": 0.98,
+          "rationale": "Approve the revised cache inspection and warm-cache scenario. Permit a verified synthetic shell; retained downloads do not establish personal-data disclosure or support guaranteed remote erasure.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-SECURI-001",
+          "agent_id": "ai-safety-specialist",
+          "decision": "APPROVED",
+          "confidence": 0.98,
+          "rationale": "Accept the author's narrowed recommendation: inspect application-managed caches and test offline retention separately from online revocation. Permit an approved synthetic shell; do not promise remote erasure or assert unproven record exposure.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-SECURI-001",
+          "agent_id": "qa-lead",
+          "decision": "APPROVED",
+          "confidence": 0.98,
+          "rationale": "Accept the author's narrowed recommendation: inspect warmed caches and verify an approved synthetic shell, then reconnect and test server rejection. Retained downloads do not establish operational-data exposure or support remote-erasure guarantees.",
+          "blocker": false
+        }
+      ],
+      "decision": "APPROVED",
+      "status": "DECIDED"
+    },
+    {
+      "id": "RAF-DEPLOY-001",
+      "product": "Puls Logistika",
+      "area": "deployment-workflow",
+      "agent": "simplicity-advocate",
+      "problem": "The generated configuration leaves the owner with an unresolved routing step, despite the objective being straightforward iPhone access.",
+      "evidence": [
+        "scripts/prepare-cloudflare-private.mjs:19 disables workers_dev and preview_urls.",
+        "scripts/prepare-cloudflare-private.mjs:14–24 supplies no route or custom domain.",
+        "Missing fact: the named context does not establish an approved HTTPS hostname or how it will be attached without additional expense."
+      ],
+      "impact": "The owner cannot complete mobile testing using this generated configuration alone and must discover additional deployment steps.",
+      "risk": "Manual troubleshooting can produce configuration drift or accidental use of the ordinary application entry instead of the gated entry.",
+      "severity": "P2",
+      "recommendation": "Choose one approved routing path and provide one short, repeatable deployment procedure. Acceptance criteria: the owner can reach the gated DEMO on iPhone, the route targets private-entry.mjs, anonymous application requests are denied, and no payment method is required. Keep routes disabled until that path is explicitly approved.",
+      "estimated_effort": "Small once hostname availability is established; otherwise unresolved.",
+      "confidence": 0.95,
+      "impact_score": 4,
+      "risk_score": 3,
+      "cost_score": 2,
+      "complexity_score": 2,
+      "council_votes": [
+        {
+          "finding_id": "RAF-DEPLOY-001",
+          "agent_id": "devils-advocate",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Accept the author's consolidation into RAF-ARCHIT-001. Preserve the repeatable deployment procedure and explicit routing approval; do not count this as an independent defect.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-DEPLOY-001",
+          "agent_id": "simplicity-advocate",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Accept the author's consolidation into RAF-ARCHIT-001. Preserve the short repeatable deployment procedure without creating a second routing workstream.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-DEPLOY-001",
+          "agent_id": "software-architect",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Accept the author's consolidation into RAF-ARCHIT-001. Preserve the repeatable deployment procedure and no-payment acceptance criteria without creating another routing workstream.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-DEPLOY-001",
+          "agent_id": "application-security",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Accept the author's consolidation into RAF-ARCHIT-001. Preserve the repeatable deployment procedure and explicit routing approval without counting another defect.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-DEPLOY-001",
+          "agent_id": "iam-specialist",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Accept the author's consolidation into RAF-ARCHIT-001. Preserve the repeatable procedure, approved gated hostname and verified no-payment requirement; do not treat this duplicate as another security defect.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-DEPLOY-001",
+          "agent_id": "privacy-specialist",
+          "decision": "APPROVED",
+          "confidence": 0.98,
+          "rationale": "Accept the author's consolidation into RAF-ARCHIT-001. Preserve the repeatable procedure and explicit routing approval without counting another independent defect.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-DEPLOY-001",
+          "agent_id": "ai-safety-specialist",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Accept the author's consolidation into RAF-ARCHIT-001. Preserve the repeatable deployment procedure and no-payment verification without counting a second independent defect.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-DEPLOY-001",
+          "agent_id": "qa-lead",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Accept the author's consolidation into RAF-ARCHIT-001. Preserve the repeatable deployment procedure and no-payment acceptance criteria without counting a second routing defect.",
+          "blocker": false
+        }
+      ],
+      "decision": "APPROVED",
+      "status": "DECIDED"
+    },
+    {
+      "id": "RAF-VALIDA-001",
+      "product": "Puls Logistika",
+      "area": "validation-scope-and-maintenance",
+      "agent": "simplicity-advocate",
+      "problem": "Tests validate the custom cookie mechanism but leave the composed application and actual mobile journey unproven.",
+      "evidence": [
+        "tests/private-demo-gate.test.mjs:13 mocks every asset lookup as a successful response.",
+        "tests/private-demo-gate.test.mjs:49–50 checks an API and an icon, but not an authenticated page whose asset lookup returns 404.",
+        "deploy/private-demo-gate.mjs:85–89 introduces asset-first routing inside the gate before application dispatch.",
+        "public/sw.js:10–11 installs cached assets; lines 35–40 subsequently serve selected assets from cache.",
+        "All four tests passed under node --test tests/private-demo-gate.test.mjs; no iPhone or generated-entry execution evidence was supplied."
+      ],
+      "impact": "A passing test suite does not yet establish that the owner can open, install, and reopen the PWA through this extra authentication layer.",
+      "risk": "The team may spend time expanding authentication internals while discovering integration problems only during the intended mobile test.",
+      "severity": "P2",
+      "recommendation": "Add an asset-404-to-application test and perform one bounded iPhone smoke journey: unlock, open a warehouse page, install, reopen, and recover after gate expiry. Acceptance criteria: pages reach the application, static assets load, and reauthentication restores usable navigation. Avoid adding session stores, account management, or broader IAM features for this single-owner DEMO.",
+      "estimated_effort": "Half a day, assuming an approved reachable deployment.",
+      "confidence": 0.92,
+      "impact_score": 4,
+      "risk_score": 3,
+      "cost_score": 2,
+      "complexity_score": 2,
+      "council_votes": [
+        {
+          "finding_id": "RAF-VALIDA-001",
+          "agent_id": "devils-advocate",
+          "decision": "APPROVED",
+          "confidence": 0.98,
+          "rationale": "Fallback and mobile recovery lack evidence. Include an actual application-route positive control in the shared integration suite and reuse the bounded iPhone journey without expanding IAM scope.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-VALIDA-001",
+          "agent_id": "simplicity-advocate",
+          "decision": "APPROVED",
+          "confidence": 0.98,
+          "rationale": "Fallback coverage and a bounded iPhone journey directly support the objective. Include them in shared integration and device checks; exclude broader IAM infrastructure.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-VALIDA-001",
+          "agent_id": "software-architect",
+          "decision": "APPROVED",
+          "confidence": 0.98,
+          "rationale": "Verify asset-404 fallback with both a focused test and actual runtime application navigation. Share integration and device evidence with the canonical findings; broader IAM infrastructure is unnecessary.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-VALIDA-001",
+          "agent_id": "application-security",
+          "decision": "APPROVED",
+          "confidence": 0.98,
+          "rationale": "Asset-404 dispatch and the mobile journey remain untested. Share runtime fallback coverage with RAF-DEPLOY-002 and device acceptance with RAF-IPHONE-001; broader IAM infrastructure is unnecessary.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-VALIDA-001",
+          "agent_id": "iam-specialist",
+          "decision": "APPROVED",
+          "confidence": 0.98,
+          "rationale": "Verify real-runtime application fallback and bounded iPhone recovery through the shared acceptance work. Hosting admission must not grant warehouse authority; broader IAM infrastructure is unnecessary.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-VALIDA-001",
+          "agent_id": "privacy-specialist",
+          "decision": "APPROVED",
+          "confidence": 0.97,
+          "rationale": "Fallback and bounded mobile checks address demonstrated coverage gaps. Share integration evidence and avoid unnecessary identity collection, accounts or session infrastructure.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-VALIDA-001",
+          "agent_id": "ai-safety-specialist",
+          "decision": "APPROVED",
+          "confidence": 0.98,
+          "rationale": "Asset-404 fallback and actual application navigation need positive verification. Share coverage with the artifact integration and bounded iPhone checks; broader IAM infrastructure is unjustified.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-VALIDA-001",
+          "agent_id": "qa-lead",
+          "decision": "APPROVED",
+          "confidence": 0.98,
+          "rationale": "Add focused asset-404 fallback coverage and verify actual application content in the generated runtime. Share integration and iPhone evidence; avoid broader IAM infrastructure.",
+          "blocker": false
+        }
+      ],
+      "decision": "APPROVED",
+      "status": "DECIDED"
+    },
+    {
+      "id": "RAF-ARCHIT-002",
+      "product": "Puls Logistika",
+      "area": "architecture-deployment-bindings",
+      "agent": "software-architect",
+      "problem": "The private deployment configuration omits IMAGES, although the application image optimizer requires it.",
+      "evidence": [
+        "scripts/prepare-cloudflare-private.mjs:14–24 constructs a new configuration with ASSETS and DB but no IMAGES binding.",
+        "worker/index.ts:90–95 handles /_vinext/image and calls env.IMAGES.input(body)."
+      ],
+      "impact": "Image requests that reach transformation will fail, potentially breaking mobile screens. Whether current screens request optimized images is not established by the allowed context.",
+      "risk": "The separate hosting configuration can silently diverge from the application's runtime dependencies.",
+      "severity": "P2",
+      "recommendation": "Explicitly reconcile application bindings with the private configuration. Either provide an approved free-compatible image path or disable optimization for this DEMO. Acceptance: an authenticated request for an actual supported image returns an image without an undefined-binding error. Do not add paid infrastructure implicitly.",
+      "estimated_effort": "0.5–1 day",
+      "confidence": 0.97,
+      "impact_score": 2,
+      "risk_score": 3,
+      "cost_score": 2,
+      "complexity_score": 2,
+      "council_votes": [
+        {
+          "finding_id": "RAF-ARCHIT-002",
+          "agent_id": "devils-advocate",
+          "decision": "NEEDS_RESEARCH",
+          "confidence": 0.97,
+          "rationale": "The binding mismatch is concrete, but required-screen impact remains unestablished. Follow the revised recommendation: observe image usage before adding infrastructure or disabling behavior, and verify any solution meets the no-payment constraint.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-ARCHIT-002",
+          "agent_id": "simplicity-advocate",
+          "decision": "NEEDS_RESEARCH",
+          "confidence": 0.97,
+          "rationale": "The missing binding is established, but required-screen impact remains unknown. Follow the author's revision: observe required image requests before adding infrastructure or disabling needed behavior; defer unused optimization.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-ARCHIT-002",
+          "agent_id": "software-architect",
+          "decision": "NEEDS_RESEARCH",
+          "confidence": 0.97,
+          "rationale": "The binding mismatch is supported, but required-screen impact remains unestablished. Observe required image requests before choosing a static fallback or verified no-payment binding; document and defer unused optimization.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-ARCHIT-002",
+          "agent_id": "application-security",
+          "decision": "NEEDS_RESEARCH",
+          "confidence": 0.97,
+          "rationale": "The binding mismatch is supported, but required-screen impact is unknown. Follow the author's revision: establish optimizer usage before choosing a gated static alternative or verified no-payment binding.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-ARCHIT-002",
+          "agent_id": "iam-specialist",
+          "decision": "NEEDS_RESEARCH",
+          "confidence": 0.97,
+          "rationale": "The binding mismatch is supported, but required mobile-image usage is unknown. Establish whether transformation is exercised before selecting a no-payment remedy; any replacement must preserve perimeter protection.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-ARCHIT-002",
+          "agent_id": "privacy-specialist",
+          "decision": "NEEDS_RESEARCH",
+          "confidence": 0.97,
+          "rationale": "The binding mismatch is supported, but required journey usage remains unknown. Observe image requests before remediation; do not introduce paid infrastructure or another processing service implicitly.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-ARCHIT-002",
+          "agent_id": "ai-safety-specialist",
+          "decision": "NEEDS_RESEARCH",
+          "confidence": 0.97,
+          "rationale": "The binding mismatch is supported, but required-screen impact is unknown. Follow the author's revised recommendation to establish optimizer use before adding a verified no-cost dependency or selecting a static alternative.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-ARCHIT-002",
+          "agent_id": "qa-lead",
+          "decision": "NEEDS_RESEARCH",
+          "confidence": 0.97,
+          "rationale": "The binding mismatch is supported, but required-screen impact remains unknown. Accept the author's conditional approach: observe journey image requests, exercise a supported fixture if transformation is needed, and verify a no-payment solution before remediation.",
+          "blocker": false
+        }
+      ],
+      "decision": "NEEDS_RESEARCH",
+      "status": "DECIDED"
+    },
+    {
+      "id": "RAF-ARCHIT-003",
+      "product": "Puls Logistika",
+      "area": "architecture-perimeter-integration-verification",
+      "agent": "software-architect",
+      "problem": "The tests verify the wrapper in isolation but cannot establish that the deployed entry point and static asset routing enforce the perimeter.",
+      "evidence": [
+        "tests/private-demo-gate.test.mjs:13–15 substitutes both ASSETS and the application with trivial responses.",
+        "scripts/prepare-cloudflare-private.mjs:12 generates a separate entry point; lines 16–20 select it and configure worker-first routing.",
+        "deploy/private-demo-gate.mjs:85–89 relies on asset 404 responses to fall through to the application; the tests never exercise that branch.",
+        "node --test tests/private-demo-gate.test.mjs: four tests passed."
+      ],
+      "impact": "The owner could encounter broken application navigation despite passing tests; incorrect deployment wiring could invalidate the claimed anonymous-access boundary.",
+      "risk": "The most consequential guarantee depends on configuration and runtime integration outside the tested boundary. No bypass was demonstrated.",
+      "severity": "P2",
+      "recommendation": "Add a deployment-artifact integration check using the generated private configuration and real asset directory. Acceptance: anonymous HTML, API, manifest and SW requests never return protected content; authenticated assets succeed; missing assets reach the application; key rotation rejects an existing session. Verify expiry and re-entry in an installed iPhone PWA before approving deployment.",
+      "estimated_effort": "1–2 days",
+      "confidence": 0.99,
+      "impact_score": 4,
+      "risk_score": 3,
+      "cost_score": 2,
+      "complexity_score": 3,
+      "council_votes": [
+        {
+          "finding_id": "RAF-ARCHIT-003",
+          "agent_id": "devils-advocate",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Accept consolidation into RAF-DEPLOY-002 as a P1 readiness evidence gap, not a proven bypass. Separate local artifact verification from authorized deployment and subsequent device acceptance.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-ARCHIT-003",
+          "agent_id": "simplicity-advocate",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Accept the revised P1 assurance requirement under RAF-DEPLOY-002. Reuse one runtime suite and separate local artifact acceptance from authorized deployment and device acceptance.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-ARCHIT-003",
+          "agent_id": "software-architect",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Accept the author's revised P1 integration classification and consolidation under RAF-DEPLOY-002. Local artifact verification must precede authorized exposure; deployed smoke checks and iPhone acceptance follow.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-ARCHIT-003",
+          "agent_id": "application-security",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Accept the author's consolidation into the P1 integration prerequisite RAF-DEPLOY-002. Local artifact verification and subsequent authorized deployment checks provide distinct evidence; neither proves the other.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-ARCHIT-003",
+          "agent_id": "iam-specialist",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Accept the revised consolidation into the P1 artifact-integration finding. Separate local security verification from explicitly authorized hosted and iPhone acceptance; no bypass is demonstrated.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-ARCHIT-003",
+          "agent_id": "privacy-specialist",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Accept consolidation into RAF-DEPLOY-002. Local artifact verification must precede authorized exposure; device acceptance follows that authorization. No bypass is demonstrated.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-ARCHIT-003",
+          "agent_id": "ai-safety-specialist",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Accept consolidation into RAF-DEPLOY-002 as a P1 readiness evidence gap, not a proven bypass. Separate local artifact verification from authorized deployment and subsequent device acceptance.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-ARCHIT-003",
+          "agent_id": "qa-lead",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Accept the revised P1 assurance requirement and consolidation under RAF-DEPLOY-002. Local artifact verification precedes authorized deployment; endpoint and device evidence follow. No bypass is demonstrated.",
+          "blocker": false
+        }
+      ],
+      "decision": "APPROVED",
+      "status": "DECIDED"
+    },
+    {
+      "id": "RAF-SECURI-002",
+      "product": "Puls Logistika",
+      "area": "security-cache-boundary",
+      "agent": "application-security",
+      "problem": "Authenticated responses do not receive a perimeter cache policy, and the service worker serves cached assets without checking whether perimeter access has expired or been revoked.",
+      "evidence": [
+        "deploy/private-demo-gate.mjs:85-89 returns asset and application responses unchanged; no-store is applied only to responses created by the gate.",
+        "public/sw.js:35-43 serves cached static resources before making a network request, without checking the perimeter session.",
+        "public/sw.js:30-31 serves the cached offline page on network failure.",
+        "A local synthetic downstream-response probe confirmed that an authenticated HTML response with Cache-Control: public, max-age=3600 passes through unchanged. Actual application HTML caching was not established.",
+        "tests/private-demo-gate.test.mjs:24-32 verifies no-store only on anonymous rejection responses."
+      ],
+      "impact": "Previously admitted browser profiles can continue reading cached assets after access expires or secrets rotate. Protected HTML could also remain readable if downstream responses permit caching. Exposure of operational records through this path is not demonstrated.",
+      "risk": "The server-side session boundary does not consistently govern locally retained content. Relevant especially to the owner's installed iPhone PWA or a shared device.",
+      "severity": "P2",
+      "recommendation": "Apply an explicit private/no-store policy to protected HTML and data responses. Define which static assets may intentionally remain available offline, then align service-worker caching with that policy. Acceptance: browser tests verify expired and rotated sessions cannot retrieve protected pages or records from caches, while documenting any permitted offline shell.",
+      "estimated_effort": "1–2 engineer-days including browser verification",
+      "confidence": 0.96,
+      "impact_score": 2,
+      "risk_score": 2,
+      "cost_score": 2,
+      "complexity_score": 2,
+      "council_votes": [
+        {
+          "finding_id": "RAF-SECURI-002",
+          "agent_id": "devils-advocate",
+          "decision": "APPROVED",
+          "confidence": 0.96,
+          "rationale": "Protected HTML and data need an explicit non-storage contract. Verify actual response policies and service-worker storage independently; the synthetic probe does not prove real disclosure, and headers cannot erase existing downloads.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-SECURI-002",
+          "agent_id": "simplicity-advocate",
+          "decision": "APPROVED",
+          "confidence": 0.95,
+          "rationale": "An explicit protected-HTML/data cache policy is justified. Verify actual responses and service-worker storage separately, preserve approved shell caching, and avoid claiming headers erase prior downloads.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-SECURI-002",
+          "agent_id": "software-architect",
+          "decision": "APPROVED",
+          "confidence": 0.97,
+          "rationale": "Define and enforce separate policies for protected HTML/data and permitted static shell assets. Verify HTTP caching and Cache Storage independently. The synthetic probe establishes policy passthrough, not actual record disclosure or remotely reversible caching.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-SECURI-002",
+          "agent_id": "application-security",
+          "decision": "APPROVED",
+          "confidence": 0.97,
+          "rationale": "Define and enforce non-storage of protected HTML/data separately from permitted service-worker shell caching. The synthetic probe proves policy passthrough, not actual disclosure; test actual responses and warmed caches without claiming retroactive erasure.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-SECURI-002",
+          "agent_id": "iam-specialist",
+          "decision": "APPROVED",
+          "confidence": 0.97,
+          "rationale": "Protected HTML and data need an explicit private/no-store contract, with separately controlled service-worker storage and approved shell exceptions. The synthetic probe establishes header passthrough, not actual record disclosure.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-SECURI-002",
+          "agent_id": "privacy-specialist",
+          "decision": "APPROVED",
+          "confidence": 0.97,
+          "rationale": "Protected HTML and data need an explicit no-store policy and separate service-worker storage controls. Verify actual retained content; headers neither erase existing copies nor prove a disclosure occurred.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-SECURI-002",
+          "agent_id": "ai-safety-specialist",
+          "decision": "APPROVED",
+          "confidence": 0.97,
+          "rationale": "Define and verify non-cacheable protected HTML/data separately from permitted static-shell caching. The synthetic probe establishes policy passthrough, not actual disclosure; headers cannot erase existing downloaded copies.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-SECURI-002",
+          "agent_id": "qa-lead",
+          "decision": "APPROVED",
+          "confidence": 0.96,
+          "rationale": "An explicit protected-HTML/data cache policy is warranted. Verify actual response headers, browser caching and Cache Storage separately, preserving approved shell exceptions. The synthetic probe does not prove cached operational exposure.",
+          "blocker": false
+        }
+      ],
+      "decision": "APPROVED",
+      "status": "DECIDED"
+    },
+    {
+      "id": "RAF-AUTHEN-001",
+      "product": "Puls Logistika",
+      "area": "authentication-session-termination",
+      "agent": "application-security",
+      "problem": "The hosting gate issues a 12-hour bearer session but provides no way to terminate it from the browser.",
+      "evidence": [
+        "deploy/private-demo-gate.mjs:4 sets a 12-hour TTL.",
+        "deploy/private-demo-gate.mjs:56-74 implements only the access form and session issuance.",
+        "deploy/private-demo-gate.mjs:75-89 accepts a valid cookie without a logout or individual revocation branch.",
+        "tests/private-demo-gate.test.mjs:54-57 confirms global secret rotation and expiration invalidate sessions; browser logout is not tested."
+      ],
+      "impact": "After testing, the owner cannot explicitly close perimeter access on the device. Someone using the same unlocked browser profile can retain access until expiration or global secret rotation. Separate warehouse permissions still apply.",
+      "risk": "Session persistence creates an avoidable exposure window on lost, borrowed, or shared devices. Clearing a cookie alone would not revoke an already copied bearer token.",
+      "severity": "P2",
+      "recommendation": "Add a same-origin POST logout endpoint that expires the __Host cookie and a visible perimeter exit control. Document global secret rotation for suspected token theft; add individual revocation only if that threat is in scope. Acceptance: after logout, subsequent network requests to pages, API, and assets fail perimeter authentication.",
+      "estimated_effort": "0.5–1 engineer-day",
+      "confidence": 0.98,
+      "impact_score": 2,
+      "risk_score": 2,
+      "cost_score": 2,
+      "complexity_score": 2,
+      "council_votes": [
+        {
+          "finding_id": "RAF-AUTHEN-001",
+          "agent_id": "devils-advocate",
+          "decision": "BACKLOG",
+          "confidence": 0.98,
+          "rationale": "Accept the author's P3 revision for an owner-controlled synthetic DEMO. Consolidate logout work, document residual access and manual clearing now, and avoid session stores or claims that cookie deletion revokes copied tokens.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-AUTHEN-001",
+          "agent_id": "simplicity-advocate",
+          "decision": "BACKLOG",
+          "confidence": 0.98,
+          "rationale": "Accept the author's P3 nonblocking deferral for an owner-controlled synthetic DEMO. Consolidate logout work, document residual access and site-data clearing, and avoid individual revocation storage.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-AUTHEN-001",
+          "agent_id": "software-architect",
+          "decision": "BACKLOG",
+          "confidence": 0.98,
+          "rationale": "Accept the author's P3 revision for an owner-controlled synthetic DEMO. Consolidate browser-local logout into one small same-origin POST task; document residual access and site-data clearing without adding revocation storage.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-AUTHEN-001",
+          "agent_id": "application-security",
+          "decision": "BACKLOG",
+          "confidence": 0.98,
+          "rationale": "Accept the author's revised P3, nonblocking deferral for an owner-controlled device. Consolidate logout work, document residual access and site-data clearing, and distinguish browser cookie deletion from copied-token revocation.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-AUTHEN-001",
+          "agent_id": "iam-specialist",
+          "decision": "BACKLOG",
+          "confidence": 0.98,
+          "rationale": "Accept the author's P3 revision for an owner-controlled synthetic DEMO. Consolidate a small authenticated same-origin POST exit; document residual access and site-data clearing if deferred. Cookie deletion is not copied-token revocation.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-AUTHEN-001",
+          "agent_id": "privacy-specialist",
+          "decision": "BACKLOG",
+          "confidence": 0.97,
+          "rationale": "Accept the author's revised P3, nonblocking logout task for an owner-controlled synthetic DEMO. Document residual access and site-data clearing; cookie deletion is not copied-token revocation.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-AUTHEN-001",
+          "agent_id": "ai-safety-specialist",
+          "decision": "BACKLOG",
+          "confidence": 0.97,
+          "rationale": "Accept the author's P3 revision for an owner-controlled synthetic DEMO. Consolidate browser logout work, document residual access and site-data clearing, and escalate if shared-device use becomes required.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-AUTHEN-001",
+          "agent_id": "qa-lead",
+          "decision": "BACKLOG",
+          "confidence": 0.97,
+          "rationale": "Accept the author's P3 deferral for an owner-controlled synthetic DEMO. Consolidate logout work and document residual access. Future acceptance must use browser cookie removal and fresh requests, not expect copied bearer tokens to become invalid.",
+          "blocker": false
+        }
+      ],
+      "decision": "BACKLOG",
+      "status": "DECIDED"
+    },
+    {
+      "id": "RAF-HOSTIN-001",
+      "product": "Puls Logistika",
+      "area": "hosting-session-lifecycle",
+      "agent": "iam-specialist",
+      "problem": "The gate issues a 12-hour session but provides no explicit way for the owner to lock the demo again on the device. Warehouse logout cannot be assumed to terminate this separate hosting session.",
+      "evidence": [
+        "deploy/private-demo-gate.mjs:4 sets a 12-hour TTL; line 73 issues the persistent HttpOnly cookie.",
+        "deploy/private-demo-gate.mjs:56-89 handles access and cookie verification but provides no logout or cookie-clearing route.",
+        "An in-memory probe with a synthetic cookie showed /_preview/logout falling through to the application stub without Set-Cookie; the same cookie subsequently accessed /api/readiness.",
+        "tests/private-demo-gate.test.mjs:42-57 tests expiry and global secret rotation, but not explicit logout."
+      ],
+      "impact": "Someone subsequently using the owner's unlocked browser or PWA can retain access through the hosting perimeter until expiry. Warehouse authorization remains a separate boundary; this does not establish a warehouse permission bypass.",
+      "risk": "The owner may believe testing or application logout has closed access while the outer session remains usable.",
+      "severity": "P2",
+      "recommendation": "Add a visible 'Lock demo' action backed by a same-origin POST endpoint that expires the hosting cookie with matching attributes. Acceptance criteria: locking clears browser access, subsequent protected requests are denied, and cross-origin lock requests are rejected. Document that clearing a cookie does not revoke a stolen copy; secret rotation currently provides global revocation. This is the reviewer's recommendation, not Council consensus.",
+      "estimated_effort": "Small: approximately half a day including tests and device verification.",
+      "confidence": 0.96,
+      "impact_score": 2,
+      "risk_score": 2,
+      "cost_score": 1,
+      "complexity_score": 2,
+      "council_votes": [
+        {
+          "finding_id": "RAF-HOSTIN-001",
+          "agent_id": "devils-advocate",
+          "decision": "BACKLOG",
+          "confidence": 0.97,
+          "rationale": "The author now supports P3, which fits the demonstrated scope. Preserve clear hosting-exit wording, authenticated same-origin POST and browser-cookie tests in the consolidated logout task; warehouse semantics must remain unchanged.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-HOSTIN-001",
+          "agent_id": "simplicity-advocate",
+          "decision": "BACKLOG",
+          "confidence": 0.97,
+          "rationale": "The author's revised P3 priority is proportionate. One clearly labeled browser-level hosting exit suffices; preserve warehouse-session semantics and document copied-token and cache limitations.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-HOSTIN-001",
+          "agent_id": "software-architect",
+          "decision": "BACKLOG",
+          "confidence": 0.98,
+          "rationale": "Accept the author's revised P3 priority. Preserve explicit separation of hosting exit and warehouse logout, matching host-only cookie deletion, cross-origin rejection, and copied-token limitations in the consolidated task.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-HOSTIN-001",
+          "agent_id": "application-security",
+          "decision": "BACKLOG",
+          "confidence": 0.98,
+          "rationale": "Accept the IAM author's revised P3. Share one authenticated same-origin POST exit task with the other logout findings; preserve warehouse-session semantics and reject GET/cross-origin logout.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-HOSTIN-001",
+          "agent_id": "iam-specialist",
+          "decision": "BACKLOG",
+          "confidence": 0.98,
+          "rationale": "Accept the revised P3 priority and preserve the evidence of missing hosting-session termination. One clearly labeled browser exit should clear the host-only cookie, reject cross-origin POST and mutating GET, and preserve warehouse-session semantics.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-HOSTIN-001",
+          "agent_id": "privacy-specialist",
+          "decision": "BACKLOG",
+          "confidence": 0.97,
+          "rationale": "The author now supports P3. Consolidate browser logout into one same-origin POST action, preserving warehouse sessions and documenting separate Safari/PWA and cache behavior.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-HOSTIN-001",
+          "agent_id": "ai-safety-specialist",
+          "decision": "BACKLOG",
+          "confidence": 0.97,
+          "rationale": "Accept the author's P3 revision. A clearly labeled authenticated same-origin POST exit improves human control, but must distinguish cookie deletion from warehouse logout, copied-token revocation and cache erasure.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-HOSTIN-001",
+          "agent_id": "qa-lead",
+          "decision": "BACKLOG",
+          "confidence": 0.97,
+          "rationale": "Accept the author's revised P3 priority and consolidate with the logout task. Require same-origin POST, GET/cross-origin rejection, matching cookie deletion and unchanged warehouse-session behavior when implemented.",
+          "blocker": false
+        }
+      ],
+      "decision": "BACKLOG",
+      "status": "DECIDED"
+    },
+    {
+      "id": "RAF-PRIVAC-001",
+      "product": "Puls Logistika",
+      "area": "privacy-session-deletion",
+      "agent": "privacy-specialist",
+      "problem": "The hosting gate provides no explicit way to end its persistent session when the owner finishes testing.",
+      "evidence": [
+        "deploy/private-demo-gate.mjs:4 defines a 12-hour lifetime; line 73 issues a persistent HttpOnly cookie.",
+        "deploy/private-demo-gate.mjs:56–89 provides access and verification handling but no gate logout or cookie deletion.",
+        "tests/private-demo-gate.test.mjs:42–57 verifies expiry and global key rotation, but not user-initiated session termination."
+      ],
+      "impact": "The owner cannot explicitly close the hosting perimeter before handing over the iPhone without clearing site data or rotating secrets. Warehouse authorization remains separate; exposure of real warehouse personal data is not demonstrated.",
+      "risk": "Residual device access lasts beyond the intended testing session. Consequences are limited under the single-owner, synthetic-data constraint.",
+      "severity": "P3",
+      "recommendation": "Add an explicit gate logout that expires the cookie with matching attributes. Acceptance: after logout, subsequent network requests to protected pages, assets and APIs fail gate authentication. Document that browser logout does not revoke copied cookies or erase cached static assets.",
+      "estimated_effort": "Small: approximately half a day including focused tests.",
+      "confidence": 0.97,
+      "impact_score": 2,
+      "risk_score": 2,
+      "cost_score": 1,
+      "complexity_score": 1,
+      "council_votes": [
+        {
+          "finding_id": "RAF-PRIVAC-001",
+          "agent_id": "devils-advocate",
+          "decision": "BACKLOG",
+          "confidence": 0.96,
+          "rationale": "Consolidation is appropriate, but the proposed P2 elevation adds no evidence of shared-device use or sensitive exposure. Retain P3 and distinguish browser logout, copied-token revocation and cache retention.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-PRIVAC-001",
+          "agent_id": "simplicity-advocate",
+          "decision": "BACKLOG",
+          "confidence": 0.96,
+          "rationale": "Support consolidation but retain P3 despite the author's acceptance of P2. No shared-device requirement or sensitive-data exposure is established; prioritize perimeter verification over immediate logout implementation.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-PRIVAC-001",
+          "agent_id": "software-architect",
+          "decision": "BACKLOG",
+          "confidence": 0.96,
+          "rationale": "The omission is established, but P3 remains proportionate despite the author's acceptance of P2 consolidation. Shared-device use and sensitive-data exposure are unestablished; preserve this priority dissent and consolidate implementation.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-PRIVAC-001",
+          "agent_id": "application-security",
+          "decision": "BACKLOG",
+          "confidence": 0.96,
+          "rationale": "The missing logout is real, but P3 remains proportionate to the demonstrated single-owner synthetic-data scope. Preserve the author's P2 consolidation preference as dissent; no disclosure or warehouse bypass warrants escalation.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-PRIVAC-001",
+          "agent_id": "iam-specialist",
+          "decision": "BACKLOG",
+          "confidence": 0.96,
+          "rationale": "Consolidate with the hosting-exit task. Despite the author's acceptance of P2 consolidation, P3 remains proportionate to the established single-owner synthetic scope; shared-device use would warrant reassessment.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-PRIVAC-001",
+          "agent_id": "privacy-specialist",
+          "decision": "BACKLOG",
+          "confidence": 0.98,
+          "rationale": "Retain P3 privacy priority despite the earlier concession to P2 consolidation; security and IAM authors subsequently accepted P3. Missing logout is established, but real personal-data exposure is not.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-PRIVAC-001",
+          "agent_id": "ai-safety-specialist",
+          "decision": "BACKLOG",
+          "confidence": 0.96,
+          "rationale": "Consolidate logout implementation while retaining P3 under the stated threat model. The author's acceptance of P2 consolidation adds no evidence of shared-device use, personal-data exposure or warehouse privilege bypass.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-PRIVAC-001",
+          "agent_id": "qa-lead",
+          "decision": "BACKLOG",
+          "confidence": 0.96,
+          "rationale": "Consolidation is appropriate, but the author's acceptance of P2 adds no shared-device or sensitive-data evidence. Retain P3 under current scope, document deferral limitations and revisit if device-use assumptions change.",
+          "blocker": false
+        }
+      ],
+      "decision": "BACKLOG",
+      "status": "DECIDED"
+    },
+    {
+      "id": "RAF-EVALUA-001",
+      "product": "Puls Logistika",
+      "area": "evaluation-coverage-and-failure-containment",
+      "agent": "ai-safety-specialist",
+      "problem": "The tests exercise the wrapper with stubs, not the generated deployment entry or real application. Passing them cannot establish that every deployed request traverses the gate or that warehouse authorization remains independent.",
+      "evidence": [
+        "tests/private-demo-gate.test.mjs:13–15 replaces assets and the application with unconditional success responses.",
+        "scripts/prepare-cloudflare-private.mjs:12 generates a separate entry point; lines 19–20 configure routing and worker-first assets.",
+        "worker/index.ts:74–83 contains additional application boundaries that the gate tests never execute.",
+        "node --test tests/private-demo-gate.test.mjs: 4 passed, 0 failed."
+      ],
+      "impact": "The owner could approve deployment based on green tests while routing, application authorization, or installed-PWA behavior remains unverified.",
+      "risk": "An integration mistake could defeat the intended perimeter or prevent the mobile demonstration. No deployed bypass was demonstrated.",
+      "severity": "P1",
+      "recommendation": "Before deployment approval, test the generated artifact in a local Worker runtime with real asset routing and application boundaries. Acceptance criteria: anonymous page/API/asset/SW requests are denied; a valid perimeter cookie without warehouse authentication cannot authorize protected operations; missing secrets and both secret rotations fail closed. Record an iPhone Safari and installed-PWA check covering unlock, restart, expiry, and recovery.",
+      "estimated_effort": "1–2 days",
+      "confidence": 0.98,
+      "impact_score": 4,
+      "risk_score": 4,
+      "cost_score": 2,
+      "complexity_score": 3,
+      "council_votes": [
+        {
+          "finding_id": "RAF-EVALUA-001",
+          "agent_id": "devils-advocate",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Warehouse authorization independence is untested by the wrapper suite. Consolidate under RAF-DEPLOY-002 with positive controls, denied-mutation side-effect checks, each missing secret and independent secret rotations.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-EVALUA-001",
+          "agent_id": "simplicity-advocate",
+          "decision": "APPROVED",
+          "confidence": 0.98,
+          "rationale": "Verify independent warehouse authorization, missing-secret failure and each secret rotation within RAF-DEPLOY-002. Use representative positive and negative controls with side-effect assertions, without duplicating the entire permissions suite.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-EVALUA-001",
+          "agent_id": "software-architect",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Include independent warehouse authorization, missing-secret failure, and separate secret rotations in RAF-DEPLOY-002. Pair denied mutations with authorized positive controls and verify absence of side effects. This is the same P1 integration blocker.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-EVALUA-001",
+          "agent_id": "application-security",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Consolidate with RAF-DEPLOY-002. Require independent warehouse-authorization checks, authorized positive controls, denied-mutation side-effect assertions, and independent missing-secret and rotation cases.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-EVALUA-001",
+          "agent_id": "iam-specialist",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Consolidate under RAF-DEPLOY-002. Require positive controls, gate-only and insufficient-role denials without mutation side effects, missing-secret failure and independent rotation checks. Hosting credentials must confer no warehouse identity or privileges.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-EVALUA-001",
+          "agent_id": "privacy-specialist",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Verify independent warehouse authorization, denied-mutation side effects and fail-closed secret handling in the shared integration suite. Retain only minimized synthetic evidence.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-EVALUA-001",
+          "agent_id": "ai-safety-specialist",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Require composed-artifact evidence with positive controls, independent authentication boundaries, denied-mutation side-effect checks, missing secrets and separate secret rotations. Consolidate under RAF-DEPLOY-002. This P1 assurance gap does not establish an issue within the explicit ai-safety veto area.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-EVALUA-001",
+          "agent_id": "qa-lead",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Merge into RAF-DEPLOY-002. Pair authorization denials with successful controls across neither, either and both sessions; verify denied mutations leave state unchanged. Test each missing secret and rotation independently using synthetic fixtures.",
+          "blocker": false
+        }
+      ],
+      "decision": "APPROVED",
+      "status": "DECIDED"
+    },
+    {
+      "id": "RAF-REVOCA-001",
+      "product": "Puls Logistika",
+      "area": "revocation-and-offline-failure-containment",
+      "agent": "ai-safety-specialist",
+      "problem": "Previously cached static resources remain available after perimeter-session expiry or secret rotation. The current tests validate server rejection only, leaving the practical limits of revocation unspecified.",
+      "evidence": [
+        "public/sw.js:10–12 precaches offline assets.",
+        "public/sw.js:30–31 serves cached offline HTML when navigation fails.",
+        "public/sw.js:35–40 serves cached static resources without contacting the gate.",
+        "deploy/private-demo-gate.mjs:78 validates expiry and rotated secrets only for requests reaching the server.",
+        "tests/private-demo-gate.test.mjs:54–57 checks rotation and expiry without a browser cache or service worker."
+      ],
+      "impact": "The owner may interpret revocation as removing all local demo access, while the installed PWA can still display its offline shell and cached assets.",
+      "risk": "Revocation provides narrower containment than an unqualified 'all assets protected' claim. This scope does not show cached API responses or warehouse operational records.",
+      "severity": "P2",
+      "recommendation": "Document that revocation blocks subsequent server access but cannot recall downloaded content. Acceptance criteria: warm-cache tests after expiry and rotation confirm that no operational records or authenticated pages are available offline, protected API calls fail, and reconnecting provides a clear route to unlock again. Restrict caching further if offline shell access is unacceptable.",
+      "estimated_effort": "0.5–1 day",
+      "confidence": 0.97,
+      "impact_score": 2,
+      "risk_score": 2,
+      "cost_score": 2,
+      "complexity_score": 2,
+      "council_votes": [
+        {
+          "finding_id": "RAF-REVOCA-001",
+          "agent_id": "devils-advocate",
+          "decision": "APPROVED",
+          "confidence": 0.98,
+          "rationale": "Approve the narrowed revocation contract and consolidate overlapping offline findings. Inspect application-managed caches separately from online rejection, then verify reconnection and re-entry; do not promise recall of downloaded content.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-REVOCA-001",
+          "agent_id": "simplicity-advocate",
+          "decision": "APPROVED",
+          "confidence": 0.98,
+          "rationale": "Use this as the shared revocation-scope record. Inspect application-managed caches, distinguish offline retention from online rejection, and verify reconnect recovery without promising recall of downloaded content.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-REVOCA-001",
+          "agent_id": "software-architect",
+          "decision": "APPROVED",
+          "confidence": 0.98,
+          "rationale": "Consolidate offline revocation coverage with RAF-SECURI-001. Inspect retained application-managed content, distinguish offline availability from online authentication enforcement, and verify reconnect recovery without promising remote erasure.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-REVOCA-001",
+          "agent_id": "application-security",
+          "decision": "APPROVED",
+          "confidence": 0.98,
+          "rationale": "Approve scoped revocation acceptance: inspect application-managed offline content, verify online denial after revocation, and test re-entry. Offline request failure alone proves neither authentication enforcement nor deletion.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-REVOCA-001",
+          "agent_id": "iam-specialist",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Define revocation as denial of future server access. Inspect application-managed caches for approved shell content, test online rejection separately from offline retention, and verify reconnection without promising remote erasure.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-REVOCA-001",
+          "agent_id": "privacy-specialist",
+          "decision": "APPROVED",
+          "confidence": 0.98,
+          "rationale": "Approve application-managed cache inspection and separate online revocation checks. Consolidate overlapping offline findings; explicitly exclude recall of downloaded or already displayed content.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-REVOCA-001",
+          "agent_id": "ai-safety-specialist",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Scope containment to rejection of future server requests and approved application-managed offline content. Test warmed caches, online rejection and recovery separately; do not imply recall of previously displayed or copied information.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-REVOCA-001",
+          "agent_id": "qa-lead",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Separate offline retained-content inspection from online revocation enforcement: disconnected failures cannot prove authentication. Share warm-cache, reconnect and recovery evidence with the cache and iPhone findings; exclude remote-erasure claims.",
+          "blocker": false
+        }
+      ],
+      "decision": "APPROVED",
+      "status": "DECIDED"
+    },
+    {
+      "id": "RAF-DEPLOY-002",
+      "product": "Puls Logistika",
+      "area": "deployment-integration-and-regression-coverage",
+      "agent": "qa-lead",
+      "problem": "The tests exercise the wrapper with stubs, not the generated entry point and deployment configuration. Consequently, passing tests cannot establish that the deployed application is actually behind the gate or that warehouse authentication remains independent.",
+      "evidence": [
+        "tests/private-demo-gate.test.mjs:13-15 substitutes constant responses for both ASSETS and the application.",
+        "scripts/prepare-cloudflare-private.mjs:10-25 creates a separate entry point and config, including run_worker_first, but the supplied tests never execute or inspect this preparation.",
+        "deploy/private-demo-gate.mjs:85-89 depends on asset 404 fallback to reach application routes; the supplied ASSETS stub always returns 200.",
+        "worker/index.ts:74-88 contains additional runtime and mutation boundaries absent from the wrapper tests.",
+        "Executed node --test tests/private-demo-gate.test.mjs: 4 passed, 0 failed."
+      ],
+      "impact": "The owner could deploy an incorrectly wired perimeter or encounter broken application routes despite green unit tests.",
+      "risk": "False confidence at the deployment boundary; actual exposure is not demonstrated by the reviewed evidence.",
+      "severity": "P1",
+      "recommendation": "Add an isolated generated-artifact integration test using synthetic identifiers and secrets. Acceptance: generated main wraps the actual application; worker-first routing is enabled; anonymous HTML, API, HEAD and static requests never reach protected handlers; authenticated assets resolve and asset 404s reach application routes; a gate cookie alone does not authorize warehouse operations. Retain existing unit tests. No change to warehouse permissions is required.",
+      "estimated_effort": "1–2 days",
+      "confidence": 0.98,
+      "impact_score": 5,
+      "risk_score": 4,
+      "cost_score": 3,
+      "complexity_score": 3,
+      "council_votes": [
+        {
+          "finding_id": "RAF-DEPLOY-002",
+          "agent_id": "devils-advocate",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Use this as the canonical P1 integration prerequisite. Execute the generated artifact with real routing, anonymous GET/HEAD denial, authenticated positive controls, fallback and unchanged warehouse authorization. Tie authorized endpoint smoke results to the tested artifact.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-DEPLOY-002",
+          "agent_id": "simplicity-advocate",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Canonical P1 integration prerequisite: exercise generated wiring, real asset routing, anonymous GET/HEAD denial, authenticated fallback and unchanged warehouse authority. One bounded suite should satisfy overlapping findings.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-DEPLOY-002",
+          "agent_id": "software-architect",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Canonical evidence-backed P1 integration blocker within my veto authority: the generated entry, real asset routing, fallback, and warehouse boundaries are outside demonstrated tests. Require runtime negative and positive controls tied to the deployment artifact, then authorized hostname smoke checks. No bypass is claimed.",
+          "blocker": true
+        },
+        {
+          "finding_id": "RAF-DEPLOY-002",
+          "agent_id": "application-security",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Canonical P1 security-assurance blocker: the supplied tests omit the generated entry, real asset routing, and warehouse authorization. Require composed-runtime enforcement evidence before exposure, then authorized-hostname smoke checks. This veto concerns an evidenced validation gap, not a demonstrated exploit.",
+          "blocker": true
+        },
+        {
+          "finding_id": "RAF-DEPLOY-002",
+          "agent_id": "iam-specialist",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Canonical P1 IAM assurance blocker: supplied tests omit the generated entry, actual asset routing and warehouse authorization boundaries. Require composed-runtime enforcement, anonymous GET/HEAD denial, fail-closed secrets and independent warehouse authorization before exposure approval. This is an evidenced verification gap, not a proven bypass.",
+          "blocker": true
+        },
+        {
+          "finding_id": "RAF-DEPLOY-002",
+          "agent_id": "privacy-specialist",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Use as the canonical P1 integration readiness item with real routing, positive controls and unchanged warehouse authorization. The evidence does not establish a P0/P1 privacy issue warranting my veto.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-DEPLOY-002",
+          "agent_id": "ai-safety-specialist",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Use as the canonical P1 integration task. Exercise the generated configuration and real routing, authenticated positive controls, anonymous non-dispatch and unchanged warehouse permissions. Record artifact identity and sanitized results; no ai-safety veto is warranted.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-DEPLOY-002",
+          "agent_id": "qa-lead",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Use as the canonical P1 integration acceptance item. Execute the generated artifact with real asset routing, GET/HEAD denial, positive controls, fallback and independent warehouse authorization. Record artifact identity and sanitized results; passing wrapper tests alone is insufficient.",
+          "blocker": false
+        }
+      ],
+      "decision": "APPROVED",
+      "status": "DECIDED"
+    },
+    {
+      "id": "RAF-IPHONE-001",
+      "product": "Puls Logistika",
+      "area": "iphone-pwa-lifecycle-and-revocation-acceptance",
+      "agent": "qa-lead",
+      "problem": "The intended mobile PWA journey has no browser evidence in the supplied tests. Server rejection after expiry or rotation is tested, but previously cached resources can be served without consulting the gate; the expected scope of revocation is unspecified.",
+      "evidence": [
+        "tests/private-demo-gate.test.mjs:43-57 manually copies Set-Cookie into Request headers; this does not test browser cookie storage, installation or standalone relaunch.",
+        "public/sw.js:10-11 precaches offline resources, and public/sw.js:35-43 serves matching cached resources before fetching.",
+        "public/sw.js:30-31 serves a cached offline page on navigation network failure.",
+        "deploy/private-demo-gate.mjs:78 checks expiry and rotation only for requests reaching the worker.",
+        "Missing fact: observed iPhone Safari and installed-PWA behavior after gate expiry, secret rotation and offline relaunch."
+      ],
+      "impact": "The primary user journey may fail after installation or expiry, and the team may promise stronger revocation behavior than the client cache provides.",
+      "risk": "Cached static content surviving revocation is established by code; exposure of operational data through those assets is not established. API requests are excluded from this service-worker cache.",
+      "severity": "P2",
+      "recommendation": "Define permitted offline content and revocation expectations, then record an iPhone acceptance run covering unlock, separate warehouse login, installation, standalone relaunch, expiry, rotation, offline mode and recovery. Add deterministic service-worker tests for cache hits after revocation. Acceptance: protected operations always require both applicable gates, re-entry works after expiry, and offline content stays within the explicitly approved synthetic shell.",
+      "estimated_effort": "1–2 days, with an iPhone available",
+      "confidence": 0.96,
+      "impact_score": 4,
+      "risk_score": 3,
+      "cost_score": 3,
+      "complexity_score": 3,
+      "council_votes": [
+        {
+          "finding_id": "RAF-IPHONE-001",
+          "agent_id": "devils-advocate",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Accept the revised bounded device journey after explicit deployment authorization. Safari and installed-PWA lifecycle evidence is essential to the objective; add targeted service-worker automation only for observed defects or policy changes.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-IPHONE-001",
+          "agent_id": "simplicity-advocate",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Accept the revised bounded owner-device journey after explicitly authorized deployment. Share lifecycle and cache evidence; add service-worker automation only for an observed defect or cache-policy change.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-IPHONE-001",
+          "agent_id": "software-architect",
+          "decision": "APPROVED",
+          "confidence": 0.98,
+          "rationale": "Accept the revised bounded device journey after explicit deployment authorization. Verify Safari and standalone lifecycle, approved offline content, and expiry recovery without automatic mutation replay. Add SW regression tests only for policy changes or observed defects.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-IPHONE-001",
+          "agent_id": "application-security",
+          "decision": "APPROVED",
+          "confidence": 0.98,
+          "rationale": "Accept the author's bounded device-first revision. Define offline policy before authorization, then record Safari and installed-PWA lifecycle acceptance on the authorized deployment. Add focused regression automation only for observed defects or cache-policy changes.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-IPHONE-001",
+          "agent_id": "iam-specialist",
+          "decision": "APPROVED",
+          "confidence": 0.98,
+          "rationale": "Accept the revised bounded device journey after explicitly authorized private deployment. Record Safari and standalone session behavior, both authentication layers, expiry, rotation, permitted offline content and recovery; add targeted automation only where justified.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-IPHONE-001",
+          "agent_id": "privacy-specialist",
+          "decision": "APPROVED",
+          "confidence": 0.98,
+          "rationale": "Accept the revised bounded device journey after explicit deployment authorization. Verify approved offline content and session recovery; sanitize evidence and add focused automation only where justified.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-IPHONE-001",
+          "agent_id": "ai-safety-specialist",
+          "decision": "APPROVED",
+          "confidence": 0.98,
+          "rationale": "Accept the revised bounded device journey after explicitly authorized private deployment. Verify Safari and standalone behavior, expiry, rotation, offline recovery and absence of unintended mutation replay. Add SW regression automation only for identified defects or policy changes.",
+          "blocker": false
+        },
+        {
+          "finding_id": "RAF-IPHONE-001",
+          "agent_id": "qa-lead",
+          "decision": "APPROVED",
+          "confidence": 0.99,
+          "rationale": "Accept the revised bounded device journey after explicit deployment authorization. Record iOS/build, Safari and standalone outcomes for both logins, relaunch, expiry, rotation, offline use and recovery. Add focused SW automation only for observed defects or cache-policy changes.",
+          "blocker": false
+        }
+      ],
+      "decision": "APPROVED",
+      "status": "DECIDED"
+    }
+  ]
+}
